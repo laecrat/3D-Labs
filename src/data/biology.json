@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0.0",
+  "subject": "biology",
+  "subjectCode": "044",
+  "syllabusSession": "2025-26",
+  "marksTotal": 30,
+  "practicals": [
+    {
+      "id": "bio-exp-mitosis-onion-root",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part A — Slide Preparation",
+      "order": 1,
+      "isPilot": true,
+      "title": "Study of Mitosis in Onion Root Tip (Temporary Squash Mount)",
+      "shortTitle": "Onion Root Tip Mitosis",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 044 (2025-26) Part A, Slide Preparation",
+      "aim": "To prepare a temporary squash mount of onion (Allium cepa) root tip and study the different stages of mitosis, then compute the mitotic index.",
+      "apparatus": [
+        { "name": "Compound microscope", "spec": "10×, 45×, and 100× objectives", "quantity": 1 },
+        { "name": "Glass slides & coverslips", "spec": "Clean, grease-free", "quantity": 2 },
+        { "name": "Fresh onion root tips", "spec": "1–2 mm apical meristem zone", "quantity": 3 },
+        { "name": "Acetocarmine stain", "spec": "1% solution in acetic acid", "quantity": 1 },
+        { "name": "Dilute HCl", "spec": "1 M for hydrolysis", "quantity": 1 },
+        { "name": "Blotting paper, needles & spirit lamp", "spec": "Standard slide-prep kit", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Warm 1 M HCl gently without boiling or inhaling fumes.",
+        "Apply gentle vertical pressure when squashing to avoid cracking the coverslip."
+      ],
+      "precautions": [
+        { "text": "Cut only the terminal 1–2 mm whitish apical region of the root tip.", "reason": "Mitosis occurs actively in the apical meristem, not in the root cap or elongation zone." },
+        { "text": "Hydrolyse the root tip gently in 1 M HCl before staining.", "reason": "HCl dissolves middle-lamella pectin so cells separate into a clear monolayer during squashing." },
+        { "text": "Remove excess acetocarmine with blotting paper before observing.", "reason": "Excess stain reduces contrast and obscures fine chromosome structure." },
+        { "text": "Lower the coverslip at a 45° angle using a needle.", "reason": "Prevents trapping circular air bubbles that mimic cells." }
+      ],
+      "theory": {
+        "summary": "Mitosis is an equational cell division producing two genetically identical daughter cells with the same chromosome number as the parent cell. Active apical meristems such as onion root tips (2n = 16) contain dividing cells across all four mitotic phases (Prophase, Metaphase, Anaphase, Telophase) alongside a majority of cells in Interphase.\n\nThe mitotic index measures the percentage of cells undergoing active division in a sampled field of view.",
+        "keyConcepts": [
+          { "term": "Acetocarmine", "definition": "Basic stain that binds strongly to negatively charged chromatin/DNA, staining chromosomes deep pink-red." },
+          { "term": "Mitotic Index", "definition": "Fraction of total observed cells currently in M-phase (P + M + A + T), expressed as a percentage." }
+        ],
+        "formulas": [
+          {
+            "id": "mitotic-index",
+            "label": "Mitotic Index (%)",
+            "expression": "Mitotic Index = ((P + M + A + T) / (I + P + M + A + T)) × 100",
+            "asciiFormula": "MI = ((P + M + A + T) / (I + P + M + A + T)) * 100",
+            "variables": [
+              { "symbol": "I", "meaning": "Cells in Interphase", "unit": "count" },
+              { "symbol": "P", "meaning": "Cells in Prophase", "unit": "count" },
+              { "symbol": "M", "meaning": "Cells in Metaphase", "unit": "count" },
+              { "symbol": "A", "meaning": "Cells in Anaphase", "unit": "count" },
+              { "symbol": "T", "meaning": "Cells in Telophase", "unit": "count" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "biology/onion-mitosis",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 3044,
+        "guidedSteps": [
+          { "id": "prep-slide", "instruction": "Complete slide preparation: select apical tip, hydrolyse in 1 M HCl, stain with acetocarmine, and squash gently." },
+          { "id": "focus-45x", "instruction": "Locate the meristematic zone at 10×, switch to 45× objective, and fine-focus until chromosomes appear crisp." },
+          { "id": "tally-stages", "instruction": "Classify observed cells across Interphase, Prophase, Metaphase, Anaphase, and Telophase." },
+          { "id": "compute-mi", "instruction": "Review the stage distribution bar chart and calculate the Mitotic Index (%)." }
+        ],
+        "faultIds": ["skipped-hydrolysis", "under-stained", "trapped-air-bubble", "low-mag-only"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "stage-tally",
+            "title": "Mitotic Stage Tally Across Microscope Fields",
+            "minRows": 5,
+            "columns": [
+              { "key": "stage", "label": "Phase / Stage", "unit": "label" },
+              { "key": "count", "label": "Cell Count", "unit": "cells", "decimalPlaces": 0, "range": { "min": 0, "max": 200 } },
+              { "key": "percent", "label": "Share", "unit": "%", "decimalPlaces": 1, "computed": true, "range": { "min": 0, "max": 100 } }
+            ]
+          }
+        ],
+        "calculations": [
+          {
+            "id": "calc-mitotic-index",
+            "label": "Mitotic Index",
+            "formulaRef": "mitotic-index",
+            "resultUnit": "%",
+            "expectedTolerancePercent": 10,
+            "decimalPlaces": 1
+          }
+        ],
+        "graph": {
+          "id": "stage-bar",
+          "type": "bar",
+          "title": "Distribution of Cells by Mitotic Phase",
+          "xLabel": "Phase",
+          "xUnit": "stage",
+          "yLabel": "Cell Count",
+          "yUnit": "cells",
+          "referenceNote": "Typical active meristem: ~15–25% dividing"
+        },
+        "resultTemplate": "Observed Mitotic Index of onion root tip = {mi}%."
+      },
+      "viva": [
+        {
+          "id": "bio-v1",
+          "type": "recall",
+          "question": "Which stain is commonly used to visualise chromosomes in onion root tip mitosis?",
+          "answer": "Acetocarmine (1% solution in acetic acid), which stains chromatin deep pink-red.",
+          "options": ["Methylene blue", "Acetocarmine", "Safranin", "Iodine solution"],
+          "correctIndex": 1
+        },
+        {
+          "id": "bio-v2",
+          "type": "conceptual",
+          "question": "Why are onion root tips specifically warmed in 1 M HCl before staining?",
+          "answer": "Dilute HCl hydrolyses pectin in the middle lamella, softening the tissue so cells separate easily into a single layer when squashed."
+        },
+        {
+          "id": "bio-v3",
+          "type": "recall",
+          "question": "During which stage of mitosis are chromosomes thickest, shortest, and best counted?",
+          "answer": "Metaphase, when chromosomes are maximally condensed and aligned along the equatorial plate."
+        },
+        {
+          "id": "bio-v4",
+          "type": "conceptual",
+          "question": "Why do most cells observed in the root tip appear in Interphase?",
+          "answer": "Interphase occupies the longest duration of the cell cycle (G₁, S, and G₂ phases), while active mitosis takes only a small fraction of total cycle time."
+        },
+        {
+          "id": "bio-v5",
+          "type": "instrument-error",
+          "question": "What happens if the root tip is cut 1 cm above the apex instead of the terminal 1–2 mm?",
+          "answer": "You sample the elongation/maturation zone rather than the meristem, resulting in mostly elongated non-dividing cells and an artificially low mitotic index."
+        },
+        {
+          "id": "bio-v6",
+          "type": "recall",
+          "question": "What shapes do migrating sister chromatids exhibit during Anaphase?",
+          "answer": "Characteristic V, J, L, or I shapes depending on centromere position as spindle fibres pull them toward opposite poles."
+        },
+        {
+          "id": "bio-v7",
+          "type": "conceptual",
+          "question": "How does cytokinesis in onion root tip cells differ from animal cells?",
+          "answer": "Plant cells form a cell plate from the centre outward via Golgi vesicles instead of a cleavage furrow pinching inward."
+        },
+        {
+          "id": "bio-v8",
+          "type": "application",
+          "question": "What is the diploid chromosome number (2n) of Allium cepa (onion)?",
+          "answer": "2n = 16 chromosomes."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "skipped-hydrolysis",
+          "mistake": "Skipping or shortening HCl hydrolysis before squashing",
+          "effect": "Cells remain tightly cemented in overlapping clumps, making phases impossible to resolve.",
+          "fix": "Warm gently in 1 M HCl for 3–5 minutes and rinse thoroughly before staining.",
+          "detectableInLab": true
+        },
+        {
+          "id": "under-stained",
+          "mistake": "Insufficient acetocarmine staining time",
+          "effect": "Chromosomes appear very faint and hard to distinguish from cytoplasm.",
+          "fix": "Stain in acetocarmine for 5–10 minutes with gentle warming before mounting.",
+          "detectableInLab": true
+        },
+        {
+          "id": "trapped-air-bubble",
+          "mistake": "Dropping the coverslip flat and trapping air bubbles",
+          "effect": "Dark thick-rimmed circles appear in the field of view and can be mistaken for cells.",
+          "fix": "Lower the coverslip slowly at a 45° angle using a dissecting needle.",
+          "detectableInLab": true
+        },
+        {
+          "id": "low-mag-only",
+          "mistake": "Trying to classify mitotic phases strictly under 10× objective",
+          "effect": "Chromatid separation and equatorial alignment are too small to identify reliably.",
+          "fix": "Use 10× to locate the meristematic zone, then switch to 45× (high power) to tally stages.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Onion root tip",
+          "scientificName": "Allium cepa",
+          "tissueOrPart": "Apical meristematic zone (1–2 mm)",
+          "magnificationRange": [10, 45, 100]
+        },
+        "preparationSteps": [
+          { "step": "Excise terminal 1–2 mm root tip", "durationNote": "Freshly grown 2–3 cm roots" },
+          { "step": "Gentle hydrolysis / tissue softening", "reagent": "1 M HCl", "durationNote": "Warm 3–5 min (do not boil)" },
+          { "step": "Rinse gently in distilled water", "reagent": "Distilled water", "durationNote": "1 min" },
+          { "step": "Stain chromosomes", "reagent": "1% Acetocarmine", "durationNote": "5–10 min gentle warmth" },
+          { "step": "Cover slip at 45° and gentle thumb squash", "durationNote": "Use blotting paper to absorb excess stain" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "interphase",
+            "label": "Interphase",
+            "keyFeatures": ["Intact nuclear membrane", "Diffuse chromatin network", "1–2 distinct nucleoli"],
+            "typicalProportionRange": [0.72, 0.85]
+          },
+          {
+            "id": "prophase",
+            "label": "Prophase",
+            "keyFeatures": ["Condensing thread-like chromosomes", "Nuclear envelope begins disintegrating", "Nucleolus fades"],
+            "typicalProportionRange": [0.08, 0.14]
+          },
+          {
+            "id": "metaphase",
+            "label": "Metaphase",
+            "keyFeatures": ["Maximally condensed chromosomes", "Aligned at equatorial plate", "Spindle fibres attached to centromeres"],
+            "typicalProportionRange": [0.02, 0.05]
+          },
+          {
+            "id": "anaphase",
+            "label": "Anaphase",
+            "keyFeatures": ["Sister chromatids separate to opposite poles", "V/J/L/I shaped migrating chromatids"],
+            "typicalProportionRange": [0.01, 0.04]
+          },
+          {
+            "id": "telophase",
+            "label": "Telophase",
+            "keyFeatures": ["Two daughter chromatin clusters", "Nuclear envelopes reform", "Cell plate forming at equator"],
+            "typicalProportionRange": [0.01, 0.04]
+          }
+        ],
+        "salientComments": [
+          "Rectangular cells with rigid cellulose walls are arranged in longitudinal rows.",
+          "Dividing cells show deeply stained chromatin with acetocarmine.",
+          "Interphase cells dominate because interphase spans the majority of the cell cycle."
+        ]
+      }
+    }
+  ]
+}

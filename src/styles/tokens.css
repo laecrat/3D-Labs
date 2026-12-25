@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f4f6f9;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #edf1f6;
+  --bg-grid: rgba(15, 23, 42, 0.045);
+
+  /* Text */
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+
+  /* Borders & shadows */
+  --border: #d8e0ea;
+  --border-strong: #b6c2d2;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  /* Brand & subject accents (high contrast & colorblind-friendly) */
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ccfbf1;
+
+  --subject-physics: #2563eb;
+  --subject-physics-soft: #dbeafe;
+  --subject-chemistry: #0d9488;
+  --subject-chemistry-soft: #ccfbf1;
+  --subject-biology: #15803d;
+  --subject-biology-soft: #dcfce7;
+
+  /* Semantic */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+
+  /* Typography (offline-safe system stacks) */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --max-width: 1180px;
+  --header-height: 60px;
+
+  /* Transitions */
+  --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b1120;
+  --bg-elevated: #111a2e;
+  --bg-subtle: #18233c;
+  --bg-grid: rgba(148, 163, 184, 0.06);
+
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-soft: #64748b;
+
+  --border: #25334d;
+  --border-strong: #374a6e;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-soft: rgba(45, 212, 191, 0.16);
+
+  --subject-physics: #60a5fa;
+  --subject-physics-soft: rgba(96, 165, 250, 0.16);
+  --subject-chemistry: #2dd4bf;
+  --subject-chemistry-soft: rgba(45, 212, 191, 0.16);
+  --subject-biology: #4ade80;
+  --subject-biology-soft: rgba(74, 222, 128, 0.16);
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.15);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

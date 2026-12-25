@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://practical-portal.local/schemas/physics.schema.json",
+  "title": "CBSE Class 12 Physics (042) Practical Catalog",
+  "allOf": [
+    { "$ref": "common.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "subject": { "const": "physics" },
+        "subjectCode": { "const": "042" },
+        "practicals": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "common.schema.json#/$defs/practicalBase" },
+              {
+                "type": "object",
+                "required": ["physicsExtension"],
+                "properties": {
+                  "subject": { "const": "physics" },
+                  "physicsExtension": {
+                    "type": "object",
+                    "required": ["instruments"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "instruments": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "required": ["name", "unit", "range", "leastCount"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": { "type": "string", "minLength": 1 },
+                            "unit": { "type": "string", "minLength": 1 },
+                            "range": {
+                              "type": "array",
+                              "prefixItems": [
+                                { "type": "number" },
+                                { "type": "number" }
+                              ],
+                              "minItems": 2,
+                              "maxItems": 2
+                            },
+                            "leastCount": { "type": "number", "exclusiveMinimum": 0 },
+                            "zeroErrorRange": {
+                              "type": "array",
+                              "prefixItems": [
+                                { "type": "number" },
+                                { "type": "number" }
+                              ],
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      },
+                      "materials": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "resistivityOhmM",
+                            "tempCoeffPerK",
+                            "typicalDiameterMm",
+                            "lengthRangeM"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": { "type": "string", "minLength": 1 },
+                            "resistivityOhmM": { "type": "number", "exclusiveMinimum": 0 },
+                            "tempCoeffPerK": { "type": "number", "minimum": 0 },
+                            "typicalDiameterMm": { "type": "number", "exclusiveMinimum": 0 },
+                            "lengthRangeM": {
+                              "type": "array",
+                              "prefixItems": [
+                                { "type": "number", "exclusiveMinimum": 0 },
+                                { "type": "number", "exclusiveMinimum": 0 }
+                              ],
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      },
+                      "signConvention": { "type": "string" },
+                      "graphTarget": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

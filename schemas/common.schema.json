@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://practical-portal.local/schemas/common.schema.json",
+  "title": "Common CBSE Class 12 Practical Envelope",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "subject",
+    "subjectCode",
+    "syllabusSession",
+    "marksTotal",
+    "practicals"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "subject": {
+      "type": "string",
+      "enum": ["physics", "chemistry", "biology"]
+    },
+    "subjectCode": {
+      "type": "string",
+      "pattern": "^04[234]$"
+    },
+    "syllabusSession": {
+      "type": "string",
+      "pattern": "^20\\d{2}-\\d{2}$"
+    },
+    "marksTotal": {
+      "type": "integer",
+      "const": 30
+    },
+    "practicals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/practicalBase"
+      }
+    }
+  },
+  "$defs": {
+    "practicalBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "category",
+        "section",
+        "order",
+        "title",
+        "shortTitle",
+        "difficulty",
+        "estimatedMinutes",
+        "syllabusRef",
+        "aim",
+        "apparatus",
+        "precautions",
+        "theory",
+        "simulation",
+        "observations",
+        "viva",
+        "commonMistakes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)+$"
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["physics", "chemistry", "biology"]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "experiment",
+            "activity",
+            "spotting",
+            "volumetric",
+            "salt-analysis",
+            "content-based"
+          ]
+        },
+        "section": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 1 },
+        "isPilot": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 5 },
+        "shortTitle": { "type": "string", "minLength": 3, "maxLength": 48 },
+        "marksWeight": { "type": "number", "minimum": 0 },
+        "difficulty": {
+          "type": "string",
+          "enum": ["foundational", "standard", "advanced"]
+        },
+        "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 180 },
+        "syllabusRef": { "type": "string", "minLength": 5 },
+        "aim": { "type": "string", "minLength": 10 },
+        "apparatus": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "spec": { "type": "string" },
+              "quantity": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "safetyNotes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "precautions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "type": "string", "minLength": 5 },
+              "reason": { "type": "string", "minLength": 5 }
+            }
+          }
+        },
+        "theory": {
+          "type": "object",
+          "required": ["summary", "keyConcepts", "formulas"],
+          "additionalProperties": false,
+          "properties": {
+            "summary": { "type": "string", "minLength": 10 },
+            "keyConcepts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["term", "definition"],
+                "additionalProperties": false,
+                "properties": {
+                  "term": { "type": "string", "minLength": 1 },
+                  "definition": { "type": "string", "minLength": 5 }
+                }
+              }
+            },
+            "formulas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "expression", "asciiFormula", "variables"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+                  "label": { "type": "string", "minLength": 1 },
+                  "expression": { "type": "string", "minLength": 1 },
+                  "asciiFormula": { "type": "string", "minLength": 1 },
+                  "variables": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["symbol", "meaning", "unit"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "symbol": { "type": "string", "minLength": 1 },
+                        "meaning": { "type": "string", "minLength": 1 },
+                        "unit": { "type": "string", "minLength": 1 }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "diagramId": { "type": "string" }
+          }
+        },
+        "simulation": {
+          "type": "object",
+          "required": ["engineId", "renderer", "defaultSeed", "guidedSteps", "faultIds"],
+          "additionalProperties": false,
+          "properties": {
+            "engineId": { "type": "string", "minLength": 2 },
+            "renderer": {
+              "type": "string",
+              "enum": ["canvas2d", "svg", "hybrid-threejs"]
+            },
+            "status": {
+              "type": "string",
+              "enum": ["planned", "ready"]
+            },
+            "defaultSeed": { "type": "integer", "minimum": 0 },
+            "guidedSteps": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "instruction"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "instruction": { "type": "string", "minLength": 5 },
+                  "hint": { "type": "string" }
+                }
+              }
+            },
+            "faultIds": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "observations": {
+          "type": "object",
+          "required": ["tables", "calculations", "resultTemplate"],
+          "additionalProperties": false,
+          "properties": {
+            "tables": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "minRows", "columns"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "title": { "type": "string", "minLength": 1 },
+                  "minRows": { "type": "integer", "minimum": 1 },
+                  "columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["key", "label", "unit"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "key": { "type": "string", "minLength": 1 },
+                        "label": { "type": "string", "minLength": 1 },
+                        "unit": { "type": "string", "minLength": 1 },
+                        "sigFigs": { "type": "integer", "minimum": 1, "maximum": 6 },
+                        "decimalPlaces": { "type": "integer", "minimum": 0, "maximum": 6 },
+                        "computed": { "type": "boolean" },
+                        "range": {
+                          "type": "object",
+                          "required": ["min", "max"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "min": { "type": "number" },
+                            "max": { "type": "number" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "calculations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label",
+                  "formulaRef",
+                  "resultUnit",
+                  "expectedTolerancePercent",
+                  "decimalPlaces"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "label": { "type": "string", "minLength": 1 },
+                  "formulaRef": { "type": "string", "minLength": 1 },
+                  "resultUnit": { "type": "string", "minLength": 1 },
+                  "expectedTolerancePercent": { "type": "number", "minimum": 0, "maximum": 100 },
+                  "decimalPlaces": { "type": "integer", "minimum": 0, "maximum": 6 }
+                }
+              }
+            },
+            "graph": {
+              "type": "object",
+              "required": ["id", "type", "title", "xLabel", "xUnit", "yLabel", "yUnit"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": {
+                  "type": "string",
+                  "enum": ["scatter-line", "curve", "bar", "histogram"]
+                },
+                "title": { "type": "string", "minLength": 1 },
+                "xLabel": { "type": "string", "minLength": 1 },
+                "xUnit": { "type": "string", "minLength": 1 },
+                "yLabel": { "type": "string", "minLength": 1 },
+                "yUnit": { "type": "string", "minLength": 1 },
+                "fit": {
+                  "type": "string",
+                  "enum": ["linear-origin", "linear-free", "smooth", "none"]
+                },
+                "referenceNote": { "type": "string" }
+              }
+            },
+            "resultTemplate": { "type": "string", "minLength": 3 }
+          }
+        },
+        "viva": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "question", "answer"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "type": {
+                "type": "string",
+                "enum": ["recall", "conceptual", "instrument-error", "application"]
+              },
+              "question": { "type": "string", "minLength": 5 },
+              "answer": { "type": "string", "minLength": 5 },
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 6,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "correctIndex": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "commonMistakes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "mistake", "effect", "fix", "detectableInLab"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "mistake": { "type": "string", "minLength": 5 },
+              "effect": { "type": "string", "minLength": 5 },
+              "fix": { "type": "string", "minLength": 5 },
+              "detectableInLab": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

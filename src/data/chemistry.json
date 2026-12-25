@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": "1.0.0",
+  "subject": "chemistry",
+  "subjectCode": "043",
+  "syllabusSession": "2025-26",
+  "marksTotal": 30,
+  "practicals": [
+    {
+      "id": "chem-kin-thiosulphate-hcl",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Content-Based Experiments",
+      "order": 1,
+      "title": "Effect of Concentration on Rate of Reaction (Na₂S₂O₃ + HCl)",
+      "shortTitle": "Thiosulphate + HCl Kinetics",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 043 (2025-26) Chemical Kinetics, Exp 1",
+      "aim": "To study the effect of concentration on the rate of reaction between sodium thiosulphate and hydrochloric acid.",
+      "apparatus": [
+        { "name": "Conical flask (250 mL)", "spec": "Placed over white tile with black X mark", "quantity": 1 },
+        { "name": "Measuring cylinders", "spec": "50 mL and 10 mL, LC 1 mL", "quantity": 2 },
+        { "name": "Stopwatch", "spec": "LC 0.1 s", "quantity": 1 },
+        { "name": "White tile with black X", "spec": "Endpoint visual marker", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "SO₂ gas is evolved slowly; perform in a ventilated area and avoid inhaling directly."
+      ],
+      "precautions": [
+        { "text": "Use the same conical flask and black X mark for every trial.", "reason": "Depth and visibility of the X mark must remain identical to compare turbidity times." },
+        { "text": "Keep total solution volume constant at 50 mL by adding distilled water.", "reason": "Ensures initial [Na₂S₂O₃] is directly proportional to volume taken." },
+        { "text": "Start the stopwatch immediately after adding HCl and swirl briefly once.", "reason": "Delayed start underestimates the reaction time t." },
+        { "text": "View the X mark vertically from straight above the flask mouth.", "reason": "Consistent viewing angle prevents early/late disappearance judgement." }
+      ],
+      "theory": {
+        "summary": "Sodium thiosulphate reacts with dilute hydrochloric acid to precipitate colloidal yellow sulphur, turning the clear solution progressively opaque: Na₂S₂O₃(aq) + 2 HCl(aq) -> 2 NaCl(aq) + H₂O(l) + SO₂(g) + S(s).\n\nWhen the same amount of sulphur forms, the black X mark placed beneath the flask vanishes. Because total volume is kept constant, [Na₂S₂O₃] is proportional to the volume of stock solution taken, and reaction rate is proportional to 1/t. Plotting 1/t against [Na₂S₂O₃] yields an approximately straight line through the origin.",
+        "keyConcepts": [
+          { "term": "Rate Proxy (1/t)", "definition": "Inverse time for the X mark to disappear is directly proportional to average reaction rate." },
+          { "term": "Law of Mass Action", "definition": "Higher reactant concentration increases collision frequency, reducing time t." }
+        ],
+        "formulas": [
+          {
+            "id": "rate-proxy",
+            "label": "Average Reaction Rate Proxy",
+            "expression": "Rate ∝ 1 / t",
+            "asciiFormula": "rate = 1 / t",
+            "variables": [
+              { "symbol": "t", "meaning": "Time for black X mark to disappear", "unit": "s" },
+              { "symbol": "1/t", "meaning": "Relative rate of reaction", "unit": "s⁻¹" }
+            ]
+          },
+          {
+            "id": "dilution-c",
+            "label": "Initial Concentration of Na₂S₂O₃",
+            "expression": "M_mix = (M_stock × V_thio) / V_total",
+            "asciiFormula": "M_mix = (M_stock * V_thio) / V_total",
+            "variables": [
+              { "symbol": "M_mix", "meaning": "Diluted concentration in flask", "unit": "mol L⁻¹" },
+              { "symbol": "V_thio", "meaning": "Volume of 0.1 M Na₂S₂O₃", "unit": "mL" },
+              { "symbol": "V_total", "meaning": "Total volume (fixed at 50 mL)", "unit": "mL" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/thiosulphate-kinetics",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2044,
+        "guidedSteps": [
+          { "id": "mix-thio", "instruction": "Select volumes of 0.1 M Na₂S₂O₃ and distilled water (total 50 mL) and pour into the conical flask." },
+          { "id": "add-hcl", "instruction": "Drag the HCl cylinder over the flask to pour 5 mL of 1 M HCl and auto-start the stopwatch." },
+          { "id": "mark-x", "instruction": "Watch from above until yellow sulphur turbidity hides the black X, then press Stop." },
+          { "id": "plot-rate", "instruction": "Repeat for at least 4 concentrations and inspect Rate (1/t) vs Volume in Tab 4." }
+        ],
+        "faultIds": ["premature-stop", "wrong-total-volume"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "kinetics-readings",
+            "title": "Concentration vs Time for X Mark to Disappear",
+            "minRows": 4,
+            "columns": [
+              { "key": "volThioMl", "label": "V(Na₂S₂O₃)", "unit": "mL", "decimalPlaces": 0, "range": { "min": 10, "max": 50 } },
+              { "key": "volWaterMl", "label": "V(H₂O)", "unit": "mL", "decimalPlaces": 0, "range": { "min": 0, "max": 40 } },
+              { "key": "timeSec", "label": "Time t", "unit": "s", "decimalPlaces": 1, "range": { "min": 5, "max": 240 } },
+              { "key": "rateInvS", "label": "1/t", "unit": "s⁻¹", "decimalPlaces": 4, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-rate", "label": "Rate proxy (1/t)", "formulaRef": "rate-proxy", "resultUnit": "s⁻¹", "expectedTolerancePercent": 8, "decimalPlaces": 4 }
+        ],
+        "graph": {
+          "id": "kinetics-graph",
+          "type": "scatter-line",
+          "title": "Relative Rate (1/t) vs Volume of Na₂S₂O₃",
+          "xLabel": "V(Na₂S₂O₃)",
+          "xUnit": "mL",
+          "yLabel": "1/t",
+          "yUnit": "s⁻¹",
+          "fit": "linear-origin",
+          "referenceNote": "Linear rise confirms rate increases with concentration"
+        },
+        "resultTemplate": "Rate of reaction (1/t) increases directly with concentration of Na₂S₂O₃."
+      },
+      "viva": [
+        { "id": "ck1-v1", "type": "recall", "question": "Which precipitate causes the solution to turn milky yellow and hide the X mark?", "answer": "Colloidal elemental sulphur (S).", "options": ["NaCl", "Colloidal sulphur (S)", "SO₂ gas", "H₂SO₄"], "correctIndex": 1 },
+        { "id": "ck1-v2", "type": "conceptual", "question": "Why is the total volume kept constant across all trials by adding distilled water?", "answer": "So that the concentration of sodium thiosulphate is directly proportional to the volume added, and HCl concentration stays constant." },
+        { "id": "ck1-v3", "type": "recall", "question": "What gas is released as a by-product during the reaction?", "answer": "Sulphur dioxide (SO₂)." },
+        { "id": "ck1-v4", "type": "conceptual", "question": "Why is 1/t plotted on the y-axis instead of t?", "answer": "Because reaction rate is inversely proportional to time taken (rate proportional to 1/t), giving a rising straight line." },
+        { "id": "ck1-v5", "type": "conceptual", "question": "What happens to the disappearing time t if temperature is increased?", "answer": "Reaction rate rises sharply (roughly doubles per 10 °C rise), so t decreases markedly." },
+        { "id": "ck1-v6", "type": "instrument-error", "question": "Why must you keep the same flask and X mark for every trial?", "answer": "Different flask diameters change liquid depth and visibility threshold of the X mark." },
+        { "id": "ck1-v7", "type": "application", "question": "Does the sulphur precipitate form a true solution or a colloid?", "answer": "A colloidal suspension (hydrophobic sulphur sol)." },
+        { "id": "ck1-v8", "type": "recall", "question": "What is the SI unit of 1/t?", "answer": "Per second (s⁻¹)." }
+      ],
+      "commonMistakes": [
+        { "id": "premature-stop", "mistake": "Stopping the timer before the X mark disappears", "effect": "Underestimates t and inflates the apparent rate 1/t.", "fix": "Wait until colloidal sulphur completely obscures the black X.", "detectableInLab": true },
+        { "id": "wrong-total-volume", "mistake": "Not making up total volume (thio + water) to 50 mL", "effect": "Alters HCl concentration between trials and breaks proportionality.", "fix": "Always keep V(thio) + V(water) = 50 mL before adding HCl.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          {
+            "type": "Redox disproportionation",
+            "molecular": "Na₂S₂O₃(aq) + 2 HCl(aq) → 2 NaCl(aq) + H₂O(l) + SO₂(g)↑ + S(s)↓",
+            "ionic": "S₂O₃²⁻(aq) + 2 H⁺(aq) → H₂O(l) + SO₂(g)↑ + S(s)↓"
+          }
+        ],
+        "reagents": [
+          { "name": "Sodium thiosulphate", "formula": "Na₂S₂O₃", "concentration": "0.1 M", "role": "Variable reactant", "hazardLevel": "low" },
+          { "name": "Hydrochloric acid", "formula": "HCl", "concentration": "1.0 M", "role": "Constant acid reactant", "hazardLevel": "moderate" }
+        ]
+      }
+    },
+    {
+      "id": "chem-thermo-neutralization",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Content-Based Experiments",
+      "order": 2,
+      "title": "Enthalpy of Neutralization of Strong Acid (HCl) & Strong Base (NaOH)",
+      "shortTitle": "Heat of Neutralization",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 043 (2025-26) Thermochemistry, Exp 2",
+      "aim": "To determine the enthalpy (heat) of neutralization of a strong acid (HCl) and a strong base (NaOH).",
+      "apparatus": [
+        { "name": "Polystyrene / insulated calorimeter cup", "spec": "With lid and stirrer", "quantity": 1 },
+        { "name": "Thermometer", "spec": "Range 0-100 °C, LC 0.1 °C", "quantity": 1 },
+        { "name": "Measuring cylinders", "spec": "100 mL", "quantity": 2 }
+      ],
+      "safetyNotes": [
+        "Handle 1.0 M HCl and 1.0 M NaOH carefully; wash splashes immediately with water."
+      ],
+      "precautions": [
+        { "text": "Record the initial temperature of both HCl and NaOH and average them.", "reason": "Small temperature differences between reagents affect ΔT." },
+        { "text": "Pour NaOH quickly into HCl inside the insulated cup and close the lid.", "reason": "Minimizes heat loss to the surroundings during mixing." },
+        { "text": "Stir gently and note the maximum steady temperature reached.", "reason": "Ensures uniform thermal equilibrium without splashing." },
+        { "text": "Remember to include calorimeter water equivalent W (if non-zero).", "reason": "Calorimeter walls absorb part of the heat released." }
+      ],
+      "theory": {
+        "summary": "When a strong acid reacts with a strong base in dilute aqueous solution, both are completely ionised, so the net ionic reaction is simply H⁺(aq) + OH⁻(aq) -> H₂O(l), releasing about -57.3 kJ mol⁻¹ (or -57.1 kJ mol⁻¹).\n\nUsing q = (m * c + W) * ΔT where m is total mass of solution (approx. V_total * 1 g/mL), c = 4.184 J g⁻¹ K⁻¹, and W is calorimeter heat capacity, molar enthalpy of neutralization is ΔH_neut = -q / n_moles.",
+        "keyConcepts": [
+          { "term": "Exothermic Reaction", "definition": "Heat is released to the solution, causing temperature rise ΔT > 0 and ΔH < 0." },
+          { "term": "Standard Strong Acid-Base Value", "definition": "Approximately -57.3 kJ mol⁻¹ for any strong monoprotic acid with strong monoacidic base." }
+        ],
+        "formulas": [
+          {
+            "id": "heat-released",
+            "label": "Heat Absorbed by Solution & Calorimeter",
+            "expression": "q = (m × c + W) × ΔT",
+            "asciiFormula": "q = (m * c + W) * dT",
+            "variables": [
+              { "symbol": "q", "meaning": "Heat released by neutralization", "unit": "J" },
+              { "symbol": "m", "meaning": "Total mass of mixed solution", "unit": "g" },
+              { "symbol": "c", "meaning": "Specific heat capacity of solution", "unit": "J·g⁻¹·K⁻¹" },
+              { "symbol": "W", "meaning": "Calorimeter heat capacity", "unit": "J·K⁻¹" },
+              { "symbol": "ΔT", "meaning": "Temperature rise (T_max - T_initial)", "unit": "K" }
+            ]
+          },
+          {
+            "id": "delta-h-neut",
+            "label": "Molar Enthalpy of Neutralization",
+            "expression": "ΔH = −q / (1000 × n)",
+            "asciiFormula": "dH = -q / (1000 * n)",
+            "variables": [
+              { "symbol": "ΔH", "meaning": "Enthalpy of neutralization", "unit": "kJ·mol⁻¹" },
+              { "symbol": "n", "meaning": "Moles of water formed (M × V_L)", "unit": "mol" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/enthalpy-neutralization",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2045,
+        "guidedSteps": [
+          { "id": "pour-hcl", "instruction": "Drag the 1.0 M HCl beaker over the calorimeter cup to pour acid in." },
+          { "id": "pour-naoh", "instruction": "Drag the 1.0 M NaOH beaker over the cup to mix and initiate neutralization." },
+          { "id": "stir-peak", "instruction": "Drag the glass stirrer to mix evenly until the thermometer reaches maximum T_max." },
+          { "id": "log-dh", "instruction": "Log the trial into Tab 4 to compute ΔH_neut (kJ/mol)." }
+        ],
+        "faultIds": ["no-lid-loss", "unstirred-mix"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "thermo-readings",
+            "title": "Calorimeter Temperature & Enthalpy Readings",
+            "minRows": 1,
+            "columns": [
+              { "key": "volEachMl", "label": "Vol each", "unit": "mL", "decimalPlaces": 0, "range": { "min": 25, "max": 100 } },
+              { "key": "tInitC", "label": "T_initial", "unit": "°C", "decimalPlaces": 1, "range": { "min": 15, "max": 35 } },
+              { "key": "tMaxC", "label": "T_max", "unit": "°C", "decimalPlaces": 1, "range": { "min": 20, "max": 45 } },
+              { "key": "deltaH", "label": "ΔH_neut", "unit": "kJ·mol⁻¹", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-q", "label": "Heat evolved (q)", "formulaRef": "heat-released", "resultUnit": "J", "expectedTolerancePercent": 6, "decimalPlaces": 0 },
+          { "id": "calc-dh", "label": "Enthalpy of neutralization (ΔH)", "formulaRef": "delta-h-neut", "resultUnit": "kJ·mol⁻¹", "expectedTolerancePercent": 8, "decimalPlaces": 2 }
+        ],
+        "resultTemplate": "Enthalpy of neutralization of HCl and NaOH = {deltaH} kJ·mol⁻¹."
+      },
+      "viva": [
+        { "id": "ct2-v1", "type": "recall", "question": "What is the standard enthalpy of neutralization of a strong acid with a strong base?", "answer": "Approximately -57.3 kJ mol⁻¹ (exothermic).", "options": ["+57.3 kJ mol⁻¹", "-57.3 kJ mol⁻¹", "-13.7 kJ mol⁻¹", "0 kJ mol⁻¹"], "correctIndex": 1 },
+        { "id": "ct2-v2", "type": "conceptual", "question": "Why is the heat of neutralization lower (less negative) for a weak acid like CH₃COOH?", "answer": "Part of the heat released is consumed to ionise the weak acid completely before H⁺ can combine with OH⁻." },
+        { "id": "ct2-v3", "type": "conceptual", "question": "Why is ΔH written with a negative sign?", "answer": "Because neutralization releases heat to the surroundings (exothermic process)." },
+        { "id": "ct2-v4", "type": "instrument-error", "question": "Why is a polystyrene cup or thermos used instead of an ordinary glass beaker?", "answer": "To minimize heat loss to the surrounding air." },
+        { "id": "ct2-v5", "type": "recall", "question": "Write the net ionic equation for strong acid-strong base neutralization.", "answer": "H⁺(aq) + OH⁻(aq) -> H₂O(l)." },
+        { "id": "ct2-v6", "type": "conceptual", "question": "How does ΔT change if both HCl and NaOH volumes are doubled (same molarity)?", "answer": "Heat q doubles and solution mass m also doubles, so ΔT remains essentially the same." },
+        { "id": "ct2-v7", "type": "recall", "question": "What is meant by water equivalent of a calorimeter?", "answer": "The mass of water that absorbs the same amount of heat as the calorimeter for a 1 °C temperature rise." },
+        { "id": "ct2-v8", "type": "application", "question": "If molarity of both solutions is doubled at fixed volume, what happens to ΔT?", "answer": "Twice as many moles react in nearly the same mass of water, so ΔT roughly doubles." }
+      ],
+      "commonMistakes": [
+        { "id": "no-lid-loss", "mistake": "Leaving the calorimeter lid open during measurement", "effect": "Convective heat loss lowers measured T_max and |ΔH|.", "fix": "Keep lid fitted immediately after pouring NaOH.", "detectableInLab": true },
+        { "id": "unstirred-mix", "mistake": "Logging temperature without stirring the mixed solutions", "effect": "Uneven thermal layers cause inaccurate peak temperature reading.", "fix": "Stir gently with the glass rod until temperature steadies at T_max.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          {
+            "type": "Neutralization",
+            "molecular": "HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)    ΔH ≈ −57.3 kJ mol⁻¹",
+            "ionic": "H⁺(aq) + OH⁻(aq) → H₂O(l)"
+          }
+        ],
+        "reagents": [
+          { "name": "Hydrochloric acid", "formula": "HCl", "concentration": "1.0 M", "role": "Strong acid", "hazardLevel": "moderate" },
+          { "name": "Sodium hydroxide", "formula": "NaOH", "concentration": "1.0 M", "role": "Strong base", "hazardLevel": "high" }
+        ]
+      }
+    },
+    {
+      "id": "chem-chrom-two-cations",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Content-Based Experiments",
+      "order": 3,
+      "title": "Separation of Two Cations by Paper Chromatography",
+      "shortTitle": "Cation Chromatography (Rf)",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 043 (2025-26) Chromatography, Exp 2",
+      "aim": "To separate the constituents present in an inorganic mixture containing two cations (wide Rf difference) by paper chromatography and calculate their Rf values.",
+      "apparatus": [
+        { "name": "Whatman No. 1 filter paper strip", "spec": "15 cm × 3 cm", "quantity": 1 },
+        { "name": "Glass gas jar with lid / cork", "spec": "Vertical chamber", "quantity": 1 },
+        { "name": "Capillary tube", "spec": "For spotting mixture", "quantity": 1 },
+        { "name": "Metric ruler", "spec": "LC 0.1 cm", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Draw the baseline strictly in pencil, never in ink.", "reason": "Pen ink dissolves in the mobile solvent and interferes with cation spots." },
+        { "text": "Keep the dried sample spot above the mobile phase level inside the jar.", "reason": "If submerged, the cations wash directly into the solvent trough instead of ascending." },
+        { "text": "Close the jar lid tightly during development.", "reason": "Maintains a solvent-saturated atmosphere so evaporation does not stall the solvent front." },
+        { "text": "Mark the solvent front immediately before drying the strip.", "reason": "Volatile solvents evaporate quickly, erasing the front position." }
+      ],
+      "theory": {
+        "summary": "Paper chromatography separates ions by differential partition between the stationary aqueous phase trapped in cellulose fibres and the moving organic mobile phase (such as n-butanol / ethanol / HCl or acetone / HCl mixture).\n\nEach cation travels at a characteristic rate depending on its solubility in the mobile phase vs affinity for the stationary phase. The retention factor is Rf = (distance travelled by cation spot) / (distance travelled by solvent front).",
+        "keyConcepts": [
+          { "term": "Retention Factor (Rf)", "definition": "Dimensionless ratio (0 < Rf < 1) characteristic of each ion in a given solvent system." },
+          { "term": "Developing Reagent", "definition": "Spray/dip reagent (e.g. K₄[Fe(CN)₆] or dithizone/NH₃) that turns colourless cation bands visibly coloured." }
+        ],
+        "formulas": [
+          {
+            "id": "rf-value",
+            "label": "Retention Factor (Rf)",
+            "expression": "R_f = d_spot / d_solvent",
+            "asciiFormula": "Rf = d_spot / d_solvent",
+            "variables": [
+              { "symbol": "R_f", "meaning": "Retention factor", "unit": "dimensionless" },
+              { "symbol": "d_spot", "meaning": "Distance from baseline to spot centre", "unit": "cm" },
+              { "symbol": "d_solvent", "meaning": "Distance from baseline to solvent front", "unit": "cm" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/cation-chromatography",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2046,
+        "guidedSteps": [
+          { "id": "spot-mixture", "instruction": "Drag the capillary tube onto the pencil baseline to spot the Cu²⁺ + Fe³⁺ (or Cd²⁺ + Cu²⁺) mixture." },
+          { "id": "hang-strip", "instruction": "Drag the spotted paper strip into the developing jar above the mobile solvent." },
+          { "id": "develop", "instruction": "Wait as the solvent front rises and separates the two cation bands." },
+          { "id": "spray-measure", "instruction": "Drag the developer spray over the dried strip to visualize bands and log Rf values." }
+        ],
+        "faultIds": ["spot-submerged", "missed-developer"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "chrom-readings",
+            "title": "Chromatogram Distances & Rf Calculation",
+            "minRows": 2,
+            "columns": [
+              { "key": "ion", "label": "Cation", "unit": "label" },
+              { "key": "dSpotCm", "label": "d_spot", "unit": "cm", "decimalPlaces": 1, "range": { "min": 0.5, "max": 14 } },
+              { "key": "dSolventCm", "label": "d_solvent", "unit": "cm", "decimalPlaces": 1, "range": { "min": 2, "max": 15 } },
+              { "key": "rf", "label": "Rf", "unit": "dimensionless", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-rf", "label": "Retention factor (Rf)", "formulaRef": "rf-value", "resultUnit": "dimensionless", "expectedTolerancePercent": 5, "decimalPlaces": 2 }
+        ],
+        "resultTemplate": "Separated cations identified with Rf values: {ion1} ({rf1}) and {ion2} ({rf2})."
+      },
+      "viva": [
+        { "id": "cc3-v1", "type": "recall", "question": "What is the formula for retention factor (Rf)?", "answer": "Rf = distance travelled by solute spot / distance travelled by solvent front.", "options": ["d_solvent / d_spot", "d_spot / d_solvent", "d_spot × d_solvent", "d_spot + d_solvent"], "correctIndex": 1 },
+        { "id": "cc3-v2", "type": "conceptual", "question": "Can the Rf value ever be greater than 1?", "answer": "No; the solute cannot move faster than the mobile solvent front, so Rf is always between 0 and 1." },
+        { "id": "cc3-v3", "type": "instrument-error", "question": "Why is the baseline drawn with a lead pencil instead of ink?", "answer": "Ink dissolves in the organic solvent and rises up the paper, contaminating the chromatogram." },
+        { "id": "cc3-v4", "type": "conceptual", "question": "What serves as the stationary phase in paper chromatography?", "answer": "Water molecules adsorbed onto the cellulose fibres of Whatman No. 1 filter paper." },
+        { "id": "cc3-v5", "type": "conceptual", "question": "Why must the jar be kept covered with a lid?", "answer": "To keep the vapour phase saturated with solvent so the strip does not dry out mid-run." },
+        { "id": "cc3-v6", "type": "recall", "question": "Which developer produces Prussian blue with Fe³⁺ and reddish-brown with Cu²⁺?", "answer": "Potassium ferrocyanide, K₄[Fe(CN)₆]." },
+        { "id": "cc3-v7", "type": "application", "question": "If two ions have nearly identical Rf values, what should be changed?", "answer": "Change the mobile solvent composition so differential partition increases." },
+        { "id": "cc3-v8", "type": "recall", "question": "What are the units of Rf?", "answer": "Dimensionless (ratio of two lengths)." }
+      ],
+      "commonMistakes": [
+        { "id": "spot-submerged", "mistake": "Dipping the sample spot below the solvent surface", "effect": "Cations dissolve straight into the bulk solvent with no bands.", "fix": "Keep the baseline above the solvent level inside the jar.", "detectableInLab": true },
+        { "id": "missed-developer", "mistake": "Forgetting to apply developing reagent before measuring", "effect": "Faint or colourless ions are difficult to locate accurately.", "fix": "Spray K₄[Fe(CN)₆] or developer solution over the dried strip.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Complexation (developer)", "molecular": "4 Fe³⁺ + 3 K₄[Fe(CN)₆] → Fe₄[Fe(CN)₆]₃↓ (Prussian blue) + 12 K⁺" },
+          { "type": "Complexation (developer)", "molecular": "2 Cu²⁺ + K₄[Fe(CN)₆] → Cu₂[Fe(CN)₆]↓ (chocolate brown) + 4 K⁺" }
+        ],
+        "reagents": [
+          { "name": "Copper(II) & Iron(III) mixture", "formula": "Cu²⁺ + Fe³⁺", "role": "Analyte cation mixture", "hazardLevel": "low" },
+          { "name": "Potassium ferrocyanide", "formula": "K₄[Fe(CN)₆]", "concentration": "2%", "role": "Chromogenic developer", "hazardLevel": "low" }
+        ]
+      }
+    },
+    {
+      "id": "chem-prep-mohrs-salt",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Content-Based Experiments",
+      "order": 4,
+      "title": "Preparation of Ferrous Ammonium Sulphate (Mohr's Salt)",
+      "shortTitle": "Prepare Mohr's Salt",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 043 (2025-26) Inorganic Preparation, Exp 1",
+      "aim": "To prepare pure crystals of the double salt ferrous ammonium sulphate (Mohr's salt, FeSO₄·(NH₄)₂SO₄·6H₂O).",
+      "apparatus": [
+        { "name": "Analytical balance", "spec": "LC 0.01 g", "quantity": 1 },
+        { "name": "Two beakers (250 mL)", "spec": "Borosilicate", "quantity": 2 },
+        { "name": "China dish & tripod + Bunsen burner", "spec": "For crystallization point", "quantity": 1 },
+        { "name": "Glass rod & filter funnel", "spec": "With filter paper", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Add 1-2 mL of dilute H₂SO₄ while dissolving FeSO₄.", "reason": "Prevents hydrolysis and aerial oxidation of pale green Fe²⁺ to brownish Fe³⁺." },
+        { "text": "Do not evaporate the solution completely to dryness.", "reason": "Stop at crystallization point so pure large monoclinic crystals form on slow cooling." },
+        { "text": "Cool the saturated solution slowly without disturbing it.", "reason": "Rapid shaking yields tiny impure powder instead of sharp pale-green crystals." }
+      ],
+      "theory": {
+        "summary": "Equimolar amounts of ferrous sulphate heptahydrate (FeSO₄·7H₂O, 278 g/mol) and ammonium sulphate ((NH₄)₂SO₄, 132 g/mol) are dissolved together in warm distilled water acidified with a little dilute H₂SO₄. Concentrating to the crystallization point and cooling slowly yields pale green monoclinic crystals of Mohr's salt: FeSO₄·7H₂O + (NH₄)₂SO₄ -> FeSO₄·(NH₄)₂SO₄·6H₂O + H₂O.\n\nUnlike a complex salt, Mohr's salt is a double salt that dissociates completely in water into Fe²⁺, NH₄⁺, and SO₄²⁻ ions.",
+        "keyConcepts": [
+          { "term": "Equimolar Ratio (1:1)", "definition": "For 7.0 g FeSO₄·7H₂O use ~3.3 g (NH₄)₂SO₄ (molar ratio 1:1)." },
+          { "term": "Crystallization Point", "definition": "Point at which a drop blown on a glass rod shows tiny crystals forming." }
+        ],
+        "formulas": [
+          {
+            "id": "mohr-yield",
+            "label": "Percentage Yield",
+            "expression": "% Yield = (Actual mass / Theoretical mass) × 100",
+            "asciiFormula": "yieldPct = (actual / theoretical) * 100",
+            "variables": [
+              { "symbol": "Actual", "meaning": "Dry mass of Mohr's salt crystals", "unit": "g" },
+              { "symbol": "Theoretical", "meaning": "Stoichiometric expected mass (~9.87 g)", "unit": "g" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/prep-mohrs-salt",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2047,
+        "guidedSteps": [
+          { "id": "mix-salts", "instruction": "Drag FeSO₄·7H₂O (7.0 g) and (NH₄)₂SO₄ (3.3 g) jars plus dil. H₂SO₄ into the beaker." },
+          { "id": "heat-conc", "instruction": "Light the Bunsen burner and place the china dish on the tripod to concentrate to crystallization point." },
+          { "id": "cool-cryst", "instruction": "Move the dish off the flame to the cooling pad to grow pale green monoclinic crystals." },
+          { "id": "weigh-yield", "instruction": "Filter, dry, and log actual yield and % yield in Tab 4." }
+        ],
+        "faultIds": ["forgot-h2so4-prep", "overheated-dry"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "mohr-prep-readings",
+            "title": "Mohr's Salt Preparation Yield",
+            "minRows": 1,
+            "columns": [
+              { "key": "feso4G", "label": "FeSO₄·7H₂O", "unit": "g", "decimalPlaces": 2, "range": { "min": 1, "max": 20 } },
+              { "key": "nh4so4G", "label": "(NH₄)₂SO₄", "unit": "g", "decimalPlaces": 2, "range": { "min": 0.5, "max": 10 } },
+              { "key": "actualG", "label": "Crystal Yield", "unit": "g", "decimalPlaces": 2, "range": { "min": 0.5, "max": 20 } },
+              { "key": "yieldPct", "label": "% Yield", "unit": "%", "decimalPlaces": 1, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-yield", "label": "Percentage yield", "formulaRef": "mohr-yield", "resultUnit": "%", "expectedTolerancePercent": 15, "decimalPlaces": 1 }
+        ],
+        "resultTemplate": "Pale green monoclinic crystals of Mohr's salt obtained: {actual} g ({yieldPct}% yield)."
+      },
+      "viva": [
+        { "id": "cm4-v1", "type": "recall", "question": "What is the chemical formula of Mohr's salt?", "answer": "FeSO₄·(NH₄)₂SO₄·6H₂O (molar mass 392.14 g/mol).", "options": ["K₂SO₄·Al₂(SO₄)₃·24H₂O", "FeSO₄·(NH₄)₂SO₄·6H₂O", "FeSO₄·7H₂O", "NH₄Fe(SO₄)₂·12H₂O"], "correctIndex": 1 },
+        { "id": "cm4-v2", "type": "conceptual", "question": "Why is a small amount of dilute H₂SO₄ added during dissolution?", "answer": "To prevent hydrolysis of Fe²⁺ ions and suppress oxidation to brownish Fe³⁺." },
+        { "id": "cm4-v3", "type": "recall", "question": "What is the colour and crystal shape of pure Mohr's salt?", "answer": "Pale green monoclinic crystals." },
+        { "id": "cm4-v4", "type": "conceptual", "question": "How is a double salt different from a complex salt?", "answer": "A double salt dissociates completely into all constituent simple ions in water; a complex salt retains its coordination ion intact." },
+        { "id": "cm4-v5", "type": "conceptual", "question": "How do you test for the crystallization point?", "answer": "Dip a glass rod, take it out, and blow gently; tiny crystals appearing on the tip mark the crystallization point." },
+        { "id": "cm4-v6", "type": "application", "question": "Why is Mohr's salt preferred over pure FeSO₄·7H₂O as a primary standard?", "answer": "It resists aerial oxidation much better and is non-efflorescent." },
+        { "id": "cm4-v7", "type": "instrument-error", "question": "Why should you not boil the solution to complete dryness?", "answer": "Boiling to dryness gives an impure powdery cake and oxidizes Fe²⁺ to Fe³⁺." },
+        { "id": "cm4-v8", "type": "recall", "question": "What molar ratio of FeSO₄·7H₂O to (NH₄)₂SO₄ is used?", "answer": "1 : 1 (equimolar)." }
+      ],
+      "commonMistakes": [
+        { "id": "forgot-h2so4-prep", "mistake": "Omitting dilute H₂SO₄ when dissolving FeSO₄", "effect": "Solution turns brownish yellow due to hydrolysis/oxidation to Fe³⁺.", "fix": "Add 2 mL dil. H₂SO₄ before heating.", "detectableInLab": true },
+        { "id": "overheated-dry", "mistake": "Heating past crystallization point to dryness", "effect": "Produces poor yellow-brown powder instead of monoclinic crystals.", "fix": "Remove china dish as soon as crystallization point reaches 100%.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Double salt crystallization", "molecular": "FeSO₄·7H₂O + (NH₄)₂SO₄ → FeSO₄·(NH₄)₂SO₄·6H₂O + H₂O" }
+        ],
+        "reagents": [
+          { "name": "Ferrous sulphate", "formula": "FeSO₄·7H₂O", "molarMassGPerMol": 278.01, "role": "Fe²⁺ salt", "hazardLevel": "low" },
+          { "name": "Ammonium sulphate", "formula": "(NH₄)₂SO₄", "molarMassGPerMol": 132.14, "role": "Ammonium salt", "hazardLevel": "low" },
+          { "name": "Dilute sulphuric acid", "formula": "H₂SO₄", "role": "Prevents hydrolysis/oxidation", "hazardLevel": "high" }
+        ]
+      }
+    },
+    {
+      "id": "chem-prep-potash-alum",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Content-Based Experiments",
+      "order": 5,
+      "title": "Preparation of Crystals of Potash Alum",
+      "shortTitle": "Prepare Potash Alum",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 043 (2025-26) Inorganic Preparation, Exp 2",
+      "aim": "To prepare pure octahedral crystals of potash alum (K₂SO₄·Al₂(SO₄)₃·24H₂O).",
+      "apparatus": [
+        { "name": "China dish & tripod + Bunsen burner", "spec": "For heating & concentration", "quantity": 1 },
+        { "name": "Beakers (250 mL)", "spec": "Borosilicate", "quantity": 2 },
+        { "name": "Glass rod & filter funnel", "spec": "With filter paper", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Add dilute H₂SO₄ to the aluminium sulphate solution.", "reason": "Prevents hydrolysis of Al³⁺ to gelatinous Al(OH)₃ precipitate." },
+        { "text": "Use equimolar amounts of K₂SO₄ (2.5 g) and Al₂(SO₄)₃·18H₂O (10.0 g).", "reason": "Exact 1:1 ratio ensures pure double-salt crystals." },
+        { "text": "Allow slow undisturbed cooling after reaching crystallization point.", "reason": "Forms large, transparent octahedral crystals." }
+      ],
+      "theory": {
+        "summary": "Potash alum is a hydrated double salt formed when equimolar aqueous solutions of potassium sulphate (K₂SO₄) and aluminium sulphate (Al₂(SO₄)₃·18H₂O) acidified with a little dilute H₂SO₄ are mixed, concentrated to the crystallization point, and cooled slowly: K₂SO₄ + Al₂(SO₄)₃·18H₂O + 6 H₂O -> K₂SO₄·Al₂(SO₄)₃·24H₂O.",
+        "keyConcepts": [
+          { "term": "Octahedral Geometry", "definition": "Potash alum crystallizes as colourless, transparent octahedral crystals." },
+          { "term": "Alum Formula", "definition": "Contains 24 molecules of water of crystallization per formula unit." }
+        ],
+        "formulas": [
+          {
+            "id": "alum-yield",
+            "label": "Percentage Yield",
+            "expression": "% Yield = (Actual mass / Theoretical mass) × 100",
+            "asciiFormula": "yieldPct = (actual / theoretical) * 100",
+            "variables": [
+              { "symbol": "Actual", "meaning": "Dry mass of potash alum crystals", "unit": "g" },
+              { "symbol": "Theoretical", "meaning": "Expected stoichiometric mass (~13.6 g)", "unit": "g" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/prep-potash-alum",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2048,
+        "guidedSteps": [
+          { "id": "mix-alum", "instruction": "Drag K₂SO₄ (2.5 g), Al₂(SO₄)₃ (10.0 g), and dil. H₂SO₄ into the china dish." },
+          { "id": "heat-alum", "instruction": "Light the Bunsen burner and place the dish on the tripod until crystallization point." },
+          { "id": "cool-alum", "instruction": "Move the dish to the cooling pad to grow transparent octahedral crystals." },
+          { "id": "log-alum", "instruction": "Log dry crystal mass and % yield into Tab 4." }
+        ],
+        "faultIds": ["forgot-h2so4-alum", "overheated-alum"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "alum-prep-readings",
+            "title": "Potash Alum Crystal Yield",
+            "minRows": 1,
+            "columns": [
+              { "key": "k2so4G", "label": "K₂SO₄", "unit": "g", "decimalPlaces": 2, "range": { "min": 0.5, "max": 10 } },
+              { "key": "al2so4G", "label": "Al₂(SO₄)₃·18H₂O", "unit": "g", "decimalPlaces": 2, "range": { "min": 2, "max": 25 } },
+              { "key": "actualG", "label": "Crystal Yield", "unit": "g", "decimalPlaces": 2, "range": { "min": 1, "max": 30 } },
+              { "key": "yieldPct", "label": "% Yield", "unit": "%", "decimalPlaces": 1, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-alum-yield", "label": "Percentage yield", "formulaRef": "alum-yield", "resultUnit": "%", "expectedTolerancePercent": 15, "decimalPlaces": 1 }
+        ],
+        "resultTemplate": "Colourless octahedral crystals of potash alum obtained: {actual} g ({yieldPct}% yield)."
+      },
+      "viva": [
+        { "id": "cp5-v1", "type": "recall", "question": "What is the formula of potash alum?", "answer": "K₂SO₄·Al₂(SO₄)₃·24H₂O.", "options": ["K₂SO₄·Al₂(SO₄)₃·24H₂O", "KAl(SO₄)₂·6H₂O", "FeSO₄·(NH₄)₂SO₄·6H₂O", "Na₂SO₄·Al₂(SO₄)₃·12H₂O"], "correctIndex": 0 },
+        { "id": "cp5-v2", "type": "recall", "question": "What is the shape and colour of potash alum crystals?", "answer": "Colourless, transparent octahedral crystals." },
+        { "id": "cp5-v3", "type": "conceptual", "question": "Why is dilute H₂SO₄ added to the aluminium sulphate solution?", "answer": "To prevent hydrolysis of Al³⁺ ions into white gelatinous Al(OH)₃." },
+        { "id": "cp5-v4", "type": "conceptual", "question": "What is the action of potash alum on red and blue litmus paper?", "answer": "It turns blue litmus red (acidic solution due to hydrolysis of Al³⁺)." },
+        { "id": "cp5-v5", "type": "application", "question": "Why is potash alum used in water purification?", "answer": "Al³⁺ ions neutralize negatively charged colloidal clay particles, coagulating and settling them." },
+        { "id": "cp5-v6", "type": "recall", "question": "How many water molecules are present per formula unit of potash alum?", "answer": "24 molecules of water of crystallization." },
+        { "id": "cp5-v7", "type": "application", "question": "Why is alum rubbed on minor shaving cuts?", "answer": "It acts as a styptic, coagulating blood proteins quickly to stop bleeding." },
+        { "id": "cp5-v8", "type": "conceptual", "question": "Is potash alum more soluble in hot water or cold water?", "answer": "Much more soluble in hot water, which is why cooling yields crystals cleanly." }
+      ],
+      "commonMistakes": [
+        { "id": "forgot-h2so4-alum", "mistake": "Skipping dilute H₂SO₄", "effect": "Cloudy white Al(OH)₃ precipitate spoils crystal clarity.", "fix": "Add 2 mL dil. H₂SO₄ before heating.", "detectableInLab": true },
+        { "id": "overheated-alum", "mistake": "Evaporating completely to dryness", "effect": "Produces opaque amorphous powder instead of octahedral crystals.", "fix": "Move dish off flame at crystallization point.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Double salt crystallization", "molecular": "K₂SO₄ + Al₂(SO₄)₃·18H₂O + 6 H₂O → K₂SO₄·Al₂(SO₄)₃·24H₂O" }
+        ],
+        "reagents": [
+          { "name": "Potassium sulphate", "formula": "K₂SO₄", "molarMassGPerMol": 174.26, "role": "K⁺ salt", "hazardLevel": "low" },
+          { "name": "Aluminium sulphate", "formula": "Al₂(SO₄)₃·18H₂O", "molarMassGPerMol": 666.43, "role": "Al³⁺ salt", "hazardLevel": "low" },
+          { "name": "Dilute sulphuric acid", "formula": "H₂SO₄", "role": "Prevents Al³⁺ hydrolysis", "hazardLevel": "high" }
+        ]
+      }
+    },
+    {
+      "id": "chem-fg-carboxylic-acid",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Functional Group Tests",
+      "order": 6,
+      "title": "Tests for Identifying Carboxylic Acid Group (-COOH)",
+      "shortTitle": "Carboxylic Acid (-COOH)",
+      "marksWeight": 6,
+      "difficulty": "foundational",
+      "estimatedMinutes": 25,
+      "syllabusRef": "CBSE 043 (2025-26) Organic Functional Group Tests",
+      "aim": "To identify the presence of a carboxylic acid functional group (-COOH) in the given organic compound.",
+      "apparatus": [
+        { "name": "Test tubes & rack", "spec": "Borosilicate", "quantity": 4 },
+        { "name": "Dropper bottles", "spec": "NaHCO₃, Litmus, Ethanol + conc. H₂SO₄", "quantity": 4 },
+        { "name": "Bunsen burner & holder", "spec": "For gentle warming in ester test", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle concentrated H₂SO₄ carefully during the ester test; point the test tube mouth away from people."
+      ],
+      "precautions": [
+        { "text": "Use dry glassware when performing the esterification test.", "reason": "Excess water shifts equilibrium backward and suppresses fruity ester formation." },
+        { "text": "Confirm gas from NaHCO₃ test with lime water if needed.", "reason": "Distinguishes CO₂ brisk effervescence from hydrogen bubbles." }
+      ],
+      "theory": {
+        "summary": "Carboxylic acids (R-COOH) are stronger acids than water, carbonic acid (H₂CO₃), and phenols. Therefore they turn blue litmus red, decompose sodium bicarbonate (NaHCO₃) with brisk effervescence of CO₂ gas, and react with ethanol in the presence of concentrated H₂SO₄ upon warming to give a pleasant fruity-smelling ester.",
+        "keyConcepts": [
+          { "term": "Sodium Bicarbonate Test", "definition": "Diagnostic test separating carboxylic acids from alcohols and phenols." },
+          { "term": "Esterification", "definition": "R-COOH + C₂H₅OH ⇌ R-COOC₂H₅ + H₂O (fruity odour)." }
+        ],
+        "formulas": [
+          {
+            "id": "cooh-test",
+            "label": "Bicarbonate Neutralization",
+            "expression": "R-COOH + NaHCO₃ → R-COONa + H₂O + CO₂↑",
+            "asciiFormula": "R-COOH + NaHCO3 -> R-COONa + H2O + CO2",
+            "variables": [
+              { "symbol": "CO₂", "meaning": "Colourless gas causing brisk effervescence", "unit": "dimensionless" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/fg-carboxylic",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2049,
+        "guidedSteps": [
+          { "id": "litmus", "instruction": "Drag the Blue Litmus dropper onto the sample tube to check colour change." },
+          { "id": "nahco3", "instruction": "Drag the NaHCO₃ bottle onto the tube to observe brisk CO₂ effervescence." },
+          { "id": "ester", "instruction": "Drag Ethanol + H₂SO₄ onto the tube, then warm it over the flame for fruity ester odour." },
+          { "id": "log-fg", "instruction": "Record observed results in Tab 4." }
+        ],
+        "faultIds": ["no-warming-ester"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "fg-cooh-table",
+            "title": "Carboxylic Acid Confirmatory Tests",
+            "minRows": 3,
+            "columns": [
+              { "key": "testName", "label": "Test", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "text" },
+              { "key": "inference", "label": "Inference", "unit": "text" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "resultTemplate": "Given organic compound contains the {result} group."
+      },
+      "viva": [
+        { "id": "cfg6-v1", "type": "recall", "question": "Which reagent gives brisk effervescence with carboxylic acids but not with phenols?", "answer": "Aqueous sodium bicarbonate (NaHCO₃).", "options": ["Tollens' reagent", "NaHCO₃ solution", "FeCl₃ solution", "Lucas reagent"], "correctIndex": 1 },
+        { "id": "cfg6-v2", "type": "conceptual", "question": "Why does phenol not react with NaHCO₃ while acetic acid does?", "answer": "Carboxylic acids are stronger acids than H₂CO₃, whereas phenol is weaker than H₂CO₃." },
+        { "id": "cfg6-v3", "type": "recall", "question": "What gas causes brisk effervescence in the NaHCO₃ test?", "answer": "Carbon dioxide (CO₂)." },
+        { "id": "cfg6-v4", "type": "conceptual", "question": "What is the role of concentrated H₂SO₄ in the ester test?", "answer": "It acts as a catalyst and dehydrating agent, shifting equilibrium toward ester formation." },
+        { "id": "cfg6-v5", "type": "recall", "question": "How is the ester formed detected?", "answer": "By its pleasant fruity smell after pouring the warmed mixture into cold water." },
+        { "id": "cfg6-v6", "type": "recall", "question": "How does a carboxylic acid affect blue litmus?", "answer": "Turns blue litmus paper red." },
+        { "id": "cfg6-v7", "type": "conceptual", "question": "What happens when CO₂ gas is bubbled through lime water?", "answer": "Lime water turns milky due to insoluble CaCO₃." },
+        { "id": "cfg6-v8", "type": "application", "question": "Why is the carboxylate ion more stable than the phenoxide ion?", "answer": "Negative charge is delocalized over two equivalent electronegative oxygen atoms." }
+      ],
+      "commonMistakes": [
+        { "id": "no-warming-ester", "mistake": "Forgetting to warm the ethanol + conc. H₂SO₄ mixture", "effect": "Esterification proceeds too slowly to give a noticeable fruity odour.", "fix": "Hold the test tube gently above the lit spirit lamp.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Effervescence test", "molecular": "CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑" },
+          { "type": "Ester test", "molecular": "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ (fruity) + H₂O" }
+        ],
+        "reagents": [
+          { "name": "Blue litmus solution", "formula": "Litmus", "role": "Acidity test", "hazardLevel": "low" },
+          { "name": "Sodium bicarbonate", "formula": "NaHCO₃", "concentration": "Saturated aq.", "role": "CO₂ effervescence test", "hazardLevel": "low" },
+          { "name": "Ethanol + conc. H₂SO₄", "formula": "C₂H₅OH + H₂SO₄", "role": "Esterification test", "hazardLevel": "high" }
+        ]
+      }
+    },
+    {
+      "id": "chem-fg-alcoholic",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Functional Group Tests",
+      "order": 7,
+      "title": "Tests for Identifying Alcoholic Group (-OH)",
+      "shortTitle": "Alcoholic Group (-OH)",
+      "marksWeight": 6,
+      "difficulty": "foundational",
+      "estimatedMinutes": 25,
+      "syllabusRef": "CBSE 043 (2025-26) Organic Functional Group Tests",
+      "aim": "To identify the presence of an alcoholic functional group (-OH) in the given organic compound.",
+      "apparatus": [
+        { "name": "Dry test tubes & rack", "spec": "Borosilicate", "quantity": 4 },
+        { "name": "Reagent dropper bottles", "spec": "CAN, Acetic acid + H₂SO₄, Na metal", "quantity": 4 }
+      ],
+      "safetyNotes": [
+        "Ensure test tubes are completely dry before adding metallic sodium (Na reacts violently with water)."
+      ],
+      "precautions": [
+        { "text": "Use an anhydrous sample for the sodium metal test.", "reason": "Traces of water also evolve hydrogen gas, causing a false positive." },
+        { "text": "Use Ceric Ammonium Nitrate (CAN) reagent in small amounts.", "reason": "Red colour forms immediately with primary/secondary alcohols." }
+      ],
+      "theory": {
+        "summary": "Alcohols (R-OH) are neutral to litmus but undergo three classic diagnostic tests: (1) Sodium metal evolves brisk H₂ bubbles; (2) Ceric Ammonium Nitrate (CAN) reagent changes from yellow to wine-red due to complex formation; (3) Ester test with acetic acid and conc. H₂SO₄ produces a fruity-smelling ester upon warming.",
+        "keyConcepts": [
+          { "term": "CAN Test", "definition": "Yellow (NH₄)₂[Ce(NO₃)₆] turns wine-red when alcohol replaces nitrate ligands." },
+          { "term": "Sodium Test", "definition": "2 R-OH + 2 Na -> 2 R-ONa + H₂(g)." }
+        ],
+        "formulas": [
+          {
+            "id": "alc-na",
+            "label": "Sodium Metal Reaction",
+            "expression": "2 R-OH + 2 Na → 2 R-ONa + H₂↑",
+            "asciiFormula": "2 R-OH + 2 Na -> 2 R-ONa + H2",
+            "variables": [
+              { "symbol": "H₂", "meaning": "Hydrogen gas bubbles (pops with burning splint)", "unit": "dimensionless" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/fg-alcoholic",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2050,
+        "guidedSteps": [
+          { "id": "na-test", "instruction": "Drag a tiny piece of Sodium metal into the dry sample tube to observe H₂ bubbles." },
+          { "id": "can-test", "instruction": "Drag yellow Ceric Ammonium Nitrate (CAN) bottle over the sample tube (wine-red!)." },
+          { "id": "ester-test", "instruction": "Drag Acetic Acid + conc. H₂SO₄ and warm gently for fruity ester smell." },
+          { "id": "log-alc", "instruction": "Log results in Tab 4." }
+        ],
+        "faultIds": ["wet-tube-na"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "fg-alc-table",
+            "title": "Alcoholic Group Confirmatory Tests",
+            "minRows": 3,
+            "columns": [
+              { "key": "testName", "label": "Test", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "text" },
+              { "key": "inference", "label": "Inference", "unit": "text" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "resultTemplate": "Given organic compound contains the {result} group."
+      },
+      "viva": [
+        { "id": "cfg7-v1", "type": "recall", "question": "What colour does Ceric Ammonium Nitrate (CAN) reagent turn with an alcohol?", "answer": "Wine-red / cherry red.", "options": ["Blue", "Wine-red", "Bright yellow", "Green"], "correctIndex": 1 },
+        { "id": "cfg7-v2", "type": "instrument-error", "question": "Why must the test tube be completely dry during the sodium metal test?", "answer": "Water reacts violently with sodium and also liberates H₂ gas, producing a false positive." },
+        { "id": "cfg7-v3", "type": "recall", "question": "What gas is liberated when sodium reacts with ethanol?", "answer": "Hydrogen gas (H₂)." },
+        { "id": "cfg7-v4", "type": "conceptual", "question": "How do you distinguish an alcohol from a phenol using neutral FeCl₃?", "answer": "Phenols give a violet/purple colour with neutral FeCl₃, whereas alcohols give no change." },
+        { "id": "cfg7-v5", "type": "conceptual", "question": "Which test distinguishes 1°, 2°, and 3° alcohols based on turbidity speed?", "answer": "Lucas test (conc. HCl + anhydrous ZnCl₂): 3° immediate, 2° ~5 min, 1° no turbidity at room temp." },
+        { "id": "cfg7-v6", "type": "recall", "question": "Write the formula of Ceric Ammonium Nitrate.", "answer": "(NH₄)₂[Ce(NO₃)₆]." },
+        { "id": "cfg7-v7", "type": "conceptual", "question": "Do alcohols turn blue litmus red?", "answer": "No; aliphatic alcohols are neutral to litmus." },
+        { "id": "cfg7-v8", "type": "application", "question": "What forms when ethanol reacts with acetic acid in presence of conc. H₂SO₄?", "answer": "Ethyl acetate (CH₃COOC₂H₅), a fruity-smelling ester." }
+      ],
+      "commonMistakes": [
+        { "id": "wet-tube-na", "mistake": "Adding sodium metal to a wet test tube", "effect": "Violent fizzing with water gives a false positive H₂ test.", "fix": "Use a strictly dry sample and dry glassware.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Sodium metal test", "molecular": "2 C₂H₅OH + 2 Na → 2 C₂H₅ONa + H₂↑" },
+          { "type": "Ester test", "molecular": "C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O" }
+        ],
+        "reagents": [
+          { "name": "Sodium metal", "formula": "Na", "role": "Active hydrogen test", "hazardLevel": "high" },
+          { "name": "Ceric ammonium nitrate", "formula": "(NH₄)₂[Ce(NO₃)₆]", "role": "Wine-red colour test", "hazardLevel": "moderate" },
+          { "name": "Glacial acetic acid + H₂SO₄", "formula": "CH₃COOH + H₂SO₄", "role": "Esterification test", "hazardLevel": "high" }
+        ]
+      }
+    },
+    {
+      "id": "chem-fg-aldehydic",
+      "subject": "chemistry",
+      "category": "content-based",
+      "section": "Functional Group Tests",
+      "order": 8,
+      "title": "Tests for Identifying Aldehydic Group (-CHO)",
+      "shortTitle": "Aldehydic Group (-CHO)",
+      "marksWeight": 6,
+      "difficulty": "standard",
+      "estimatedMinutes": 30,
+      "syllabusRef": "CBSE 043 (2025-26) Organic Functional Group Tests",
+      "aim": "To identify the presence of an aldehydic functional group (-CHO) in the given organic compound.",
+      "apparatus": [
+        { "name": "Test tubes & rack", "spec": "Borosilicate", "quantity": 4 },
+        { "name": "Reagent bottles", "spec": "2,4-DNP, Schiff's, Tollens', Fehling's", "quantity": 4 },
+        { "name": "Spirit lamp / warm water bath", "spec": "For Tollens' & Fehling's", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Discard spent Tollens' reagent promptly with excess water after the test to prevent explosive silver fulminate formation on drying."
+      ],
+      "precautions": [
+        { "text": "Use a clean grease-free test tube for Tollens' test.", "reason": "Grease prevents silver from depositing as a shiny mirror." },
+        { "text": "Warm Tollens' test gently in a water bath; do not boil violently.", "reason": "Excess boiling creates black silver mud instead of a smooth mirror." }
+      ],
+      "theory": {
+        "summary": "Aldehydes first give a yellow/orange crystalline precipitate with 2,4-DNP (confirming carbonyl >C=O). Unlike ketones, aldehydes are easily oxidised by mild oxidising agents: they restore magenta colour in Schiff's reagent, deposit a shiny metallic silver mirror with Tollens' reagent ([Ag(NH₃)₂]⁺), and give a brick-red Cu₂O precipitate with warm Fehling's solution (for aliphatic aldehydes).",
+        "keyConcepts": [
+          { "term": "Tollens' Silver Mirror", "definition": "R-CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ -> R-COO⁻ + 2Ag(s) + 4NH₃ + 2H₂O." },
+          { "term": "Fehling's Test", "definition": "Blue Cu²⁺ reduces to brick-red Cu₂O with aliphatic aldehydes (benzaldehyde does not react)." }
+        ],
+        "formulas": [
+          {
+            "id": "tollens-eq",
+            "label": "Tollens' Silver Mirror Reaction",
+            "expression": "R-CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → R-COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O",
+            "asciiFormula": "R-CHO + 2[Ag(NH3)2]+ + 3OH- -> R-COO- + 2Ag + 4NH3 + 2H2O",
+            "variables": [
+              { "symbol": "Ag", "meaning": "Metallic silver mirror on tube wall", "unit": "dimensionless" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/fg-aldehydic",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2051,
+        "guidedSteps": [
+          { "id": "dnp", "instruction": "Drag 2,4-DNP bottle onto the tube to confirm carbonyl group (yellow/orange ppt)." },
+          { "id": "schiff", "instruction": "Drag Schiff's reagent bottle onto the tube (colourless -> pink/magenta!)." },
+          { "id": "tollens", "instruction": "Add Tollens' reagent and warm tube over spirit lamp to form the silver mirror." },
+          { "id": "fehling", "instruction": "Add Fehling's A+B and warm gently to observe brick-red Cu₂O precipitate." }
+        ],
+        "faultIds": ["cold-tollens"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "fg-cho-table",
+            "title": "Aldehydic Group Confirmatory Tests",
+            "minRows": 3,
+            "columns": [
+              { "key": "testName", "label": "Test", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "text" },
+              { "key": "inference", "label": "Inference", "unit": "text" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "resultTemplate": "Given organic compound contains the {result} group."
+      },
+      "viva": [
+        { "id": "cfg8-v1", "type": "recall", "question": "What is Tollens' reagent?", "answer": "Ammoniacal silver nitrate solution, [Ag(NH₃)₂]⁺ OH⁻.", "options": ["Alkaline CuSO₄", "Ammoniacal AgNO₃", "Acidic K₂Cr₂O₇", "Rosaniline HCl"], "correctIndex": 1 },
+        { "id": "cfg8-v2", "type": "conceptual", "question": "Which aldehyde gives a positive Tollens' test but fails Fehling's test?", "answer": "Benzaldehyde (aromatic aldehyde)." },
+        { "id": "cfg8-v3", "type": "recall", "question": "What colour precipitate confirms aliphatic aldehydes in Fehling's test?", "answer": "Brick-red / reddish-brown precipitate of cuprous oxide (Cu₂O)." },
+        { "id": "cfg8-v4", "type": "recall", "question": "What does a yellow/orange precipitate with 2,4-DNP prove?", "answer": "Presence of a carbonyl group (>C=O), either an aldehyde or a ketone." },
+        { "id": "cfg8-v5", "type": "conceptual", "question": "Why do ketones fail both Tollens' and Fehling's tests?", "answer": "Ketones lack a hydrogen atom attached to the carbonyl carbon, so mild oxidising agents cannot oxidise them." },
+        { "id": "cfg8-v6", "type": "recall", "question": "What colour change occurs in a positive Schiff's test?", "answer": "Colourless Schiff's reagent turns bright pink/magenta." },
+        { "id": "cfg8-v7", "type": "conceptual", "question": "Why is sodium potassium tartrate (Rochelle salt) present in Fehling's B?", "answer": "It complexes with Cu²⁺ ions in alkaline medium to prevent Cu(OH)₂ from precipitating." },
+        { "id": "cfg8-v8", "type": "instrument-error", "question": "Why must Tollens' test tubes be washed cleanly right after the experiment?", "answer": "On standing, ammoniacal silver solutions can form explosive silver nitride/fulminate." }
+      ],
+      "commonMistakes": [
+        { "id": "cold-tollens", "mistake": "Skipping gentle warming during Tollens' or Fehling's test", "effect": "Silver mirror or red Cu₂O fails to develop noticeably.", "fix": "Hold the tube gently above the lit spirit lamp until colour/mirror appears.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Tollens' test", "molecular": "CH₃CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → CH₃COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O" },
+          { "type": "Fehling's test", "molecular": "CH₃CHO + 2Cu²⁺ + 5OH⁻ → CH₃COO⁻ + Cu₂O↓ (brick red) + 3H₂O" }
+        ],
+        "reagents": [
+          { "name": "2,4-DNP", "formula": "C₆H₆N₄O₄", "role": "Carbonyl screening test", "hazardLevel": "moderate" },
+          { "name": "Schiff's reagent", "formula": "Rosaniline-SO₂", "role": "Aldehyde pink colour test", "hazardLevel": "low" },
+          { "name": "Tollens' reagent", "formula": "[Ag(NH₃)₂]OH", "role": "Silver mirror test", "hazardLevel": "moderate" },
+          { "name": "Fehling's A + B", "formula": "CuSO₄ + NaK tartrate", "role": "Brick-red Cu₂O test", "hazardLevel": "low" }
+        ]
+      }
+    },
+    {
+      "id": "chem-vol-prep-oxalic-m40",
+      "subject": "chemistry",
+      "category": "volumetric",
+      "section": "Volumetric Analysis",
+      "order": 9,
+      "title": "Preparation of 250 mL of M/40 (0.025 M) Oxalic Acid Solution",
+      "shortTitle": "Prep M/40 Oxalic Acid",
+      "marksWeight": 4,
+      "difficulty": "foundational",
+      "estimatedMinutes": 20,
+      "syllabusRef": "CBSE 043 (2025-26) Volumetric Analysis (Prep)",
+      "aim": "To prepare 250 mL of M/40 (0.025 M) standard solution of hydrated oxalic acid (H₂C₂O₄·2H₂O).",
+      "apparatus": [
+        { "name": "Analytical balance", "spec": "LC 0.001 g", "quantity": 1 },
+        { "name": "Watch glass & spatula", "spec": "Clean & dry", "quantity": 1 },
+        { "name": "Volumetric flask", "spec": "250 mL with stopper", "quantity": 1 },
+        { "name": "Funnel & wash bottle", "spec": "Distilled water", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Use hydrated crystalline oxalic acid (H₂C₂O₄·2H₂O, M = 126.07 g/mol).", "reason": "Using anhydrous molar mass (90 g/mol) creates a large concentration error." },
+        { "text": "Fill distilled water up to the 250 mL lower meniscus mark at eye level.", "reason": "Even a few mL overfill dilutes the standard solution." },
+        { "text": "Swirl until every crystal dissolves before making up the final mark.", "reason": "Undissolved crystals leave the solution weaker than M/40." }
+      ],
+      "theory": {
+        "summary": "Hydrated oxalic acid (H₂C₂O₄·2H₂O, molar mass 126.07 g/mol, CBSE 126 g/mol) is a primary standard because it is crystalline, pure, non-hygroscopic, and stable in air.\n\nTo prepare 250 mL (0.250 L) of M/40 (0.025 M) solution: mass w = M * MolarMass * V(L) = 0.025 * 126.07 * 0.250 = 0.788 g (0.7875 g using CBSE 126).",
+        "keyConcepts": [
+          { "term": "Primary Standard", "definition": "Substance pure and stable enough to prepare a solution of exact known molarity by direct weighing." },
+          { "term": "Required Mass (M/40)", "definition": "0.788 g of H₂C₂O₄·2H₂O dissolved and diluted to 250.0 mL." }
+        ],
+        "formulas": [
+          {
+            "id": "oxalic-m40-mass",
+            "label": "Mass of Hydrated Oxalic Acid for M/40 (250 mL)",
+            "expression": "w = M × M_m × V = 0.025 × 126.07 × 0.250 = 0.788 g",
+            "asciiFormula": "w = M * Mm * V",
+            "variables": [
+              { "symbol": "w", "meaning": "Mass of hydrated oxalic acid", "unit": "g" },
+              { "symbol": "M", "meaning": "Target molarity (0.025)", "unit": "mol L⁻¹" },
+              { "symbol": "V", "meaning": "Volume of flask (0.250)", "unit": "L" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/kmno4-oxalic-titration",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2052,
+        "guidedSteps": [
+          { "id": "weigh-m40", "instruction": "Drag the spatula from jar to balance pan until display reads ~0.788 g." },
+          { "id": "transfer-m40", "instruction": "Drag the watch glass over the 250 mL volumetric flask funnel to pour crystals." },
+          { "id": "make-up-m40", "instruction": "Hold the wash bottle above the flask mouth to fill to 250 mL mark." },
+          { "id": "dissolve-m40", "instruction": "Drag the volumetric flask side-to-side to swirl until 100% dissolved." }
+        ],
+        "faultIds": ["overfilled-mark", "wrong-mass"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "m40-prep-table",
+            "title": "Standard M/40 Oxalic Acid Preparation",
+            "minRows": 1,
+            "columns": [
+              { "key": "massG", "label": "Weighed Mass", "unit": "g", "decimalPlaces": 3, "range": { "min": 0.5, "max": 1.2 } },
+              { "key": "volumeMl", "label": "Final Volume", "unit": "mL", "decimalPlaces": 1, "range": { "min": 240, "max": 260 } },
+              { "key": "molarityM", "label": "Actual Molarity", "unit": "mol L⁻¹", "decimalPlaces": 4, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-m40", "label": "Target mass for M/40 (250 mL)", "formulaRef": "oxalic-m40-mass", "resultUnit": "g", "expectedTolerancePercent": 3, "decimalPlaces": 3 }
+        ],
+        "resultTemplate": "Prepared 250 mL standard oxalic acid solution of molarity {molarity} M (~M/40)."
+      },
+      "viva": [
+        { "id": "co9-v1", "type": "recall", "question": "What mass of hydrated oxalic acid is needed for 250 mL of M/40 solution?", "answer": "0.788 g (0.7875 g using molar mass 126 g/mol).", "options": ["1.576 g", "0.788 g", "3.152 g", "0.394 g"], "correctIndex": 1 },
+        { "id": "co9-v2", "type": "conceptual", "question": "Why is oxalic acid a primary standard?", "answer": "It is pure, stable in air, non-hygroscopic, and has a fairly high molar mass (126.07 g/mol)." },
+        { "id": "co9-v3", "type": "recall", "question": "Which meniscus is read for colourless oxalic acid solution?", "answer": "The lower meniscus at eye level." },
+        { "id": "co9-v4", "type": "conceptual", "question": "Why is the watch glass rinsed with distilled water into the volumetric flask?", "answer": "To transfer every adhering crystal quantitatively into the flask." },
+        { "id": "co9-v5", "type": "recall", "question": "How many water molecules of crystallization are in oxalic acid crystals?", "answer": "Two (H₂C₂O₄·2H₂O)." },
+        { "id": "co9-v6", "type": "instrument-error", "question": "What happens if water passes above the 250 mL mark?", "answer": "The solution becomes over-diluted and weaker than M/40; discard and prepare fresh." },
+        { "id": "co9-v7", "type": "recall", "question": "What is the basicity of oxalic acid?", "answer": "2 (dibasic acid, two replaceable H⁺ ions)." },
+        { "id": "co9-v8", "type": "application", "question": "What is M/40 expressed as a decimal molarity?", "answer": "0.025 mol L⁻¹." }
+      ],
+      "commonMistakes": [
+        { "id": "overfilled-mark", "mistake": "Filling water above the 250 mL calibration line", "effect": "Dilutes standard solution below 0.025 M.", "fix": "Stop pouring slowly near neck and read lower meniscus at eye level.", "detectableInLab": true },
+        { "id": "wrong-mass", "mistake": "Weighing 1.576 g (M/20) instead of 0.788 g (M/40)", "effect": "Doubles actual molarity of oxalic acid.", "fix": "Use Scoop then Pinch mode to stop at ~0.788 g.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Dissolution", "molecular": "H₂C₂O₄·2H₂O(s) → H₂C₂O₄(aq) + 2 H₂O(l)" }
+        ],
+        "reagents": [
+          { "name": "Hydrated oxalic acid", "formula": "H₂C₂O₄·2H₂O", "molarMassGPerMol": 126.07, "concentration": "0.025 M (M/40)", "role": "Primary standard", "hazardLevel": "moderate" }
+        ]
+      }
+    },
+    {
+      "id": "chem-vol-kmno4-oxalic",
+      "subject": "chemistry",
+      "category": "volumetric",
+      "section": "Volumetric Analysis",
+      "order": 10,
+      "isPilot": true,
+      "title": "Molarity & Strength of KMnO₄ vs. Standard M/40 Oxalic Acid",
+      "shortTitle": "KMnO₄ vs M/40 Oxalic",
+      "marksWeight": 8,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 043 (2025-26) Volumetric Analysis, Exp 1",
+      "aim": "To determine the molarity and strength of potassium permanganate solution by titrating it against a standard solution of oxalic acid (M/40).",
+      "apparatus": [
+        { "name": "Burette (with stand)", "spec": "50.0 mL, LC 0.1 mL", "quantity": 1 },
+        { "name": "Pipette", "spec": "20.0 mL", "quantity": 1 },
+        { "name": "Volumetric flask", "spec": "250 mL", "quantity": 1 },
+        { "name": "Conical flask", "spec": "250 mL", "quantity": 1 },
+        { "name": "Analytical balance", "spec": "LC 0.001 g", "quantity": 1 },
+        { "name": "Bunsen burner & tripod with gauze", "spec": "Heat flask to 60-70 °C", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle dilute H₂SO₄ carefully and avoid skin/eye contact.",
+        "KMnO₄ stains skin and clothes brown; wipe spills immediately."
+      ],
+      "precautions": [
+        { "text": "Always read the upper meniscus for dark KMnO₄ solution at eye level.", "reason": "Dark purple obscures the lower meniscus; off-level viewing causes parallax error." },
+        { "text": "Add ~20 mL dilute H₂SO₄ before heating and titrating.", "reason": "Acidic medium converts MnO₄⁻ completely to colourless Mn²⁺ instead of brown MnO₂." },
+        { "text": "Heat the acidified oxalic acid to 60-70 °C before titrating (do not boil).", "reason": "Initial reaction is slow at room temperature; boiling decomposes oxalic acid." },
+        { "text": "Remove any air bubble from the burette nozzle before recording initial volume.", "reason": "Escaping bubbles cause falsely inflated titre readings." }
+      ],
+      "theory": {
+        "summary": "Potassium permanganate (KMnO₄) oxidises oxalic acid in acidic medium while acting as its own self-indicator. Deep purple MnO₄⁻ is reduced to nearly colourless Mn²⁺ until equivalence, where a single extra drop gives permanent pale pink lasting at least 30 s.\n\nWith M/40 (0.025 M) standard oxalic acid: (M₁ * V₁) / 2 = (M₂ * V₂) / 5. Strength = M₁ * 158.04 g/L.",
+        "keyConcepts": [
+          { "term": "Self-Indicator", "definition": "KMnO₄ itself marks the endpoint with permanent pale pink." },
+          { "term": "Autocatalysis", "definition": "Mn²⁺ ions formed early speed up subsequent decolorization." }
+        ],
+        "formulas": [
+          {
+            "id": "molarity-relation",
+            "label": "Redox Stoichiometry Relation",
+            "expression": "(M₁ × V₁) / 2 = (M₂ × V₂) / 5",
+            "asciiFormula": "(M1 * V1) / 2 = (M2 * V2) / 5",
+            "variables": [
+              { "symbol": "M₁", "meaning": "Molarity of KMnO₄ solution", "unit": "mol L⁻¹" },
+              { "symbol": "V₁", "meaning": "Concordant volume of KMnO₄ used", "unit": "mL" },
+              { "symbol": "M₂", "meaning": "Molarity of M/40 oxalic acid (0.025)", "unit": "mol L⁻¹" },
+              { "symbol": "V₂", "meaning": "Pipetted volume of oxalic acid (20.0)", "unit": "mL" }
+            ]
+          },
+          {
+            "id": "strength-formula",
+            "label": "Strength of KMnO₄ Solution",
+            "expression": "Strength = M₁ × 158.04",
+            "asciiFormula": "Strength = M1 * 158.04",
+            "variables": [
+              { "symbol": "Strength", "meaning": "Mass of KMnO₄ per litre", "unit": "g L⁻¹" },
+              { "symbol": "M₁", "meaning": "Molarity of KMnO₄ solution", "unit": "mol L⁻¹" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/kmno4-oxalic-titration",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2043,
+        "guidedSteps": [
+          { "id": "prep-std", "instruction": "Weigh ~0.788 g hydrated oxalic acid and dilute to 250 mL mark (M/40 = 0.025 M)." },
+          { "id": "acidify-heat", "instruction": "Pipette 20.0 mL, pour ~20 mL dil. H₂SO₄, light Bunsen burner, and heat on tripod to 60-70 °C." },
+          { "id": "titrate-concordant", "instruction": "Place hot flask on white tile and add KMnO₄ dropwise to permanent pale pink (30 s)." },
+          { "id": "calculate-strength", "instruction": "Record concordant readings (±0.1 mL) and compute M₁ & strength." }
+        ],
+        "faultIds": ["missing-h2so4", "cold-titration", "overshoot-endpoint", "burette-air-bubble"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "burette-readings",
+            "title": "Burette Readings (KMnO₄ vs 20.0 mL of M/40 Oxalic Acid)",
+            "minRows": 3,
+            "columns": [
+              { "key": "initialMl", "label": "Initial Reading", "unit": "mL", "decimalPlaces": 1, "range": { "min": 0, "max": 50 } },
+              { "key": "finalMl", "label": "Final Reading", "unit": "mL", "decimalPlaces": 1, "range": { "min": 0, "max": 50 } },
+              { "key": "volumeMl", "label": "Volume Used (V₁)", "unit": "mL", "decimalPlaces": 1, "computed": true, "range": { "min": 5, "max": 45 } }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-molarity", "label": "Molarity of KMnO₄ (M₁)", "formulaRef": "molarity-relation", "resultUnit": "mol L⁻¹", "expectedTolerancePercent": 2, "decimalPlaces": 4 },
+          { "id": "calc-strength", "label": "Strength of KMnO₄", "formulaRef": "strength-formula", "resultUnit": "g L⁻¹", "expectedTolerancePercent": 2, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "titration-curve",
+          "type": "curve",
+          "title": "Burette Readings Across Trials",
+          "xLabel": "Initial Reading",
+          "xUnit": "mL",
+          "yLabel": "Final Reading",
+          "yUnit": "mL",
+          "fit": "none",
+          "referenceNote": "Concordant volume difference <= 0.1 mL"
+        },
+        "resultTemplate": "Molarity of KMnO₄ = {molarity} M; Strength = {strength} g L⁻¹."
+      },
+      "viva": [
+        { "id": "chem-v1", "type": "conceptual", "question": "Why is dilute H₂SO₄ used instead of HCl or HNO₃ to acidify KMnO₄ titrations?", "answer": "HCl gets oxidised to chlorine gas, and HNO₃ is itself an oxidising agent; dilute H₂SO₄ is chemically inert toward KMnO₄.", "options": ["H₂SO₄ is cheaper", "HCl is oxidised to Cl₂ and HNO₃ is an oxidising agent", "HCl turns pink", "H₂SO₄ is the indicator"], "correctIndex": 1 },
+        { "id": "chem-v2", "type": "recall", "question": "What acts as the indicator in KMnO₄ vs oxalic acid titration?", "answer": "KMnO₄ acts as a self-indicator." },
+        { "id": "chem-v3", "type": "conceptual", "question": "Why is the flask heated to 60-70 °C before titrating?", "answer": "Provides activation energy so initial reduction of MnO₄⁻ proceeds quickly before Mn²⁺ autocatalysis takes over." },
+        { "id": "chem-v4", "type": "instrument-error", "question": "Which meniscus should you read for KMnO₄?", "answer": "Upper meniscus at eye level." },
+        { "id": "chem-v5", "type": "recall", "question": "What is the target mass for 250 mL of M/40 oxalic acid?", "answer": "0.788 g (using 126.07 g/mol)." },
+        { "id": "chem-v6", "type": "instrument-error", "question": "What forms if dilute H₂SO₄ is omitted?", "answer": "Brown insoluble MnO₂ precipitate." },
+        { "id": "chem-v7", "type": "conceptual", "question": "What is the n-factor of KMnO₄ in acidic medium?", "answer": "5 (Mn changes from +7 to +2)." },
+        { "id": "chem-v8", "type": "application", "question": "What is the effect of an air bubble in the burette tip?", "answer": "Escaping bubble drops liquid level without adding titrant, inflating V₁." }
+      ],
+      "commonMistakes": [
+        { "id": "missing-h2so4", "mistake": "Forgetting to add dilute H₂SO₄", "effect": "Brown MnO₂ precipitate ruins the endpoint.", "fix": "Discard flask and pour ~20 mL dil. H₂SO₄ before heating.", "detectableInLab": true },
+        { "id": "cold-titration", "mistake": "Titrating cold oxalic acid below 55 °C", "effect": "Sluggish decolorization causes false premature pink.", "fix": "Place flask on tripod over lit burner to reach 60-70 °C.", "detectableInLab": true },
+        { "id": "overshoot-endpoint", "mistake": "Overshooting past pale pink endpoint", "effect": "Deep purple solution inflates V₁.", "fix": "Add single drops near rough endpoint while swirling.", "detectableInLab": true },
+        { "id": "burette-air-bubble", "mistake": "Leaving an air bubble in the burette tip", "effect": "Apparent V₁ exceeds actual volume delivered.", "fix": "Flush nozzle tip before recording initial reading.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          {
+            "type": "Redox titration",
+            "molecular": "2 KMnO₄ + 3 H₂SO₄ + 5 H₂C₂O₄ → K₂SO₄ + 2 MnSO₄ + 8 H₂O + 10 CO₂↑",
+            "ionic": "2 MnO₄⁻ + 16 H⁺ + 5 C₂O₄²⁻ → 2 Mn²⁺ + 8 H₂O + 10 CO₂↑"
+          }
+        ],
+        "reagents": [
+          { "name": "Potassium permanganate", "formula": "KMnO₄", "molarMassGPerMol": 158.04, "role": "Titrant & self-indicator", "hazardLevel": "moderate" },
+          { "name": "Hydrated oxalic acid", "formula": "H₂C₂O₄·2H₂O", "molarMassGPerMol": 126.07, "concentration": "0.025 M (M/40)", "role": "Primary standard", "hazardLevel": "moderate" },
+          { "name": "Dilute sulphuric acid", "formula": "H₂SO₄", "concentration": "~1-2 M", "role": "Acidic medium", "hazardLevel": "high" }
+        ],
+        "titrationConfig": {
+          "titrant": "KMnO₄",
+          "analyte": "Oxalic acid (H₂C₂O₄·2H₂O, M/40)",
+          "indicatorType": "self",
+          "nFactorTitrant": 5,
+          "nFactorAnalyte": 2,
+          "targetTempC": [60, 70],
+          "endpointColorDesc": "Permanent pale pink (persisting >= 30 s)",
+          "overshootColorDesc": "Deep magenta / purple",
+          "buretteLeastCountMl": 0.1,
+          "concordantToleranceMl": 0.1
+        }
+      }
+    },
+    {
+      "id": "chem-vol-kmno4-mohrs-m20",
+      "subject": "chemistry",
+      "category": "volumetric",
+      "section": "Volumetric Analysis",
+      "order": 11,
+      "title": "KMnO₄ vs. Standard M/20 Mohr's Salt (Cold Titration)",
+      "shortTitle": "KMnO₄ vs M/20 Mohr's",
+      "marksWeight": 8,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 043 (2025-26) Volumetric Analysis, Exp 2",
+      "aim": "To prepare 250 mL of M/20 (0.050 M) solution of ferrous ammonium sulphate (Mohr's salt) and determine the molarity and strength of the given potassium permanganate solution.",
+      "apparatus": [
+        { "name": "Analytical balance", "spec": "LC 0.001 g", "quantity": 1 },
+        { "name": "Volumetric flask", "spec": "250 mL", "quantity": 1 },
+        { "name": "Burette (50.0 mL) & Pipette (20.0 mL)", "spec": "LC 0.1 mL", "quantity": 1 },
+        { "name": "Conical flask & white tile", "spec": "No heating required!", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle dilute H₂SO₄ carefully during both standard solution prep and titration."
+      ],
+      "precautions": [
+        { "text": "Add ~5 mL dilute H₂SO₄ into the volumetric flask BEFORE adding water to Mohr's salt.", "reason": "Prevents hydrolysis of Fe²⁺ into brownish precipitate during standard prep." },
+        { "text": "Do NOT heat the conical flask during Mohr's salt titration.", "reason": "Fe²⁺ oxidises rapidly at room temperature; heating causes aerial oxidation of Fe²⁺ to Fe³⁺." },
+        { "text": "Read upper meniscus of dark KMnO₄ solution at eye level.", "reason": "Prevents parallax error." }
+      ],
+      "theory": {
+        "summary": "Mohr's salt (FeSO₄·(NH₄)₂SO₄·6H₂O, molar mass 392.14 g/mol, CBSE 392 g/mol) requires 4.902 g (4.900 g using 392) for 250 mL of M/20 (0.050 M) solution.\n\nUnlike oxalic acid, Fe²⁺ reacts instantaneously with MnO₄⁻ at room temperature (NO heating!). Stoichiometry is 1 MnO₄⁻ : 5 Fe²⁺, giving (M₁ * V₁) / 1 = (M₂ * V₂) / 5, i.e., M₁ = (M₂ * V₂) / (5 * V₁).",
+        "keyConcepts": [
+          { "term": "Cold Titration", "definition": "No Bunsen burner needed; heating would prematurely oxidise Fe²⁺ in air." },
+          { "term": "Molarity Ratio", "definition": "n-factor of KMnO₄ = 5, n-factor of Mohr's salt = 1." }
+        ],
+        "formulas": [
+          {
+            "id": "mohr-molarity",
+            "label": "Redox Stoichiometry (KMnO₄ vs Mohr's)",
+            "expression": "(M₁ × V₁) / 1 = (M₂ × V₂) / 5",
+            "asciiFormula": "(M1 * V1) / 1 = (M2 * V2) / 5",
+            "variables": [
+              { "symbol": "M₁", "meaning": "Molarity of KMnO₄", "unit": "mol L⁻¹" },
+              { "symbol": "V₁", "meaning": "Concordant volume of KMnO₄", "unit": "mL" },
+              { "symbol": "M₂", "meaning": "Molarity of M/20 Mohr's salt (0.050)", "unit": "mol L⁻¹" },
+              { "symbol": "V₂", "meaning": "Pipetted volume of Mohr's salt (20.0)", "unit": "mL" }
+            ]
+          },
+          {
+            "id": "mohr-strength",
+            "label": "Strength of KMnO₄",
+            "expression": "Strength = M₁ × 158.04",
+            "asciiFormula": "Strength = M1 * 158.04",
+            "variables": [
+              { "symbol": "Strength", "meaning": "Mass of KMnO₄ per litre", "unit": "g L⁻¹" },
+              { "symbol": "M₁", "meaning": "Molarity of KMnO₄", "unit": "mol L⁻¹" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/kmno4-mohrs-titration",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2053,
+        "guidedSteps": [
+          { "id": "weigh-mohr", "instruction": "Weigh ~4.902 g Mohr's salt onto the balance pan using the spatula." },
+          { "id": "prep-mohr", "instruction": "Pour crystals + dil. H₂SO₄ + water to 250 mL mark and swirl flask to dissolve." },
+          { "id": "titrate-mohr", "instruction": "Pipette 20 mL into conical flask, add 20 mL dil. H₂SO₄ (do NOT heat!), and titrate KMnO₄ to pale pink." },
+          { "id": "record-mohr", "instruction": "Record concordant readings and verify M₁ & strength." }
+        ],
+        "faultIds": ["missing-h2so4-mohr", "overshoot-mohr"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "mohr-burette-readings",
+            "title": "Burette Readings (KMnO₄ vs 20.0 mL of M/20 Mohr's Salt)",
+            "minRows": 3,
+            "columns": [
+              { "key": "initialMl", "label": "Initial Reading", "unit": "mL", "decimalPlaces": 1, "range": { "min": 0, "max": 50 } },
+              { "key": "finalMl", "label": "Final Reading", "unit": "mL", "decimalPlaces": 1, "range": { "min": 0, "max": 50 } },
+              { "key": "volumeMl", "label": "Volume Used (V₁)", "unit": "mL", "decimalPlaces": 1, "computed": true, "range": { "min": 5, "max": 45 } }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-m1-mohr", "label": "Molarity of KMnO₄ (M₁)", "formulaRef": "mohr-molarity", "resultUnit": "mol L⁻¹", "expectedTolerancePercent": 2, "decimalPlaces": 4 },
+          { "id": "calc-str-mohr", "label": "Strength of KMnO₄", "formulaRef": "mohr-strength", "resultUnit": "g L⁻¹", "expectedTolerancePercent": 2, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "mohr-curve",
+          "type": "curve",
+          "title": "Burette Readings Across Trials",
+          "xLabel": "Initial Reading",
+          "xUnit": "mL",
+          "yLabel": "Final Reading",
+          "yUnit": "mL",
+          "fit": "none"
+        },
+        "resultTemplate": "Molarity of KMnO₄ = {molarity} M; Strength = {strength} g L⁻¹."
+      },
+      "viva": [
+        { "id": "cm11-v1", "type": "recall", "question": "What mass of Mohr's salt is needed for 250 mL of M/20 solution?", "answer": "4.902 g (4.900 g using molar mass 392 g/mol).", "options": ["1.576 g", "2.450 g", "4.902 g", "9.804 g"], "correctIndex": 2 },
+        { "id": "cm11-v2", "type": "conceptual", "question": "Why is Mohr's salt titration NOT heated unlike oxalic acid titration?", "answer": "Fe²⁺ reacts rapidly with MnO₄⁻ at room temperature, and heating would oxidise Fe²⁺ prematurely by dissolved oxygen." },
+        { "id": "cm11-v3", "type": "recall", "question": "What is the n-factor of Mohr's salt (Fe²⁺ -> Fe³⁺)?", "answer": "1 (each Fe²⁺ loses one electron to form Fe³⁺)." },
+        { "id": "cm11-v4", "type": "conceptual", "question": "Why is dilute H₂SO₄ added while preparing the standard Mohr's salt solution?", "answer": "To suppress hydrolysis of Fe²⁺ ions." },
+        { "id": "cm11-v5", "type": "recall", "question": "What is the endpoint colour?", "answer": "Permanent pale pink persisting for ~30 seconds." },
+        { "id": "cm11-v6", "type": "recall", "question": "Write the balanced ionic stoichiometry between MnO₄⁻ and Fe²⁺.", "answer": "MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ -> Mn²⁺ + 5 Fe³⁺ + 4 H₂O." },
+        { "id": "cm11-v7", "type": "conceptual", "question": "Why do we read the upper meniscus of KMnO₄?", "answer": "Because its deep purple colour hides the lower meniscus." },
+        { "id": "cm11-v8", "type": "application", "question": "What is the strength of 0.020 M KMnO₄ in g/L?", "answer": "0.020 × 158.04 = 3.16 g L⁻¹." }
+      ],
+      "commonMistakes": [
+        { "id": "missing-h2so4-mohr", "mistake": "Omitting dilute H₂SO₄ in the conical flask", "effect": "Brown MnO₂ precipitate masks the endpoint.", "fix": "Add ~20 mL dil. H₂SO₄ before starting titration.", "detectableInLab": true },
+        { "id": "overshoot-mohr", "mistake": "Overshooting past permanent pale pink", "effect": "Deep purple colour yields high V₁ and low molarity.", "fix": "Slow to single drops near endpoint.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          {
+            "type": "Redox titration",
+            "molecular": "2 KMnO₄ + 8 H₂SO₄ + 10 FeSO₄ → K₂SO₄ + 2 MnSO₄ + 5 Fe₂(SO₄)₃ + 8 H₂O",
+            "ionic": "MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O"
+          }
+        ],
+        "reagents": [
+          { "name": "Potassium permanganate", "formula": "KMnO₄", "molarMassGPerMol": 158.04, "role": "Titrant & self-indicator", "hazardLevel": "moderate" },
+          { "name": "Mohr's salt", "formula": "FeSO₄·(NH₄)₂SO₄·6H₂O", "molarMassGPerMol": 392.14, "concentration": "0.050 M (M/20)", "role": "Primary standard", "hazardLevel": "low" },
+          { "name": "Dilute sulphuric acid", "formula": "H₂SO₄", "role": "Acidic medium", "hazardLevel": "high" }
+        ],
+        "titrationConfig": {
+          "titrant": "KMnO₄",
+          "analyte": "Mohr's salt (M/20)",
+          "indicatorType": "self",
+          "nFactorTitrant": 5,
+          "nFactorAnalyte": 1,
+          "endpointColorDesc": "Permanent pale pink (room temperature)",
+          "overshootColorDesc": "Deep magenta / purple",
+          "buretteLeastCountMl": 0.1,
+          "concordantToleranceMl": 0.1
+        }
+      }
+    },
+    {
+      "id": "chem-salt-qualitative",
+      "subject": "chemistry",
+      "category": "salt-analysis",
+      "section": "Qualitative Salt Analysis",
+      "order": 12,
+      "title": "Qualitative Salt Analysis (One Cation & One Anion)",
+      "shortTitle": "Salt Analysis (Cation+Anion)",
+      "marksWeight": 8,
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "syllabusRef": "CBSE 043 (2025-26) Salt Analysis (incl. Na⁺ flame test)",
+      "aim": "To identify one cation and one anion present in the given unknown inorganic salt (including Na⁺, NH₄⁺, Pb²⁺, Cu²⁺, Fe³⁺, Zn²⁺, Ba²⁺, Ca²⁺ and CO₃²⁻, Cl⁻, SO₄²⁻, NO₃⁻, CH₃COO⁻).",
+      "apparatus": [
+        { "name": "Test tubes & rack", "spec": "Borosilicate", "quantity": 6 },
+        { "name": "Platinum / nichrome flame wire", "spec": "With spirit lamp", "quantity": 1 },
+        { "name": "Reagent shelf", "spec": "dil. H₂SO₄, conc. H₂SO₄, BaCl₂, AgNO₃, Nessler's, NaOH, K₂CrO₄, NH₄OH, (NH₄)₂CO₃", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle concentrated H₂SO₄ and brown NO₂ fumes with care; perform heating tests pointing away from yourself."
+      ],
+      "precautions": [
+        { "text": "Always test anions sequentially: dil. H₂SO₄ group -> conc. H₂SO₄ group -> independent tests.", "reason": "Prevents missing volatile gases or interfering ions." },
+        { "text": "Clean the flame-test wire in conc. HCl between tests.", "reason": "Removes contaminating sodium traces that mask other flame colours." },
+        { "text": "Perform confirmatory tests in fresh Original Solution (O.S.) portions.", "reason": "Cross-mixing reagents yields false precipitates." }
+      ],
+      "theory": {
+        "summary": "Unknown inorganic salts are analysed systematically in two stages: (1) Anion (acid radical) analysis using dilute H₂SO₄ (CO₃²⁻, S²⁻, CH₃COO⁻), concentrated H₂SO₄ (Cl⁻, Br⁻, I⁻, NO₃⁻), and independent tests (SO₄²⁻ via BaCl₂); (2) Cation (basic radical) analysis using preliminary flame/heating tests (golden-yellow Na⁺, apple-green Ba²⁺, brick-red Ca²⁺, NH₄⁺ smell) followed by group reagents (dil. HCl for Group I Pb²⁺, H₂S for Group II Cu²⁺, NH₄OH for Group III Fe³⁺, H₂S/NH₄OH for Group IV Zn²⁺, (NH₄)₂CO₃ for Group V Ba²⁺/Ca²⁺).",
+        "keyConcepts": [
+          { "term": "Original Solution (O.S.)", "definition": "Clear aqueous solution of the salt prepared in distilled water (or dilute acid)." },
+          { "term": "Confirmatory Test", "definition": "Specific reaction yielding a unique colour/precipitate verifying one exact ion." }
+        ],
+        "formulas": [
+          {
+            "id": "salt-so4",
+            "label": "Sulphate Confirmation",
+            "expression": "SO₄²⁻ + BaCl₂ → BaSO₄↓ (white, insoluble in conc. HCl) + 2 Cl⁻",
+            "asciiFormula": "SO4 + BaCl2 -> BaSO4 + 2 Cl",
+            "variables": [
+              { "symbol": "BaSO₄", "meaning": "White crystalline precipitate", "unit": "dimensionless" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "chemistry/salt-analysis",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2054,
+        "guidedSteps": [
+          { "id": "flame-dry", "instruction": "Drag the platinum wire into the salt dish and then into the lit Bunsen flame to check flame colour." },
+          { "id": "test-anion", "instruction": "Pour reagents from the shelf onto the anion test tube (dil. H₂SO₄, conc. H₂SO₄, AgNO₃, BaCl₂)." },
+          { "id": "test-cation", "instruction": "Pour cation group/confirmatory reagents onto the cation tube (NaOH, Nessler's, K₂CrO₄, NH₄OH)." },
+          { "id": "identify-salt", "instruction": "Select your identified Cation + Anion and verify your answer!" }
+        ],
+        "faultIds": ["wrong-identification"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "salt-log",
+            "title": "Salt Analysis Test Log",
+            "minRows": 2,
+            "columns": [
+              { "key": "reagent", "label": "Reagent / Test", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "text" },
+              { "key": "inference", "label": "Inference", "unit": "text" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "resultTemplate": "Identified salt contains Cation = {cation} and Anion = {anion}."
+      },
+      "viva": [
+        { "id": "cs12-v1", "type": "recall", "question": "What flame colour confirms sodium (Na⁺) in the flame test?", "answer": "Persistent golden yellow flame.", "options": ["Apple green", "Persistent golden yellow", "Brick red", "Lilac"], "correctIndex": 1 },
+        { "id": "cs12-v2", "type": "recall", "question": "Which reagent gives a brown precipitate with NH₄⁺?", "answer": "Nessler's reagent (alkaline K₂HgI₄)." },
+        { "id": "cs12-v3", "type": "recall", "question": "What confirms Cl⁻ when AgNO₃ is added to the acidified O.S.?", "answer": "Curdy white precipitate of AgCl soluble in excess NH₄OH." },
+        { "id": "cs12-v4", "type": "conceptual", "question": "Why is BaSO₄ precipitate insoluble in concentrated HCl while BaCO₃ dissolves?", "answer": "CO₃²⁻ reacts with strong acid to liberate CO₂, whereas SO₄²⁻ is the conjugate base of a strong acid." },
+        { "id": "cs12-v5", "type": "recall", "question": "Which precipitate confirms Pb²⁺ in Group I?", "answer": "Bright yellow precipitate of PbCrO₄ with potassium chromate (K₂CrO₄) or PbI₂ with KI." },
+        { "id": "cs12-v6", "type": "recall", "question": "What colour precipitate confirms Zn²⁺ with K₄[Fe(CN)₆]?", "answer": "Bluish-white precipitate (or white ZnS in basic medium)." },
+        { "id": "cs12-v7", "type": "conceptual", "question": "What gas gives brisk effervescence turning lime water milky in the dil. H₂SO₄ test?", "answer": "CO₂, confirming carbonate (CO₃²⁻)." },
+        { "id": "cs12-v8", "type": "recall", "question": "What colour is the flame for Ba²⁺ and Ca²⁺?", "answer": "Ba²⁺ gives grassy/apple green; Ca²⁺ gives brick red." }
+      ],
+      "commonMistakes": [
+        { "id": "wrong-identification", "mistake": "Guessing cation/anion before running confirmatory tests", "effect": "Marks deducted if confirmatory reagent evidence is missing.", "fix": "Always confirm both ions via specific reagent reactions.", "detectableInLab": true }
+      ],
+      "chemistryExtension": {
+        "equations": [
+          { "type": "Carbonate test", "molecular": "CO₃²⁻ + 2 H⁺ → H₂O + CO₂↑" },
+          { "type": "Chloride confirmation", "molecular": "Cl⁻ + AgNO₃ → AgCl↓ (curdy white) + NO₃⁻" },
+          { "type": "Sulphate confirmation", "molecular": "SO₄²⁻ + BaCl₂ → BaSO₄↓ (white) + 2 Cl⁻" }
+        ],
+        "reagents": [
+          { "name": "Dilute sulphuric acid", "formula": "H₂SO₄", "role": "Anion Group I reagent", "hazardLevel": "high" },
+          { "name": "Silver nitrate", "formula": "AgNO₃", "role": "Halide confirmatory test", "hazardLevel": "moderate" },
+          { "name": "Barium chloride", "formula": "BaCl₂", "role": "Sulphate confirmatory test", "hazardLevel": "moderate" },
+          { "name": "Nessler's reagent", "formula": "K₂HgI₄", "role": "Ammonium confirmation", "hazardLevel": "high" },
+          { "name": "Potassium chromate", "formula": "K₂CrO₄", "role": "Pb²⁺ / Ba²⁺ confirmation", "hazardLevel": "high" }
+        ],
+        "saltTestMatrix": [
+          { "ion": "Na⁺", "group": "Flame (extra)", "preliminaryTests": ["Flame test: persistent golden yellow"], "confirmatoryTests": ["Golden yellow flame persists"], "precipitateOrGasColor": "Golden yellow flame" },
+          { "ion": "NH₄⁺", "group": "Group 0", "preliminaryTests": ["Heat with NaOH -> ammonia smell"], "confirmatoryTests": ["Nessler's reagent -> reddish-brown ppt"], "precipitateOrGasColor": "Reddish-brown ppt" },
+          { "ion": "Pb²⁺", "group": "Group I", "preliminaryTests": ["White ppt with dil. HCl (hot-water soluble)"], "confirmatoryTests": ["K₂CrO₄ -> bright yellow PbCrO₄ ppt"], "precipitateOrGasColor": "Bright yellow ppt" },
+          { "ion": "Cu²⁺", "group": "Group II", "preliminaryTests": ["Blue salt / bluish-green flame"], "confirmatoryTests": ["Excess NH₄OH -> deep azure blue complex"], "precipitateOrGasColor": "Deep azure blue" },
+          { "ion": "Fe³⁺", "group": "Group III", "preliminaryTests": ["Brownish yellow salt"], "confirmatoryTests": ["K₄[Fe(CN)₆] -> Prussian blue ppt"], "precipitateOrGasColor": "Prussian blue ppt" },
+          { "ion": "Zn²⁺", "group": "Group IV", "preliminaryTests": ["White salt, gelatinous white with NaOH"], "confirmatoryTests": ["K₄[Fe(CN)₆] -> bluish-white ppt"], "precipitateOrGasColor": "Bluish-white ppt" },
+          { "ion": "Ba²⁺", "group": "Group V", "preliminaryTests": ["Apple-green flame"], "confirmatoryTests": ["K₂CrO₄ -> yellow BaCrO₄ ppt"], "precipitateOrGasColor": "Yellow ppt" },
+          { "ion": "CO₃²⁻", "group": "dil. H₂SO₄", "preliminaryTests": ["Brisk effervescence (CO₂)"], "confirmatoryTests": ["Lime water turns milky"], "precipitateOrGasColor": "Colourless gas / milky" },
+          { "ion": "Cl⁻", "group": "conc. H₂SO₄", "preliminaryTests": ["Pungent HCl gas"], "confirmatoryTests": ["AgNO₃ -> curdy white AgCl ppt"], "precipitateOrGasColor": "Curdy white ppt" },
+          { "ion": "SO₄²⁻", "group": "Independent", "preliminaryTests": ["No gas with dil./conc. H₂SO₄"], "confirmatoryTests": ["BaCl₂ -> white BaSO₄ insoluble ppt"], "precipitateOrGasColor": "White insoluble ppt" },
+          { "ion": "NO₃⁻", "group": "conc. H₂SO₄", "preliminaryTests": ["Brown NO₂ fumes on heating"], "confirmatoryTests": ["Brown ring test with FeSO₄ + conc. H₂SO₄"], "precipitateOrGasColor": "Brown ring / fumes" },
+          { "ion": "CH₃COO⁻", "group": "dil. H₂SO₄", "preliminaryTests": ["Vinegar odour on warming"], "confirmatoryTests": ["Neutral FeCl₃ -> deep red colour"], "precipitateOrGasColor": "Deep red / vinegar odour" }
+        ]
+      }
+    }
+  ]
+}

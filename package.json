@@ -1,0 +1,25 @@
+{
+  "name": "cbse-class12-pcb-virtual-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static, offline-friendly CBSE Class 12 Physics, Chemistry, and Biology virtual practical portal.",
+  "scripts": {
+    "dev": "vite",
+    "validate": "tsx scripts/validate-data.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "ajv": "^8.17.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "dependencies": {
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "1.0.0",
+  "subject": "physics",
+  "subjectCode": "042",
+  "syllabusSession": "2025-26",
+  "marksTotal": 30,
+  "practicals": [
+    {
+      "id": "phy-exp-a1-ohms-law-resistivity",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section A",
+      "order": 1,
+      "isPilot": true,
+      "title": "Resistance per Centimetre of a Wire by Plotting V-I Graph",
+      "shortTitle": "Ohm's Law (R per cm)",
+      "marksWeight": 7,
+      "difficulty": "foundational",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 042 (2025-26) Section A, Experiment 1",
+      "aim": "To determine the resistance per centimetre of a given wire by plotting a graph of potential difference versus current.",
+      "apparatus": [
+        { "name": "Resistance wires (Nichrome, Constantan, Manganin)", "spec": "SWG 30-34, length 40-100 cm", "quantity": 3 },
+        { "name": "Battery eliminator / DC power supply", "spec": "0-3 V / 0-6 V regulated DC", "quantity": 1 },
+        { "name": "Ammeter", "spec": "Range 0-0.5 A, LC 0.01 A", "quantity": 1 },
+        { "name": "Voltmeter", "spec": "Range 0-3.0 V, LC 0.05 V", "quantity": 1 },
+        { "name": "Rheostat", "spec": "0-20 ohm variable", "quantity": 1 },
+        { "name": "One-way plug key", "spec": "Standard brass plug", "quantity": 1 },
+        { "name": "Screw gauge", "spec": "Pitch 1 mm, LC 0.01 mm", "quantity": 1 },
+        { "name": "Metre scale", "spec": "0-100 cm, LC 0.1 cm", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Keep battery voltage low (<= 3 V) to prevent overheating the test wire.",
+        "Insert the plug key only while taking each reading to avoid Joule heating drift."
+      ],
+      "precautions": [
+        { "text": "Ensure all wire connections are clean and tight.", "reason": "Loose or oxidized terminals add contact resistance and cause fluctuating readings." },
+        { "text": "Connect the ammeter in series and the voltmeter in parallel across the test wire.", "reason": "Ammeters have low resistance and voltmeters have high resistance; wrong placement distorts current or voltage." },
+        { "text": "Insert the plug key only momentarily while noting each (I, V) pair.", "reason": "Continuous current heats the wire, raising its resistance and bending the V-I graph." },
+        { "text": "Record the effective wire length between the two binding terminals.", "reason": "Resistance per cm depends directly on the active length l carrying current." }
+      ],
+      "theory": {
+        "summary": "According to Ohm's law, at constant temperature and physical conditions, the potential difference V across the ends of a metallic conductor is directly proportional to the current I flowing through it (V = I * R). The slope of the straight-line graph between V (y-axis) and I (x-axis) equals the total resistance R of the wire.\n\nDividing R by the length l of the wire gives the resistance per unit length (R/l in ohm/cm, or 100 * R/l in SI ohm/m). For a uniform wire of diameter d, resistivity is rho = (R * pi * d^2) / (4 * l).",
+        "keyConcepts": [
+          { "term": "Ohm's Law", "definition": "V = I * R holds for ohmic conductors when temperature stays constant." },
+          { "term": "Resistance per cm", "definition": "R/l in ohm/cm (SI: ohm/m); constant for a uniform wire of fixed diameter and material." }
+        ],
+        "formulas": [
+          {
+            "id": "ohms-law",
+            "label": "Ohm's Law (Resistance from V-I slope)",
+            "expression": "R = V / I  (slope of V vs I graph)",
+            "asciiFormula": "R = V / I",
+            "variables": [
+              { "symbol": "V", "meaning": "Potential difference across the wire", "unit": "V" },
+              { "symbol": "I", "meaning": "Electric current through the wire", "unit": "A" },
+              { "symbol": "R", "meaning": "Electrical resistance of the wire", "unit": "Ω" }
+            ]
+          },
+          {
+            "id": "r-per-cm",
+            "label": "Resistance per Unit Length",
+            "expression": "r = R / l_cm  (SI: R / l_m)",
+            "asciiFormula": "r = R / l",
+            "variables": [
+              { "symbol": "r", "meaning": "Resistance per unit length", "unit": "Ω·m⁻¹" },
+              { "symbol": "R", "meaning": "Total wire resistance from slope", "unit": "Ω" },
+              { "symbol": "l", "meaning": "Effective length of the wire", "unit": "m" }
+            ]
+          },
+          {
+            "id": "resistivity",
+            "label": "Resistivity (cross-check)",
+            "expression": "ρ = (R × π × d²) / (4 × l)",
+            "asciiFormula": "rho = (R * pi * d^2) / (4 * l)",
+            "variables": [
+              { "symbol": "ρ", "meaning": "Resistivity of wire material", "unit": "Ω·m" },
+              { "symbol": "d", "meaning": "Mean corrected diameter", "unit": "m" },
+              { "symbol": "l", "meaning": "Effective wire length", "unit": "m" },
+              { "symbol": "R", "meaning": "Resistance from V-I slope", "unit": "Ω" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/ohms-law",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1042,
+        "guidedSteps": [
+          { "id": "select-wire", "instruction": "Wire all 7 jumper leads between brass posts in the 3D circuit." },
+          { "id": "measure-dim", "instruction": "Clamp the screw gauge onto the wire, read d on two axes, and note wire length l in cm." },
+          { "id": "record-vi", "instruction": "Slide the rheostat jockey, push the plug key in briefly, and log 5 (I, V) pairs." },
+          { "id": "compute-rho", "instruction": "Read slope R and compute resistance per centimetre (R/l) in Tab 4." }
+        ],
+        "faultIds": ["key-left-closed", "screw-zero-error", "wrong-polarity", "voltmeter-in-series"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "vi-readings",
+            "title": "Current (I) and Potential Difference (V) Readings",
+            "minRows": 5,
+            "columns": [
+              { "key": "currentA", "label": "Current I", "unit": "A", "decimalPlaces": 2, "range": { "min": 0.02, "max": 0.5 } },
+              { "key": "voltageV", "label": "Voltage V", "unit": "V", "decimalPlaces": 2, "range": { "min": 0.1, "max": 3.0 } },
+              { "key": "ratioOhm", "label": "R = V/I", "unit": "Ω", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-resistance", "label": "Resistance from V-I slope", "formulaRef": "ohms-law", "resultUnit": "Ω", "expectedTolerancePercent": 5, "decimalPlaces": 2 },
+          { "id": "calc-r-per-cm", "label": "Resistance per unit length (R/l)", "formulaRef": "r-per-cm", "resultUnit": "Ω·cm⁻¹", "expectedTolerancePercent": 6, "decimalPlaces": 3 },
+          { "id": "calc-resistivity", "label": "Resistivity (optional cross-check)", "formulaRef": "resistivity", "resultUnit": "Ω·m", "expectedTolerancePercent": 10, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "vi-graph",
+          "type": "scatter-line",
+          "title": "Potential Difference (V) vs Current (I)",
+          "xLabel": "Current (I)",
+          "xUnit": "A",
+          "yLabel": "Potential Difference (V)",
+          "yUnit": "V",
+          "fit": "linear-origin",
+          "referenceNote": "Slope = R (Ω); divide by l (cm) for Ω/cm"
+        },
+        "resultTemplate": "Resistance per centimetre of the wire = {rPerCm} Ω·cm⁻¹ ({rPerM} Ω·m⁻¹)."
+      },
+      "viva": [
+        { "id": "phy1-v1", "type": "recall", "question": "What is the SI unit of resistance per unit length?", "answer": "Ohm per metre (Ω/m); in practical lab sub-units it is reported as ohm per centimetre (Ω/cm).", "options": ["Ω·m", "Ω/m", "Ω", "m/Ω"], "correctIndex": 1 },
+        { "id": "phy1-v2", "type": "conceptual", "question": "Why are alloys like Nichrome or Constantan used instead of copper?", "answer": "They have high resistivity and very small temperature coefficient of resistance, keeping R nearly constant during readings." },
+        { "id": "phy1-v3", "type": "instrument-error", "question": "Why should the plug key be inserted only while recording each reading?", "answer": "Continuous current causes Joule heating, raising temperature and resistance, which bends the V-I curve upward." },
+        { "id": "phy1-v4", "type": "recall", "question": "What does the slope of a V (y-axis) vs I (x-axis) graph give?", "answer": "The electrical resistance R of the wire in ohms." },
+        { "id": "phy1-v5", "type": "conceptual", "question": "How is a voltmeter connected in the circuit and why?", "answer": "In parallel across the test wire; its very high resistance ensures it draws negligible current." },
+        { "id": "phy1-v6", "type": "instrument-error", "question": "What happens to the V-I graph if the wire length is doubled using the same material and thickness?", "answer": "The slope R doubles, while resistance per centimetre (R/l) remains unchanged." },
+        { "id": "phy1-v7", "type": "instrument-error", "question": "What is the least count of a standard screw gauge with 1 mm pitch and 100 circular divisions?", "answer": "0.01 mm." },
+        { "id": "phy1-v8", "type": "application", "question": "What is the difference between an ohmic and a non-ohmic conductor?", "answer": "Ohmic conductors give a straight V-I line through the origin at constant temperature; non-ohmic devices like diodes give curved characteristics." }
+      ],
+      "commonMistakes": [
+        { "id": "key-left-closed", "mistake": "Leaving the plug key closed continuously", "effect": "Joule heating raises wire resistance and curves the V-I line upward.", "fix": "Lift the plug immediately after noting each reading.", "detectableInLab": true },
+        { "id": "screw-zero-error", "mistake": "Ignoring screw gauge zero error", "effect": "Biases diameter d and doubles percentage error in resistivity.", "fix": "Record signed zero error and subtract from observed reading.", "detectableInLab": true },
+        { "id": "wrong-polarity", "mistake": "Reversing meter polarity", "effect": "Needle deflects backward against the stop pin.", "fix": "Connect meter (+) terminals toward battery (+).", "detectableInLab": true },
+        { "id": "voltmeter-in-series", "mistake": "Connecting voltmeter in series", "effect": "High resistance drops circuit current nearly to zero.", "fix": "Connect voltmeter in parallel across the resistance wire.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Ammeter", "unit": "A", "range": [0, 0.5], "leastCount": 0.01, "zeroErrorRange": [-0.01, 0.01] },
+          { "name": "Voltmeter", "unit": "V", "range": [0, 3.0], "leastCount": 0.05, "zeroErrorRange": [-0.05, 0.05] },
+          { "name": "Screw Gauge", "unit": "mm", "range": [0, 25], "leastCount": 0.01, "zeroErrorRange": [-0.05, 0.05] },
+          { "name": "Metre Scale", "unit": "cm", "range": [0, 100], "leastCount": 0.1 }
+        ],
+        "materials": [
+          { "name": "Nichrome", "resistivityOhmM": 1.0e-6, "tempCoeffPerK": 0.0004, "typicalDiameterMm": 0.28, "lengthRangeM": [0.4, 1.0] },
+          { "name": "Constantan (Eureka)", "resistivityOhmM": 4.9e-7, "tempCoeffPerK": 0.00001, "typicalDiameterMm": 0.24, "lengthRangeM": [0.5, 1.0] },
+          { "name": "Manganin", "resistivityOhmM": 4.4e-7, "tempCoeffPerK": 0.00001, "typicalDiameterMm": 0.24, "lengthRangeM": [0.5, 1.0] }
+        ],
+        "graphTarget": "Linear straight line through origin; slope = R (Ω), divide by length l (cm) for Ω/cm."
+      }
+    },
+    {
+      "id": "phy-exp-prism-min-deviation",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section B",
+      "order": 2,
+      "title": "Angle of Minimum Deviation of a Glass Prism",
+      "shortTitle": "Prism Minimum Deviation",
+      "marksWeight": 7,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 042 (2025-26) Section B, Experiment 5",
+      "aim": "To determine the angle of minimum deviation for a given glass prism by plotting a graph between the angle of incidence and the angle of deviation.",
+      "apparatus": [
+        { "name": "Equilateral glass prism", "spec": "Angle A = 60°", "quantity": 1 },
+        { "name": "Drawing board & white sheet", "spec": "A4/A3 flat surface", "quantity": 1 },
+        { "name": "Optical alpins", "spec": "4 sharp pins", "quantity": 4 },
+        { "name": "Protractor", "spec": "LC 1°", "quantity": 1 },
+        { "name": "Scale & sharp pencil", "spec": "LC 0.1 cm", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Keep the angle of incidence between 30° and 60°.", "reason": "Angles below 30° risk total internal reflection inside the prism; above 60° makes the emergent ray grazing." },
+        { "text": "Fix optical pins strictly vertical and at least 5 cm apart.", "reason": "Tilted or closely spaced pins cause large parallax and angular error when sighting rays." },
+        { "text": "Trace the prism boundary carefully before removing it.", "reason": "Moving the prism even slightly shifts all measured angles of deviation." },
+        { "text": "Plot a smooth U-shaped curve through the points, not jagged straight segments.", "reason": "The minimum deviation D_m lies at the smooth trough where i = e." }
+      ],
+      "theory": {
+        "summary": "When a ray of light passes through a glass prism of refracting angle A, it bends twice toward the base. The angle between the incident ray direction and emergent ray direction is the angle of deviation delta = i + e - A.\n\nAs the angle of incidence i increases from 30° to 60°, delta first decreases, reaches a minimum value D_m (at which i = e and the refracted ray travels parallel to the prism base), and then increases again. The refractive index is n = sin((A + D_m)/2) / sin(A/2).",
+        "keyConcepts": [
+          { "term": "Minimum Deviation (D_m)", "definition": "Smallest deviation produced by a prism, occurring symmetrically when i = e and r_1 = r_2 = A/2." },
+          { "term": "Prism Formula", "definition": "n = sin((A + D_m)/2) / sin(A/2) relates refractive index to prism angle and D_m." }
+        ],
+        "formulas": [
+          {
+            "id": "deviation-relation",
+            "label": "Angle of Deviation",
+            "expression": "δ = i + e − A",
+            "asciiFormula": "delta = i + e - A",
+            "variables": [
+              { "symbol": "δ", "meaning": "Angle of deviation", "unit": "°" },
+              { "symbol": "i", "meaning": "Angle of incidence", "unit": "°" },
+              { "symbol": "e", "meaning": "Angle of emergence", "unit": "°" },
+              { "symbol": "A", "meaning": "Angle of the prism", "unit": "°" }
+            ]
+          },
+          {
+            "id": "prism-n",
+            "label": "Refractive Index of Prism Glass",
+            "expression": "n = sin((A + D_m) / 2) / sin(A / 2)",
+            "asciiFormula": "n = sin((A + Dm)/2) / sin(A/2)",
+            "variables": [
+              { "symbol": "n", "meaning": "Refractive index of glass", "unit": "dimensionless" },
+              { "symbol": "A", "meaning": "Prism refracting angle", "unit": "°" },
+              { "symbol": "D_m", "meaning": "Angle of minimum deviation", "unit": "°" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/prism-deviation",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1043,
+        "guidedSteps": [
+          { "id": "place-prism", "instruction": "Drag the equilateral glass prism onto the outlined triangle on the drawing board." },
+          { "id": "set-angle", "instruction": "Adjust the angle of incidence i (35° to 60°) and align pins P3, P4 with the emergent ray." },
+          { "id": "log-curve", "instruction": "Record at least 5 (i, δ) pairs to trace the U-shaped deviation curve." },
+          { "id": "find-dm", "instruction": "Identify the trough D_m and verify glass refractive index n." }
+        ],
+        "faultIds": ["tir-low-angle", "pin-parallax", "prism-shifted"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "prism-readings",
+            "title": "Angle of Incidence (i) vs Angle of Deviation (δ)",
+            "minRows": 5,
+            "columns": [
+              { "key": "incidenceDeg", "label": "Incidence (i)", "unit": "°", "decimalPlaces": 1, "range": { "min": 25, "max": 70 } },
+              { "key": "deviationDeg", "label": "Deviation (δ)", "unit": "°", "decimalPlaces": 1, "range": { "min": 30, "max": 65 } },
+              { "key": "emergenceDeg", "label": "Emergence (e)", "unit": "°", "decimalPlaces": 1, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-dm", "label": "Angle of minimum deviation (D_m)", "formulaRef": "deviation-relation", "resultUnit": "°", "expectedTolerancePercent": 4, "decimalPlaces": 1 },
+          { "id": "calc-n", "label": "Refractive index of prism glass (n)", "formulaRef": "prism-n", "resultUnit": "dimensionless", "expectedTolerancePercent": 5, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "prism-graph",
+          "type": "curve",
+          "title": "Angle of Deviation (δ) vs Angle of Incidence (i)",
+          "xLabel": "Angle of Incidence (i)",
+          "xUnit": "°",
+          "yLabel": "Angle of Deviation (δ)",
+          "yUnit": "°",
+          "fit": "smooth",
+          "referenceNote": "Trough = D_m (where i = e)"
+        },
+        "resultTemplate": "Angle of minimum deviation D_m = {dm}°; Refractive index n = {n}."
+      },
+      "viva": [
+        { "id": "phy2-v1", "type": "recall", "question": "What condition holds at the angle of minimum deviation?", "answer": "The angle of incidence equals the angle of emergence (i = e), and the refracted ray travels parallel to the base of an equilateral prism.", "options": ["i = 90°", "i = e", "δ = A", "r₁ = 0°"], "correctIndex": 1 },
+        { "id": "phy2-v2", "type": "conceptual", "question": "Why does white light disperse into a spectrum inside a glass prism?", "answer": "Glass has slightly different refractive indices for different wavelengths (violet bends more than red), so each colour deviates by a different angle." },
+        { "id": "phy2-v3", "type": "conceptual", "question": "Which colour undergoes maximum deviation and which minimum?", "answer": "Violet deviates most (shortest wavelength, highest n); red deviates least (longest wavelength, lowest n)." },
+        { "id": "phy2-v4", "type": "instrument-error", "question": "Why should pins P1, P2 and P3, P4 be separated by at least 5 cm?", "answer": "Larger spacing reduces angular alignment error caused by pin thickness and parallax." },
+        { "id": "phy2-v5", "type": "recall", "question": "State the relation between i, e, A, and δ for a prism.", "answer": "i + e = A + δ." },
+        { "id": "phy2-v6", "type": "conceptual", "question": "Why is the i vs δ graph asymmetrical (steeper on the left)?", "answer": "At smaller angles of incidence near the critical limit, the rate of change of emergence angle e with i is much steeper than at large i." },
+        { "id": "phy2-v7", "type": "application", "question": "How does D_m change if a glass prism is immersed in water?", "answer": "The relative refractive index decreases, so the angle of minimum deviation decreases." },
+        { "id": "phy2-v8", "type": "recall", "question": "Does a glass slab produce deviation like a prism?", "answer": "No; parallel faces cause lateral shift only, with zero net angular deviation (δ = 0)." }
+      ],
+      "commonMistakes": [
+        { "id": "tir-low-angle", "mistake": "Choosing incidence angle below ~30°", "effect": "Ray undergoes total internal reflection on the second face and does not emerge.", "fix": "Keep incidence between 35° and 60°.", "detectableInLab": true },
+        { "id": "pin-parallax", "mistake": "Placing sighting pins P3 and P4 off the emergent ray line", "effect": "Measures wrong emergence angle e and distorts the U-curve.", "fix": "Sight pins in a single collinear line through the glass face at eye level.", "detectableInLab": true },
+        { "id": "prism-shifted", "mistake": "Not keeping the prism aligned inside its traced outline", "effect": "Shifts deviation readings unpredictably across trials.", "fix": "Reset prism snugly inside its penciled equilateral triangle.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Protractor", "unit": "°", "range": [0, 180], "leastCount": 1 },
+          { "name": "Glass Prism", "unit": "°", "range": [0, 60], "leastCount": 1 }
+        ],
+        "graphTarget": "Smooth asymmetric U-shaped curve; lowest point gives D_m."
+      }
+    },
+    {
+      "id": "phy-exp-concave-mirror-focal",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section B",
+      "order": 3,
+      "title": "Focal Length of a Concave Mirror (u-v Method)",
+      "shortTitle": "Concave Mirror Focal Length",
+      "marksWeight": 7,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 042 (2025-26) Section B, Experiment 1",
+      "aim": "To find the value of v for different values of u in case of a concave mirror and to find the focal length.",
+      "apparatus": [
+        { "name": "Optical bench with metre scale", "spec": "150 cm, LC 0.1 cm", "quantity": 1 },
+        { "name": "Concave mirror on upright", "spec": "f ≈ -12 to -20 cm", "quantity": 1 },
+        { "name": "Illuminated object pin / candle", "spec": "Mounted on upright", "quantity": 1 },
+        { "name": "Image screen / parallax pin", "spec": "Mounted on upright", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Align the pole of the mirror and tips of object/screen at the same horizontal height.", "reason": "Ensures rays stay close to the principal axis (paraxial approximation)." },
+        { "text": "Place the object beyond the focal length F when forming a real inverted image.", "reason": "Inside F, a concave mirror produces a virtual erect image that cannot be caught on a screen." },
+        { "text": "Apply Cartesian sign convention: u < 0, v < 0 (real), and f < 0.", "reason": "Consistent signs keep 1/f = 1/v + 1/u valid for both numerical and graphical calculations." },
+        { "text": "Record and subtract any bench index correction between mirror pole and scale mark.", "reason": "Index error systematically shifts every measured u and v." }
+      ],
+      "theory": {
+        "summary": "A concave mirror converges parallel paraxial rays to a real principal focus in front of its reflecting surface. Under the New Cartesian Sign Convention, distances measured against incident light are negative, so for a real inverted image both u and v are negative and f < 0.\n\nThe mirror formula states 1/f = 1/v + 1/u, giving f = (u * v) / (u + v). Plotting 1/v against 1/u gives a straight line with both intercepts equal to 1/f.",
+        "keyConcepts": [
+          { "term": "Cartesian Sign Convention", "definition": "Pole is origin; distances opposite to incident light are negative (concave mirror f < 0)." },
+          { "term": "Real Inverted Image", "definition": "Formed in front of a concave mirror whenever |u| > |f|; sharp on a screen." }
+        ],
+        "formulas": [
+          {
+            "id": "mirror-formula",
+            "label": "Mirror Formula",
+            "expression": "f = (u × v) / (u + v)",
+            "asciiFormula": "f = (u * v) / (u + v)",
+            "variables": [
+              { "symbol": "f", "meaning": "Focal length of concave mirror", "unit": "cm" },
+              { "symbol": "u", "meaning": "Object distance (negative)", "unit": "cm" },
+              { "symbol": "v", "meaning": "Image distance (negative for real)", "unit": "cm" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/concave-mirror",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1044,
+        "guidedSteps": [
+          { "id": "find-rough-f", "instruction": "Estimate rough focal length by placing the lit object far back and focusing onto the screen." },
+          { "id": "drag-object", "instruction": "Drag the object upright to at least 5 positions beyond F (|u| > |f|)." },
+          { "id": "focus-screen", "instruction": "Slide the white screen upright along the optical bench until the inverted image is razor-sharp." },
+          { "id": "compute-f", "instruction": "Log each (u, v) pair and check mean focal length f in Tab 4." }
+        ],
+        "faultIds": ["virtual-image-zone", "blurred-screen", "sign-error"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "uv-readings",
+            "title": "Object Distance (u) and Image Distance (v)",
+            "minRows": 5,
+            "columns": [
+              { "key": "uCm", "label": "Object u", "unit": "cm", "decimalPlaces": 1, "range": { "min": -120, "max": -10 } },
+              { "key": "vCm", "label": "Image v", "unit": "cm", "decimalPlaces": 1, "range": { "min": -140, "max": -10 } },
+              { "key": "fCm", "label": "f = uv/(u+v)", "unit": "cm", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-f", "label": "Mean focal length (f)", "formulaRef": "mirror-formula", "resultUnit": "cm", "expectedTolerancePercent": 5, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "uv-graph",
+          "type": "curve",
+          "title": "Image Distance (v) vs Object Distance (u)",
+          "xLabel": "u",
+          "xUnit": "cm",
+          "yLabel": "v",
+          "yUnit": "cm",
+          "fit": "smooth",
+          "referenceNote": "At u = v = 2f, image is same size"
+        },
+        "resultTemplate": "Focal length of the concave mirror, f = {f} cm (negative by Cartesian convention)."
+      },
+      "viva": [
+        { "id": "phy3-v1", "type": "recall", "question": "What is the sign of the focal length of a concave mirror under Cartesian sign convention?", "answer": "Negative, because the principal focus lies in front of the mirror opposite to the incident ray direction.", "options": ["Positive", "Negative", "Zero", "Depends on u"], "correctIndex": 1 },
+        { "id": "phy3-v2", "type": "conceptual", "question": "Where is the image formed when an object is placed at the centre of curvature (u = -2f)?", "answer": "At the centre of curvature itself (v = -2f), real, inverted, and equal in size to the object." },
+        { "id": "phy3-v3", "type": "conceptual", "question": "Why can no real image be captured on the screen when the object is between P and F?", "answer": "Reflected rays diverge, forming a virtual, erect, magnified image behind the mirror." },
+        { "id": "phy3-v4", "type": "recall", "question": "What is the relationship between focal length f and radius of curvature R?", "answer": "f = R / 2 (for paraxial rays)." },
+        { "id": "phy3-v5", "type": "instrument-error", "question": "What is index error on an optical bench?", "answer": "The difference between the observed scale separation of mirror pole and needle tip and their actual measured distance." },
+        { "id": "phy3-v6", "type": "conceptual", "question": "What shape is the 1/v vs 1/u graph for a concave mirror?", "answer": "A straight line of slope -1 cutting both axes at 1/f." },
+        { "id": "phy3-v7", "type": "application", "question": "Why are concave mirrors used as shaving mirrors and solar concentrators?", "answer": "Near the pole they give an erect magnified virtual image; for distant parallel rays they concentrate energy at the focus." },
+        { "id": "phy3-v8", "type": "instrument-error", "question": "How do you remove parallax between the real image and a sighting needle?", "answer": "Move your eye sideways and shift the needle until both tips stay glued together with no relative shift." }
+      ],
+      "commonMistakes": [
+        { "id": "virtual-image-zone", "mistake": "Moving the object closer than the focal point F", "effect": "Image turns virtual and cannot be formed on the screen.", "fix": "Keep |u| > |f| (usually > 1.2 |f| for clear readings).", "detectableInLab": true },
+        { "id": "blurred-screen", "mistake": "Logging v before bringing the screen to sharp focus", "effect": "Gives wrong focal length f and scatters the u-v curve.", "fix": "Slide screen until sharpness gauge hits >= 92%.", "detectableInLab": true },
+        { "id": "sign-error", "mistake": "Entering positive u or v values instead of negative Cartesian signs", "effect": "Flips sign of calculated focal length.", "fix": "Keep u < 0 and v < 0 for real images in front of the mirror.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Optical Bench Scale", "unit": "cm", "range": [0, 150], "leastCount": 0.1 }
+        ],
+        "signConvention": "New Cartesian: Pole at origin; real object u < 0, real image v < 0, concave mirror f < 0.",
+        "graphTarget": "Hyperbolic u-v curve symmetric about u = v = 2f."
+      }
+    },
+    {
+      "id": "phy-exp-metre-bridge-resistivity",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section A",
+      "order": 4,
+      "title": "Resistance & Specific Resistance Using a Metre Bridge",
+      "shortTitle": "Metre Bridge Resistivity",
+      "marksWeight": 7,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 042 (2025-26) Section A, Experiment 2",
+      "aim": "To find resistance of a given wire using a metre bridge and hence determine the resistivity (specific resistance) of its material.",
+      "apparatus": [
+        { "name": "Metre bridge (100 cm wire)", "spec": "Constantan/Manganin uniform wire, LC 0.1 cm", "quantity": 1 },
+        { "name": "Resistance box", "spec": "0.5-50 Ω brass plugs", "quantity": 1 },
+        { "name": "Center-zero galvanometer", "spec": "Sensitive moving-coil", "quantity": 1 },
+        { "name": "Jockey with sliding contact", "spec": "Tap-contact brass edge", "quantity": 1 },
+        { "name": "Leclanche cell / DC supply", "spec": "1.5-2 V", "quantity": 1 },
+        { "name": "Screw gauge", "spec": "Pitch 1 mm, LC 0.01 mm", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Do not rub or drag the jockey forcefully along the wire.", "reason": "Scraping alters the cross-sectional area of the wire and spoils uniformity." },
+        { "text": "Choose known resistance R so the null point falls between 30 cm and 70 cm.", "reason": "Minimises end-resistance and percentage error in measuring l and (100 - l)." },
+        { "text": "Check opposite deflections at 0 cm and 100 cm before searching for the null point.", "reason": "Confirms circuit continuity and correct bridge connections." },
+        { "text": "Apply screw gauge zero error correction before computing d.", "reason": "Diameter is squared in rho = X * pi * d^2 / (4 * L)." }
+      ],
+      "theory": {
+        "summary": "A metre bridge works on the principle of a balanced Wheatstone bridge. A uniform 100 cm resistance wire forms two ratio arms of lengths l and (100 - l). When the galvanometer shows zero deflection, X / R = l / (100 - l), giving unknown resistance X = R * l / (100 - l).\n\nKnowing wire length L and mean corrected diameter d from the screw gauge, the specific resistance (resistivity) is rho = (X * pi * d^2) / (4 * L).",
+        "keyConcepts": [
+          { "term": "Wheatstone Null Condition", "definition": "No current flows through the galvanometer when P/Q = R/X." },
+          { "term": "Specific Resistance (rho)", "definition": "Material constant equal to resistance of a 1 m long conductor of 1 m^2 cross-section." }
+        ],
+        "formulas": [
+          {
+            "id": "mb-balance",
+            "label": "Metre Bridge Balance Equation",
+            "expression": "X = R × l / (100 − l)",
+            "asciiFormula": "X = R * l / (100 - l)",
+            "variables": [
+              { "symbol": "X", "meaning": "Unknown wire resistance", "unit": "Ω" },
+              { "symbol": "R", "meaning": "Known resistance from box", "unit": "Ω" },
+              { "symbol": "l", "meaning": "Balancing length from X end", "unit": "cm" }
+            ]
+          },
+          {
+            "id": "mb-rho",
+            "label": "Specific Resistance (Resistivity)",
+            "expression": "ρ = (X × π × d²) / (4 × L)",
+            "asciiFormula": "rho = (X * pi * d^2) / (4 * L)",
+            "variables": [
+              { "symbol": "ρ", "meaning": "Specific resistance", "unit": "Ω·m" },
+              { "symbol": "X", "meaning": "Mean unknown resistance", "unit": "Ω" },
+              { "symbol": "d", "meaning": "Corrected wire diameter", "unit": "m" },
+              { "symbol": "L", "meaning": "Length of unknown wire", "unit": "m" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/metre-bridge",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1045,
+        "guidedSteps": [
+          { "id": "pick-r", "instruction": "Pull plugs in the Resistance Box to select a known resistance R (aim for null between 30 and 70 cm)." },
+          { "id": "find-null", "instruction": "Drag the jockey along the 100 cm wire until the galvanometer needle centers at zero." },
+          { "id": "log-trials", "instruction": "Repeat for at least 3 different R values and compute mean X." },
+          { "id": "measure-d", "instruction": "Note wire length L and diameter d to compute resistivity ρ." }
+        ],
+        "faultIds": ["end-zone-null", "non-null-log"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "mb-readings",
+            "title": "Metre Bridge Balancing Lengths",
+            "minRows": 3,
+            "columns": [
+              { "key": "rBoxOhm", "label": "Known R", "unit": "Ω", "decimalPlaces": 1, "range": { "min": 0.5, "max": 50 } },
+              { "key": "nullCm", "label": "Null length l", "unit": "cm", "decimalPlaces": 1, "range": { "min": 5, "max": 95 } },
+              { "key": "xOhm", "label": "Unknown X", "unit": "Ω", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-x", "label": "Mean unknown resistance (X)", "formulaRef": "mb-balance", "resultUnit": "Ω", "expectedTolerancePercent": 5, "decimalPlaces": 2 },
+          { "id": "calc-rho", "label": "Specific resistance (ρ)", "formulaRef": "mb-rho", "resultUnit": "Ω·m", "expectedTolerancePercent": 10, "decimalPlaces": 2 }
+        ],
+        "graph": {
+          "id": "mb-graph",
+          "type": "scatter-line",
+          "title": "Known Resistance R vs Ratio l/(100-l)",
+          "xLabel": "Known R",
+          "xUnit": "Ω",
+          "yLabel": "Null Length l",
+          "yUnit": "cm",
+          "fit": "none"
+        },
+        "resultTemplate": "Unknown resistance X = {x} Ω; Specific resistance ρ = {rho} Ω·m."
+      },
+      "viva": [
+        { "id": "phy4-v1", "type": "recall", "question": "On what principle does a metre bridge work?", "answer": "The balanced Wheatstone bridge principle (P/Q = R/S).", "options": ["Kirchhoff's voltage loop", "Balanced Wheatstone bridge", "Faraday's law", "Ampere's law"], "correctIndex": 1 },
+        { "id": "phy4-v2", "type": "conceptual", "question": "Why should the null point be obtained near the middle (40-60 cm) of the wire?", "answer": "At the middle, the percentage error in l and (100 - l) as well as end-resistance error are minimised." },
+        { "id": "phy4-v3", "type": "conceptual", "question": "Why are thick copper strips used to bridge the gaps on a metre bridge?", "answer": "Thick copper has negligible resistance so it does not add error to the ratio arms." },
+        { "id": "phy4-v4", "type": "conceptual", "question": "What happens if the battery and galvanometer positions are interchanged at balance?", "answer": "The balance point stays unchanged." },
+        { "id": "phy4-v5", "type": "instrument-error", "question": "Why is the wire made of Constantan or Manganin?", "answer": "High resistivity and negligible temperature coefficient keep resistance uniform during current flow." },
+        { "id": "phy4-v6", "type": "instrument-error", "question": "Why should you not slide the jockey while pressing hard?", "answer": "Scraping thins the wire locally, destroying its uniform cross-section." },
+        { "id": "phy4-v7", "type": "application", "question": "How is end error eliminated in practice?", "answer": "By interchanging R and X across the two gaps and averaging the two calculated resistances." },
+        { "id": "phy4-v8", "type": "recall", "question": "Can a metre bridge accurately measure very low (<0.05 Ω) or very high (>100 kΩ) resistances?", "answer": "No; contact/end resistance dominates very low values and sensitivity collapses for very high values." }
+      ],
+      "commonMistakes": [
+        { "id": "end-zone-null", "mistake": "Recording a null point near the ends (< 20 cm or > 80 cm)", "effect": "Amplifies end resistance and percentage reading error.", "fix": "Adjust known R in the resistance box so l falls between 30 and 70 cm.", "detectableInLab": true },
+        { "id": "non-null-log", "mistake": "Logging length while galvanometer still deflects", "effect": "Violates Wheatstone balance condition and biases X.", "fix": "Nudge jockey until galvanometer needle reads zero.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Metre Bridge Scale", "unit": "cm", "range": [0, 100], "leastCount": 0.1 },
+          { "name": "Resistance Box", "unit": "Ω", "range": [0.5, 50], "leastCount": 0.5 },
+          { "name": "Screw Gauge", "unit": "mm", "range": [0, 25], "leastCount": 0.01 }
+        ],
+        "materials": [
+          { "name": "Nichrome", "resistivityOhmM": 1.0e-6, "tempCoeffPerK": 0.0004, "typicalDiameterMm": 0.28, "lengthRangeM": [0.4, 1.0] }
+        ]
+      }
+    },
+    {
+      "id": "phy-exp-galvanometer-half-deflection",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section A",
+      "order": 5,
+      "title": "Galvanometer Resistance & Figure of Merit (Half-Deflection)",
+      "shortTitle": "Galvanometer Half-Deflection",
+      "marksWeight": 7,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 042 (2025-26) Section A, Experiment 4",
+      "aim": "To determine resistance of a galvanometer by half-deflection method and to find its figure of merit.",
+      "apparatus": [
+        { "name": "Weston moving-coil galvanometer", "spec": "0-30 divisions center-zero", "quantity": 1 },
+        { "name": "High resistance box (R)", "spec": "0-10000 Ω", "quantity": 1 },
+        { "name": "Shunt resistance box (S)", "spec": "0-500 Ω", "quantity": 1 },
+        { "name": "Two one-way plug keys (K1, K2)", "spec": "Brass plugs", "quantity": 2 },
+        { "name": "Battery / cell", "spec": "EMF E = 2 V or 3 V", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Always keep a very high resistance (R >> G) unplugged before inserting K1.", "reason": "Prevents excessive current from burning or pegging the delicate galvanometer coil." },
+        { "text": "Keep K2 open while measuring the full deflection theta.", "reason": "Closing K2 shunts the galvanometer and lowers the current flowing through it." },
+        { "text": "Take theta as an even number of divisions.", "reason": "Makes half-deflection theta/2 exact on the scale without interpolation." },
+        { "text": "Ensure all plugs in both resistance boxes are tight.", "reason": "Loose plugs introduce stray contact resistance." }
+      ],
+      "theory": {
+        "summary": "In the half-deflection method, a high resistance R is connected in series with the galvanometer and battery via key K1, producing deflection theta. Next, key K2 closes a shunt resistance S in parallel with the galvanometer, adjusted until the deflection falls exactly to theta/2.\n\nWhen R >> S, total circuit current stays nearly constant, so G = (R * S) / (R - S) ≈ S. The figure of merit k is the current required for 1 scale division: k = E / ((R + G) * theta).",
+        "keyConcepts": [
+          { "term": "Half-Deflection Condition", "definition": "Closing S splits the current equally between G and S when G = R*S/(R - S)." },
+          { "term": "Figure of Merit (k)", "definition": "Current per unit scale deflection of the galvanometer in A/div." }
+        ],
+        "formulas": [
+          {
+            "id": "galv-g",
+            "label": "Galvanometer Resistance (G)",
+            "expression": "G = (R × S) / (R − S)",
+            "asciiFormula": "G = (R * S) / (R - S)",
+            "variables": [
+              { "symbol": "G", "meaning": "Galvanometer coil resistance", "unit": "Ω" },
+              { "symbol": "R", "meaning": "Series high resistance", "unit": "Ω" },
+              { "symbol": "S", "meaning": "Shunt resistance for half deflection", "unit": "Ω" }
+            ]
+          },
+          {
+            "id": "galv-k",
+            "label": "Figure of Merit (k)",
+            "expression": "k = E / ((R + G) × θ)",
+            "asciiFormula": "k = E / ((R + G) * theta)",
+            "variables": [
+              { "symbol": "k", "meaning": "Current per division", "unit": "A·div⁻¹" },
+              { "symbol": "E", "meaning": "EMF of battery/cell", "unit": "V" },
+              { "symbol": "θ", "meaning": "Full deflection before shunting", "unit": "div" },
+              { "symbol": "R", "meaning": "Series high resistance", "unit": "Ω" },
+              { "symbol": "G", "meaning": "Galvanometer resistance", "unit": "Ω" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/galvanometer-half-defl",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1046,
+        "guidedSteps": [
+          { "id": "set-r", "instruction": "Set high resistance R (e.g. 4000-8000 Ω) with K2 open, then push plug K1 in to read even deflection θ." },
+          { "id": "shunt-half", "instruction": "Push plug K2 in and adjust shunt S until deflection drops to exactly θ/2." },
+          { "id": "log-trials", "instruction": "Log at least 4 sets of (R, θ, S) across different deflections." }
+        ],
+        "faultIds": ["r-too-low", "not-half-defl"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "galv-readings",
+            "title": "Half-Deflection Readings",
+            "minRows": 3,
+            "columns": [
+              { "key": "rOhm", "label": "High R", "unit": "Ω", "decimalPlaces": 0, "range": { "min": 500, "max": 12000 } },
+              { "key": "thetaDiv", "label": "Deflection θ", "unit": "div", "decimalPlaces": 1, "range": { "min": 4, "max": 30 } },
+              { "key": "sOhm", "label": "Shunt S", "unit": "Ω", "decimalPlaces": 1, "range": { "min": 10, "max": 300 } },
+              { "key": "gOhm", "label": "G = RS/(R-S)", "unit": "Ω", "decimalPlaces": 1, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-g", "label": "Mean galvanometer resistance (G)", "formulaRef": "galv-g", "resultUnit": "Ω", "expectedTolerancePercent": 5, "decimalPlaces": 1 },
+          { "id": "calc-k", "label": "Mean figure of merit (k)", "formulaRef": "galv-k", "resultUnit": "A·div⁻¹", "expectedTolerancePercent": 6, "decimalPlaces": 6 }
+        ],
+        "resultTemplate": "Galvanometer resistance G = {g} Ω; Figure of merit k = {k} A·div⁻¹."
+      },
+      "viva": [
+        { "id": "phy5-v1", "type": "recall", "question": "Define the figure of merit of a galvanometer.", "answer": "The current required to produce a unit deflection (1 division) on the galvanometer scale, measured in A/div.", "options": ["Voltage per ohm", "Current per division", "Resistance per division", "Power per volt"], "correctIndex": 1 },
+        { "id": "phy5-v2", "type": "conceptual", "question": "Why is this method called the half-deflection method?", "answer": "Because shunt resistance S is adjusted until the initial deflection theta reduces to exactly theta/2." },
+        { "id": "phy5-v3", "type": "conceptual", "question": "Why must R be much larger than S (R >> S)?", "answer": "So that closing shunt key K2 keeps total circuit current practically unchanged." },
+        { "id": "phy5-v4", "type": "recall", "question": "What happens to G = RS/(R - S) when R >> S?", "answer": "R - S ≈ R, so G is approximately equal to the shunt resistance S." },
+        { "id": "phy5-v5", "type": "conceptual", "question": "Why is a moving-coil galvanometer preferred over a tangent galvanometer?", "answer": "It has a radial uniform magnetic field (linear scale), high sensitivity, and is unaffected by Earth's magnetic field." },
+        { "id": "phy5-v6", "type": "instrument-error", "question": "What happens if K1 is closed with R = 0 Ω?", "answer": "Full battery current surges through the galvanometer, pinning the needle violently and damaging the coil." },
+        { "id": "phy5-v7", "type": "application", "question": "How is a galvanometer converted into an ammeter?", "answer": "By connecting a very small shunt resistance in parallel across it." },
+        { "id": "phy5-v8", "type": "application", "question": "How is a galvanometer converted into a voltmeter?", "answer": "By connecting a very large multiplier resistance in series with it." }
+      ],
+      "commonMistakes": [
+        { "id": "r-too-low", "mistake": "Setting series resistance R too low before closing K1", "effect": "Needle slams off-scale past 30 divisions (overload).", "fix": "Start with high R (e.g. 5000 Ω) before pushing K1.", "detectableInLab": true },
+        { "id": "not-half-defl", "mistake": "Logging S before deflection reaches exact θ/2", "effect": "Produces systematic error in G and k.", "fix": "Adjust shunt S carefully until needle sits at exactly half of θ.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Galvanometer", "unit": "div", "range": [0, 30], "leastCount": 0.5 },
+          { "name": "High Resistance Box R", "unit": "Ω", "range": [0, 10000], "leastCount": 100 },
+          { "name": "Shunt Box S", "unit": "Ω", "range": [0, 500], "leastCount": 1 }
+        ]
+      }
+    },
+    {
+      "id": "phy-exp-potentiometer-internal-res",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section A (Optional / Legacy)",
+      "order": 6,
+      "title": "Internal Resistance of a Primary Cell Using Potentiometer",
+      "shortTitle": "Potentiometer (Internal r)",
+      "marksWeight": 7,
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "syllabusRef": "Legacy CBSE 042 / State Board — Optional Reference",
+      "aim": "To determine the internal resistance of a given primary cell using a potentiometer.",
+      "apparatus": [
+        { "name": "Potentiometer (4-wire / 400 cm)", "spec": "LC 0.1 cm", "quantity": 1 },
+        { "name": "Primary cell (Leclanche / dry cell)", "spec": "E ≈ 1.4-1.5 V", "quantity": 1 },
+        { "name": "Driver battery eliminator", "spec": "3-4 V DC (E_driver > E_cell)", "quantity": 1 },
+        { "name": "Resistance box (shunt R)", "spec": "1-20 Ω", "quantity": 1 },
+        { "name": "Center-zero galvanometer + jockey", "spec": "High sensitivity", "quantity": 1 },
+        { "name": "Two plug keys (K1, K2) & rheostat", "spec": "Standard bench gear", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Ensure the driver battery EMF is strictly greater than the primary cell EMF.", "reason": "Otherwise no balance point exists anywhere along the potentiometer wire." },
+        { "text": "Connect positive terminals of both driver battery and test cell to the same zero end A.", "reason": "Opposing polarity is required to get a null deflection." },
+        { "text": "Keep K2 closed only briefly while locating l_2.", "reason": "Drawing continuous current polarizes the primary cell and drifts its EMF." },
+        { "text": "Do not scrape the jockey hard against the potentiometer wire.", "reason": "Maintains uniform wire thickness and potential gradient." }
+      ],
+      "theory": {
+        "summary": "With shunt key K2 open, the primary cell supplies no current, so its full EMF E balances against potentiometer length l_1 (E = phi * l_1). When K2 closes across external resistance R, the terminal voltage V balances against a shorter length l_2 (V = phi * l_2).\n\nSince E / V = (R + r) / R = l_1 / l_2, the internal resistance of the cell is r = R * (l_1 - l_2) / l_2.",
+        "keyConcepts": [
+          { "term": "Null-Method Measurement", "definition": "At balance the potentiometer draws zero current from the cell, measuring true EMF E." },
+          { "term": "Internal Resistance (r)", "definition": "Opposition offered by the electrolyte and electrodes inside a cell to current flow." }
+        ],
+        "formulas": [
+          {
+            "id": "pot-r",
+            "label": "Internal Resistance of Primary Cell",
+            "expression": "r = R × (l₁ − l₂) / l₂",
+            "asciiFormula": "r = R * (l1 - l2) / l2",
+            "variables": [
+              { "symbol": "r", "meaning": "Internal resistance of primary cell", "unit": "Ω" },
+              { "symbol": "R", "meaning": "Shunt resistance connected via K2", "unit": "Ω" },
+              { "symbol": "l₁", "meaning": "Balance length with K2 open", "unit": "cm" },
+              { "symbol": "l₂", "meaning": "Balance length with K2 closed", "unit": "cm" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/potentiometer-internal",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1047,
+        "guidedSteps": [
+          { "id": "find-l1", "instruction": "With K2 OPEN, slide the jockey along the 400 cm wire to find null point l₁." },
+          { "id": "set-shunt", "instruction": "Select a shunt resistance R (e.g. 2-10 Ω) and push plug K2 IN." },
+          { "id": "find-l2", "instruction": "Slide the jockey to locate shorter null point l₂ and log (R, l₁, l₂)." },
+          { "id": "compute-r", "instruction": "Repeat for 3 values of R and verify mean internal resistance r." }
+        ],
+        "faultIds": ["l2-not-balanced", "k2-polarization"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "pot-readings",
+            "title": "Potentiometer Balance Lengths",
+            "minRows": 3,
+            "columns": [
+              { "key": "rOhm", "label": "Shunt R", "unit": "Ω", "decimalPlaces": 1, "range": { "min": 1, "max": 25 } },
+              { "key": "l1Cm", "label": "Open l₁", "unit": "cm", "decimalPlaces": 1, "range": { "min": 100, "max": 395 } },
+              { "key": "l2Cm", "label": "Closed l₂", "unit": "cm", "decimalPlaces": 1, "range": { "min": 40, "max": 390 } },
+              { "key": "internalROhm", "label": "r = R(l₁-l₂)/l₂", "unit": "Ω", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-r-int", "label": "Mean internal resistance (r)", "formulaRef": "pot-r", "resultUnit": "Ω", "expectedTolerancePercent": 6, "decimalPlaces": 2 }
+        ],
+        "resultTemplate": "Internal resistance of the primary cell, r = {r} Ω."
+      },
+      "viva": [
+        { "id": "phy6-v1", "type": "conceptual", "question": "Why is a potentiometer superior to a voltmeter for measuring EMF?", "answer": "At the null point it draws zero current from the cell, giving the true open-circuit EMF instead of a lower terminal voltage.", "options": ["It is cheaper", "It draws zero current at balance", "It uses AC power", "It has low resistance"], "correctIndex": 1 },
+        { "id": "phy6-v2", "type": "recall", "question": "Why is l2 always smaller than l1?", "answer": "When K2 closes, current flows through R and internal resistance r causes a drop Ir, making terminal voltage V = E - Ir smaller than E." },
+        { "id": "phy6-v3", "type": "conceptual", "question": "What is meant by potential gradient of a potentiometer wire?", "answer": "The potential drop per unit length along the wire (phi = V/L, SI unit V/m)." },
+        { "id": "phy6-v4", "type": "instrument-error", "question": "What happens if the driver battery EMF is less than the test cell EMF?", "answer": "The galvanometer deflects in the same direction everywhere and no balance point is found." },
+        { "id": "phy6-v5", "type": "conceptual", "question": "How can you increase the sensitivity of a potentiometer?", "answer": "Increase wire length or reduce current via the rheostat so the potential gradient becomes smaller." },
+        { "id": "phy6-v6", "type": "recall", "question": "Does internal resistance of a primary cell stay strictly constant with age?", "answer": "No; it generally increases as the electrolyte degrades and polarization builds up." },
+        { "id": "phy6-v7", "type": "instrument-error", "question": "Why are both positive terminals connected to end A?", "answer": "So the EMF of the test cell opposes the potential drop along the wire to allow zero net current." },
+        { "id": "phy6-v8", "type": "application", "question": "What is the internal resistance of an ideal cell?", "answer": "Zero ohms." }
+      ],
+      "commonMistakes": [
+        { "id": "l2-not-balanced", "mistake": "Recording l1 or l2 while galvanometer still deflects", "effect": "Violates zero-current condition and skews r.", "fix": "Move jockey precisely until galvanometer reads 0.", "detectableInLab": true },
+        { "id": "k2-polarization", "mistake": "Leaving shunt key K2 closed continuously", "effect": "Cell polarizes slightly, lowering l2 over time.", "fix": "Close K2 only while locating l2 and open between trials.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Potentiometer Wire Scale", "unit": "cm", "range": [0, 400], "leastCount": 0.1 },
+          { "name": "Shunt Resistance Box", "unit": "Ω", "range": [1, 25], "leastCount": 0.5 }
+        ]
+      }
+    },
+    {
+      "id": "phy-exp-liquid-ri-convex-lens",
+      "subject": "physics",
+      "category": "experiment",
+      "section": "Section B",
+      "order": 7,
+      "title": "Refractive Index of a Liquid Using Convex Lens & Plane Mirror",
+      "shortTitle": "Liquid RI (Convex Lens)",
+      "marksWeight": 7,
+      "difficulty": "advanced",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 042 (2025-26) Section B, Experiment 7",
+      "aim": "To find the refractive index of a liquid by using a convex lens and a plane mirror.",
+      "apparatus": [
+        { "name": "Convex lens", "spec": "f ≈ 15-20 cm", "quantity": 1 },
+        { "name": "Plane mirror", "spec": "Flat horizontal base", "quantity": 1 },
+        { "name": "Vertical optical pin on retort stand", "spec": "Adjustable height, LC 0.1 cm", "quantity": 1 },
+        { "name": "Dropper bottle with test liquid", "spec": "Water / glycerine / oil", "quantity": 1 },
+        { "name": "Spherometer", "spec": "For lower radius R (given / measured)", "quantity": 1 }
+      ],
+      "precautions": [
+        { "text": "Use only a thin layer (few drops) of liquid beneath the lens.", "reason": "Just enough liquid is needed to form a clean plano-concave liquid lens without overflowing." },
+        { "text": "Clean both the plane mirror and lens surfaces before adding liquid.", "reason": "Air bubbles or dust distort the inverted image." },
+        { "text": "Measure distances from both the lens top and mirror surface and average them.", "reason": "Approximates distance to the optical center of the thin lens." },
+        { "text": "Remove parallax strictly while looking vertically downward along the pin.", "reason": "Sideways viewing shifts the apparent alignment height." }
+      ],
+      "theory": {
+        "summary": "A convex lens resting on a horizontal plane mirror reflects rays back along their own path when an object pin sits at its focus f_g. When a few drops of liquid are placed between the lens and mirror, the trapped liquid forms a plano-concave liquid lens of focal length f_l and flat bottom surface.\n\nThe combination focal length F satisfies 1/F = 1/f_g + 1/f_l, so f_l = (F * f_g) / (f_g - F). Since the liquid lens has R_1 = -R (matching the convex lens bottom surface) and R_2 = infinity, the lens maker's formula gives n_liquid = 1 + R / |f_l|.",
+        "keyConcepts": [
+          { "term": "Plano-Concave Liquid Lens", "definition": "Trapped liquid beneath the convex lens behaves like a diverging lens of negative focal length f_l." },
+          { "term": "Self-Collimation Principle", "definition": "At the focus, rays leave the lens parallel, reflect straight back off the mirror, and form an inverted tip-to-tip image." }
+        ],
+        "formulas": [
+          {
+            "id": "combo-lens",
+            "label": "Liquid Lens Focal Length",
+            "expression": "f_l = (F × f_g) / (f_g − F)",
+            "asciiFormula": "fl = (F * fg) / (fg - F)",
+            "variables": [
+              { "symbol": "f_l", "meaning": "Focal length of plano-concave liquid lens", "unit": "cm" },
+              { "symbol": "f_g", "meaning": "Focal length of convex glass lens alone", "unit": "cm" },
+              { "symbol": "F", "meaning": "Combination focal length with liquid", "unit": "cm" }
+            ]
+          },
+          {
+            "id": "liquid-ri",
+            "label": "Refractive Index of Liquid",
+            "expression": "n = 1 + R / |f_l|",
+            "asciiFormula": "n = 1 + R / abs(fl)",
+            "variables": [
+              { "symbol": "n", "meaning": "Refractive index of test liquid", "unit": "dimensionless" },
+              { "symbol": "R", "meaning": "Radius of curvature of lower lens face", "unit": "cm" },
+              { "symbol": "f_l", "meaning": "Focal length of liquid lens", "unit": "cm" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "physics/liquid-ri-convex-lens",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1048,
+        "guidedSteps": [
+          { "id": "measure-fg", "instruction": "Adjust the vertical optical pin height until tip-to-tip parallax vanishes; log f_g." },
+          { "id": "add-liquid", "instruction": "Drag the dropper bottle over the plane mirror to add liquid beneath the lens." },
+          { "id": "measure-F", "instruction": "Raise the vertical pin until parallax disappears again; log combination focal length F." },
+          { "id": "compute-n", "instruction": "Verify liquid refractive index n = 1 + R / |f_l| in Tab 4." }
+        ],
+        "faultIds": ["no-liquid-added", "parallax-remaining"]
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "ri-readings",
+            "title": "Focal Lengths (f_g, F) and Radius R",
+            "minRows": 1,
+            "columns": [
+              { "key": "liquidName", "label": "Liquid", "unit": "label" },
+              { "key": "fgCm", "label": "Glass f_g", "unit": "cm", "decimalPlaces": 1, "range": { "min": 8, "max": 35 } },
+              { "key": "fComboCm", "label": "Combo F", "unit": "cm", "decimalPlaces": 1, "range": { "min": 10, "max": 60 } },
+              { "key": "radiusCm", "label": "Radius R", "unit": "cm", "decimalPlaces": 1, "range": { "min": 8, "max": 40 } },
+              { "key": "nLiquid", "label": "Refractive Index n", "unit": "dimensionless", "decimalPlaces": 2, "computed": true }
+            ]
+          }
+        ],
+        "calculations": [
+          { "id": "calc-fl", "label": "Liquid lens focal length (f_l)", "formulaRef": "combo-lens", "resultUnit": "cm", "expectedTolerancePercent": 6, "decimalPlaces": 2 },
+          { "id": "calc-ri", "label": "Refractive index of liquid (n)", "formulaRef": "liquid-ri", "resultUnit": "dimensionless", "expectedTolerancePercent": 5, "decimalPlaces": 2 }
+        ],
+        "resultTemplate": "Refractive index of the given liquid, n = {n}."
+      },
+      "viva": [
+        { "id": "phy7-v1", "type": "conceptual", "question": "What type of lens is formed by the liquid trapped between the convex lens and plane mirror?", "answer": "A plano-concave (diverging) lens with negative focal length.", "options": ["Plano-convex", "Plano-concave", "Biconvex", "Cylindrical"], "correctIndex": 1 },
+        { "id": "phy7-v2", "type": "recall", "question": "Is the combination focal length F larger or smaller than f_g?", "answer": "F is always larger than f_g because the diverging liquid lens reduces the net converging power." },
+        { "id": "phy7-v3", "type": "conceptual", "question": "Why is the image seen at the same height as the pin when focused?", "answer": "Because rays emerging from the lens hit the plane mirror normally and retrace their path back to the pin position." },
+        { "id": "phy7-v4", "type": "recall", "question": "Which instrument is used to measure the radius of curvature R of the lens face?", "answer": "A spherometer." },
+        { "id": "phy7-v5", "type": "conceptual", "question": "Why does the pin's height have to be raised after adding water?", "answer": "Water creates a diverging plano-concave lens, decreasing the combined power and increasing the focal length F." },
+        { "id": "phy7-v6", "type": "recall", "question": "What is the approximate refractive index of pure water?", "answer": "About 1.33." },
+        { "id": "phy7-v7", "type": "instrument-error", "question": "What happens if an air bubble is trapped inside the liquid layer?", "answer": "The liquid lens becomes irregular and distorts or doubles the inverted image." },
+        { "id": "phy7-v8", "type": "application", "question": "What would happen if the test liquid had the exact same refractive index as the lens glass?", "answer": "The combination would act like a flat glass plate of zero power (infinite focal length)!" }
+      ],
+      "commonMistakes": [
+        { "id": "no-liquid-added", "mistake": "Measuring F without adding liquid under the lens", "effect": "F equals f_g, giving invalid infinite liquid focal length.", "fix": "Use the dropper bottle to place liquid drops between mirror and lens.", "detectableInLab": true },
+        { "id": "parallax-remaining", "mistake": "Logging height before tip-to-tip parallax vanishes", "effect": "Causes error in f_g or F and skews refractive index n.", "fix": "Adjust pin clamp height until parallax indicator reaches 0.", "detectableInLab": true }
+      ],
+      "physicsExtension": {
+        "instruments": [
+          { "name": "Vertical Scale", "unit": "cm", "range": [0, 65], "leastCount": 0.1 },
+          { "name": "Spherometer", "unit": "mm", "range": [0, 10], "leastCount": 0.01 }
+        ],
+        "signConvention": "Diverging liquid lens has negative f_l; use magnitude |f_l| in n = 1 + R/|f_l|."
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://practical-portal.local/schemas/biology.schema.json",
+  "title": "CBSE Class 12 Biology (044) Practical Catalog",
+  "allOf": [
+    { "$ref": "common.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "subject": { "const": "biology" },
+        "subjectCode": { "const": "044" },
+        "practicals": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "common.schema.json#/$defs/practicalBase" },
+              {
+                "type": "object",
+                "required": ["biologyExtension"],
+                "properties": {
+                  "subject": { "const": "biology" },
+                  "biologyExtension": {
+                    "type": "object",
+                    "required": ["specimen", "diagnosticStages"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "specimen": {
+                        "type": "object",
+                        "required": ["commonName"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "commonName": { "type": "string", "minLength": 1 },
+                          "scientificName": { "type": "string" },
+                          "tissueOrPart": { "type": "string" },
+                          "magnificationRange": {
+                            "type": "array",
+                            "items": { "type": "number", "exclusiveMinimum": 0 }
+                          }
+                        }
+                      },
+                      "preparationSteps": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": ["step", "durationNote"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "step": { "type": "string", "minLength": 3 },
+                            "reagent": { "type": "string" },
+                            "durationNote": { "type": "string" }
+                          }
+                        }
+                      },
+                      "diagnosticStages": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "required": ["id", "label", "keyFeatures"],
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": { "type": "string", "minLength": 1 },
+                            "label": { "type": "string", "minLength": 1 },
+                            "keyFeatures": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": { "type": "string", "minLength": 3 }
+                            },
+                            "typicalProportionRange": {
+                              "type": "array",
+                              "prefixItems": [
+                                { "type": "number", "minimum": 0, "maximum": 1 },
+                                { "type": "number", "minimum": 0, "maximum": 1 }
+                              ],
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          }
+                        }
+                      },
+                      "salientComments": {
+                        "type": "array",
+                        "items": { "type": "string", "minLength": 5 }
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

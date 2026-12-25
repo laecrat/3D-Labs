@@ -1,0 +1,44 @@
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f5f5f5;
+    --text: #000000;
+    --text-muted: #333333;
+    --border: #cccccc;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    font-size: 11pt;
+  }
+
+  .topbar,
+  .tab-bar,
+  .tab-footer,
+  .footer,
+  .storage-banner,
+  .no-print {
+    display: none !important;
+  }
+
+  .main-content {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .card,
+  .practical-header {
+    box-shadow: none !important;
+    border-color: #bbb !important;
+    break-inside: avoid;
+  }
+
+  .cell-input {
+    border: none;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    padding: 2px 4px;
+  }
+}
