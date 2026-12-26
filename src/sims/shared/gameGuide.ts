@@ -85,6 +85,8 @@ export function createGameGuideOverlay(
     </div>
   `;
   host.append(welcomeEl);
+  // The starting guide no longer opens automatically on lab load.
+  welcomeEl.classList.add('hidden');
 
   const closeWelcome = () => {
     welcomeEl.classList.add('hidden');
