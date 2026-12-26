@@ -67,6 +67,7 @@ export function createGameGuideOverlay(
   welcomeEl.innerHTML = `
     <div class="lab3d-guide-card">
       <div class="lab3d-guide-eyebrow">3D Interactive Lab · Starting Guide</div>
+      <button type="button" class="lab3d-guide-close" data-g="close" title="Close guide">✕</button>
       <h3>${config.title}</h3>
       <p>${config.subtitle}</p>
       <ul class="lab3d-guide-list">
@@ -93,7 +94,15 @@ export function createGameGuideOverlay(
   };
 
   welcomeEl.querySelector('[data-g="start"]')?.addEventListener('click', closeWelcome);
+  welcomeEl.querySelector('[data-g="close"]')?.addEventListener('click', closeWelcome);
   questEl.querySelector('[data-q="reopen"]')?.addEventListener('click', showWelcome);
+
+  // Dismiss the starting guide by tapping the darkened backdrop (outside the card).
+  // This is the natural way to close a modal on mobile, where the "Start Experiment"
+  // button is otherwise the only way to exit the overlay.
+  welcomeEl.addEventListener('click', (ev) => {
+    if (ev.target === welcomeEl) closeWelcome();
+  });
 
   return {
     updateQuest: (step) => {
