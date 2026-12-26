@@ -241,6 +241,917 @@
           "Interphase cells dominate because interphase spans the majority of the cell cycle."
         ]
       }
+    },
+    {
+      "id": "bio-exp-gamete-development",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part B — Chromosome Number & Sex Determination",
+      "order": 1,
+      "isPilot": false,
+      "title": "Identification of the Stage of Gamete Development (Testis and Ovary)",
+      "shortTitle": "Gamete Development Stages",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 30,
+      "syllabusRef": "CBSE 044 (2025-26) Part B, Chromosome Number & Sex Determination",
+      "aim": "To study the different stages of gamete development in testis (spermatogenesis) and ovary (oogenesis) under the microscope.",
+      "apparatus": [
+        { "name": "Compound microscope", "spec": "45× and 100× objectives", "quantity": 1 },
+        { "name": "Prepared histological slides", "spec": "Testis and ovary tissue sections", "quantity": 2 },
+        { "name": "Hematoxylin and Eosin stain", "spec": "For nuclear detail", "quantity": 1 },
+        { "name": "Oil immersion drops", "spec": "For 100× viewing", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Use oil immersion carefully to avoid staining the objective.",
+        "Handle microscope slides by the edges to prevent contamination."
+      ],
+      "precautions": [
+        { "text": "Focus with 45× before switching to 100× oil immersion.", "reason": "Prevents crushing or moving the slide and protects the objective lens." },
+        { "text": "Apply a small drop of oil only to the area being viewed.", "reason": "Excess oil is difficult to clean from the objective and can damage it." },
+        { "text": "Start with the specimen edge to identify stage boundaries.", "reason": "Helps orient to the developmental timeline before finding actively developing regions." }
+      ],
+      "theory": {
+        "summary": "Gamete formation involves a series of mitotic and meiotic divisions. In testis, spermatogenesis produces four haploid sperm from one spermatogonium. In ovary, oogenesis produces one mature ovum and three polar bodies from one primary oocyte. Each stage shows characteristic nuclear morphology that can be identified microscopically.",
+        "keyConcepts": [
+          { "term": "Spermatogenesis", "definition": "Mitosis followed by meiosis in testes, producing mature spermatozoa." },
+          { "term": "Oogenesis", "definition": "Meiosis in ovaries, producing one ovum and polar bodies." }
+        ],
+        "formulas": [
+          {
+            "id": "progression-score",
+            "label": "Developmental Progression Score",
+            "expression": "Progression = (Σ(weight × count)) / total cells",
+            "asciiFormula": "Score = sum(weight * count) / total_cells",
+            "variables": [
+              { "symbol": "weight", "meaning": "Stage progression weight (spermatogonium=1, ovum=5)", "unit": "dimensionless" },
+              { "symbol": "count", "meaning": "Number of cells at each stage", "unit": "cells" },
+              { "symbol": "total_cells", "meaning": "Total cells observed", "unit": "cells" }
+            ]
+          }
+        ]
+      },
+      "simulation": {
+        "engineId": "biology/gamete-development",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 1247,
+        "guidedSteps": [
+          { "id": "select-specimen", "instruction": "Switch between Testis and Ovary specimens to observe different gamete types." },
+          { "id": "open-eyepiece", "instruction": "Open the eyepiece and use 45× objective to scan the field." },
+          { "id": "classify-stages", "instruction": "Click on individual cells and classify their developmental stage by visual features." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "stage-tally",
+            "title": "Gamete Development Stage Tally",
+            "minRows": 4,
+            "columns": [
+              { "key": "stage", "label": "Developmental Stage", "unit": "label" },
+              { "key": "count", "label": "Cell Count", "unit": "cells", "decimalPlaces": 0, "range": { "min": 0, "max": 50 } }
+            ]
+          }
+        ],
+        "calculations": [
+          {
+            "id": "calc-stages",
+            "label": "Stage Classification Total",
+            "formulaRef": "progression-score",
+            "resultUnit": "stages",
+            "expectedTolerancePercent": 100,
+            "decimalPlaces": 0
+          }
+        ],
+        "graph": {
+          "id": "stage-bar",
+          "type": "bar",
+          "title": "Distribution of Gamete Development Stages",
+          "xLabel": "Stage",
+          "xUnit": "stage",
+          "yLabel": "Cell Count",
+          "yUnit": "cells"
+        },
+        "resultTemplate": "Observed {total} cells across {specimen} stages. {tallied} cells classified."
+      },
+      "commonMistakes": [
+        {
+          "id": "misidentified-polar-bodies",
+          "mistake": "Counting polar bodies as ovum in ovary sections",
+          "effect": "Inflated count for ovum stage, incorrect assessment of oogenesis rate.",
+          "fix": "Remember polar bodies are tiny cells ejected during oocyte maturation; focus on the primary and secondary oocytes for major stages.",
+          "detectableInLab": true
+        },
+        {
+          "id": "testis-ovary-confusion",
+          "mistake": "Confusing spermatogonium with oogonium based on small size",
+          "effect": "Misclassification of specimen type and incorrect stage assignment.",
+          "fix": "Check for accompanying follicle structures (ovary) vs. tubular arrangement (testis).",
+          "detectableInLab": true
+        }
+      ],
+      "viva": [
+        {
+          "id": "bio-v9",
+          "type": "recall",
+          "question": "How many stages are there in spermatogenesis?",
+          "answer": "Spermatogenesis has 4 main stages: spermatocytoblast, spermatocyte (undergoes meiosis I), secondary spermatocyte (undergoes meiosis II), and spermatid (undergoes spermiogenesis)."
+        },
+        {
+          "id": "bio-v10",
+          "type": "recall",
+          "question": "What is the key morphological feature distinguishing a secondary spermatocyte from a spermatid?",
+          "answer": "Secondary spermatocytes are diploid with replicated chromosomes; spermatids are haploid with condensed chromosomes beginning to form heads."
+        },
+        {
+          "id": "bio-v11",
+          "type": "conceptual",
+          "question": "Why does oogenesis produce one ovum and three polar bodies?",
+          "answer": "Asymmetric cytokinesis during oogenesis ensures the ovum retains most cytoplasm needed for early development, while polar bodies are non-viable cells that help complete meiosis."
+        },
+        {
+          "id": "bio-v12",
+          "type": "recall",
+          "question": "What stain preference would you use to visualize chromosomes in this experiment?",
+          "answer": "Hematoxylin stains nuclei blue-purple, ideal for seeing chromosome condensation; Eosin can highlight cytoplasmic features."
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Testis / Ovary",
+          "scientificName": "Human gonadal tissue",
+          "tissueOrPart": "Seminiferous tubules (testis) & Ovarian follicles (ovary)",
+          "magnificationRange": [45, 100]
+        },
+        "preparationSteps": [
+          { "step": "Orient to specimen type (testis vs ovary)", "durationNote": "Use slide labels or staining patterns" },
+          { "step": "Locate active gonadal regions under 10×", "durationNote": "Tubular structures for testis, follicles for ovary" },
+          { "step": "Switch to 45× for detailed stage identification", "durationNote": "Scan for characteristic nuclei" },
+          { "step": "Use oil immersion (100×) for highest resolution", "durationNote": "Apply oil only to viewing area" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "spermatogonium",
+            "label": "Spermatogonium",
+            "keyFeatures": ["Single nucleus with loose chromatin", "No visible nucleoli", "Large cell with basophilic cytoplasm"],
+            "typicalProportionRange": [0.35, 0.50]
+          },
+          {
+            "id": "primary-spermatocyte",
+            "label": "Primary Spermatocyte",
+            "keyFeatures": ["Single large nucleus with multiple chromatin masses", "Visible nucleolus", "Diploid with replicated chromosomes"],
+            "typicalProportionRange": [0.15, 0.25]
+          },
+          {
+            "id": "secondary-spermatocyte",
+            "label": "Secondary Spermatocyte",
+            "keyFeatures": ["Single nucleus with condensed chromosomes", "Meiosis II in progress", "Haploid chromosomes visible"],
+            "typicalProportionRange": [0.08, 0.15]
+          },
+          {
+            "id": "spermatid",
+            "label": "Spermatid",
+            "keyFeatures": ["Haploid nucleus with condensed chromatin", "Shape transformation beginning", "No nucleolus"],
+            "typicalProportionRange": [0.10, 0.20]
+          },
+          {
+            "id": "spermatozoa",
+            "label": "Spermatozoa",
+            "keyFeatures": ["Distinct head, midpiece, tail", "Acrosome visible in head", "Motile appearance"],
+            "typicalProportionRange": [0.02, 0.10]
+          },
+          {
+            "id": "oogonium",
+            "label": "Oogonium",
+            "keyFeatures": ["Large cell with prominent nucleolus", "Single nucleus", "Basophilic cytoplasm"],
+            "typicalProportionRange": [0.20, 0.35]
+          },
+          {
+            "id": "primary-oocyte",
+            "label": "Primary Oocyte",
+            "keyFeatures": ["Dominant single nucleus with nucleolus", "Surrounded by granulosa cells", "Diploid with replicated chromosomes"],
+            "typicalProportionRange": [0.15, 0.25]
+          },
+          {
+            "id": "secondary-oocyte",
+            "label": "Secondary Oocyte",
+            "keyFeatures": ["Single nucleus with condensed chromosomes", "Meiosis arrested at metaphase II", "Haploid nuclei"],
+            "typicalProportionRange": [0.08, 0.15]
+          },
+          {
+            "id": "ovum",
+            "label": "Ovum (Mature)",
+            "keyFeatures": ["Large cell with dense centrally placed nucleus", "Prominent nucleolus", "Acrosome vesicle present"],
+            "typicalProportionRange": [0.01, 0.05]
+          }
+        ],
+        "salientComments": [
+          "Testis shows stages of spermatogenesis from spermatogonium to spermatozoa.",
+          "Ovary shows oogenesis with a focus on primary and secondary oocytes.",
+          "Polar bodies are tiny cells produced during oocyte maturation but not counted in standard tallies.",
+          "Count of each stage helps determine the rate of gamete development in the tissue sample."
+        ]
+      }
+    },
+    {
+      "id": "bio-exp-pollen-germination-slide",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part A — Slide Preparation",
+      "order": 2,
+      "isPilot": false,
+      "title": "Study of Pollen Germination on a Slide",
+      "shortTitle": "Pollen Germination Slide",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 30,
+      "syllabusRef": "CBSE 044 (2025-26) Part A, Slide Preparation",
+      "aim": "To prepare a temporary slide with pollen grains on a sucrose medium and observe pollen tube germination under the microscope.",
+      "apparatus": [
+        { "name": "Compound microscope", "spec": "45× and 100× objectives", "quantity": 1 },
+        { "name": "Glass slides & coverslips", "spec": "Clean, grease-free", "quantity": 2 },
+        { "name": "Pollen grains", "spec": "Freshly collected from flower anthers", "quantity": 1 },
+        { "name": "Sucrose solution", "spec": "10% sucrose in distilled water", "quantity": 1 },
+        { "name": "Dropper & blotting paper", "spec": "Standard slide-prep kit", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle slides and coverslips by the edges to avoid fingerprints.",
+        "Avoid inhaling pollen powder if allergic to pollen."
+      ],
+      "precautions": [
+        { "text": "Use freshly collected, viable pollen grains.", "reason": "Old or desiccated pollen may fail to germinate." },
+        { "text": "Maintain the correct sucrose concentration.", "reason": "Incorrect concentration inhibits pollen tube growth." },
+        { "text": "Place the coverslip gently to avoid air bubbles.", "reason": "Air bubbles obscure the germinating pollen grains." }
+      ],
+      "theory": {
+        "summary": "Pollen germination is the process by which a pollen grain produces a pollen tube that carries the male gametes toward the ovule. On a slide, a sucrose solution provides the nutrient medium that triggers pollen grains to germinate and put out pollen tubes, observable under the microscope.",
+        "keyConcepts": [
+          { "term": "Pollen tube", "definition": "A tubular outgrowth from the pollen grain that carries the male gametes toward the ovule." },
+          { "term": "Germination medium", "definition": "A sucrose solution that supplies nutrients and osmotic conditions for pollen germination." }
+        ],
+        "formulas": []
+      },
+      "simulation": {
+        "engineId": "biology/pollen-germination-slide",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 2104,
+        "guidedSteps": [
+          { "id": "prep-slide", "instruction": "Add a drop of 10% sucrose solution onto a clean glass slide." },
+          { "id": "dust-pollen", "instruction": "Dust pollen grains from the flower onto the sucrose drop." },
+          { "id": "add-coverslip", "instruction": "Place a coverslip gently over the drop." },
+          { "id": "observe", "instruction": "Observe under the microscope and count pollen tubes that have emerged." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "pollen-tally",
+            "title": "Pollen Germination Tally",
+            "minRows": 4,
+            "columns": [
+              { "key": "field", "label": "Field of View", "unit": "label" },
+              { "key": "germinated", "label": "Germinated Pollen", "unit": "count", "decimalPlaces": 0, "range": { "min": 0, "max": 200 } },
+              { "key": "not-germinated", "label": "Not Germinated", "unit": "count", "decimalPlaces": 0, "range": { "min": 0, "max": 200 } }
+            ]
+          }
+        ],
+        "calculations": [
+          {
+            "id": "calc-germination",
+            "label": "Germination Percentage",
+            "formulaRef": null,
+            "resultUnit": "%",
+            "expectedTolerancePercent": 10,
+            "decimalPlaces": 1
+          }
+        ],
+        "graph": {
+          "id": "germination-bar",
+          "type": "bar",
+          "title": "Germinated vs Non-Germinated Pollen",
+          "xLabel": "Category",
+          "xUnit": "category",
+          "yLabel": "Pollen Count",
+          "yUnit": "cells"
+        },
+        "resultTemplate": "Pollen germination percentage = {germination}%."
+      },
+      "viva": [
+        {
+          "id": "bio-v13",
+          "type": "recall",
+          "question": "What is the role of sucrose in the pollen germination medium?",
+          "answer": "Sucrose supplies the nutrients and osmotic conditions required for pollen grains to germinate and produce pollen tubes.",
+          "options": ["Stain", "Nutrient medium", "Fixative", "Mounting medium"],
+          "correctIndex": 1
+        },
+        {
+          "id": "bio-v14",
+          "type": "conceptual",
+          "question": "Why should freshly collected pollen be used?",
+          "answer": "Fresh pollen is viable and capable of germination; stored or desiccated pollen may not produce pollen tubes."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "wrong-sucrose",
+          "mistake": "Using incorrect sucrose concentration",
+          "effect": "Pollen grains fail to germinate or pollen tubes burst.",
+          "fix": "Prepare a fresh 10% sucrose solution and measure accurately.",
+          "detectableInLab": true
+        },
+        {
+          "id": "air-bubble",
+          "mistake": "Trapping air bubbles under the coverslip",
+          "effect": "Bubbles are mistaken for pollen grains or block observation.",
+          "fix": "Lower the coverslip slowly at an angle using a needle.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Pollen grains",
+          "tissueOrPart": "Flower anther pollen",
+          "magnificationRange": [45, 100]
+        },
+        "preparationSteps": [
+          { "step": "Place a drop of 10% sucrose solution on a clean slide", "durationNote": "Use a dropper" },
+          { "step": "Dust fresh pollen grains onto the drop", "durationNote": "Collect from mature anthers" },
+          { "step": "Place coverslip gently at 45°", "durationNote": "Avoid air bubbles" },
+          { "step": "Observe under microscope at 45×–100×", "durationNote": "Look for pollen tube emergence" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "ungerminated",
+            "label": "Ungerminated Pollen",
+            "keyFeatures": ["Round pollen grain", "No tube emergence"],
+            "typicalProportionRange": [0.30, 0.60]
+          },
+          {
+            "id": "germinated",
+            "label": "Germinated Pollen",
+            "keyFeatures": ["Pollen tube emerging from grain", "Tube elongation visible"],
+            "typicalProportionRange": [0.20, 0.50]
+          }
+        ],
+        "salientComments": [
+          "Pollen tubes appear as fine elongating threads from the pollen grain.",
+          "Germination is best seen in a fresh sucrose medium under high power."
+        ]
+      }
+    },
+    {
+      "id": "bio-exp-dna-isolation",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part B — Chromosome Number & Sex Determination",
+      "order": 2,
+      "isPilot": false,
+      "title": "Isolation of DNA from Plant Tissue",
+      "shortTitle": "DNA Isolation",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 35,
+      "syllabusRef": "CBSE 044 (2025-26) Part B, Chromosome Number & Sex Determination",
+      "aim": "To isolate DNA from plant tissue (pea seeds or onion) and observe the precipitated DNA.",
+      "apparatus": [
+        { "name": "Beakers & glass rods", "spec": "Standard glassware", "quantity": 1 },
+        { "name": "Pea seeds or onion", "spec": "Fresh plant tissue", "quantity": 1 },
+        { "name": "Detergent solution", "spec": "Lysis buffer", "quantity": 1 },
+        { "name": "Chilled ethanol", "spec": "95% ethanol, kept cold", "quantity": 1 },
+        { "name": "Test tubes & stirrer", "spec": "Standard lab kit", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle chilled ethanol away from flames; it is flammable.",
+        "Wear gloves while handling detergent and ethanol."
+      ],
+      "precautions": [
+        { "text": "Mash the plant tissue thoroughly.", "reason": "Breaks cell walls to release cellular contents including DNA." },
+        { "text": "Add chilled ethanol slowly down the side of the tube.", "reason": "DNA precipitates at the ethanol–aqueous interface and can be spooled." },
+        { "text": "Keep ethanol cold.", "reason": "Cold ethanol improves DNA precipitation and prevents degradation." }
+      ],
+      "theory": {
+        "summary": "DNA isolation involves breaking open plant cells, removing proteins and other cellular material, and precipitating the DNA using chilled ethanol. Detergent lyses cell and nuclear membranes, releasing DNA into solution, where ethanol causes it to precipitate as visible white strands.",
+        "keyConcepts": [
+          { "term": "Cell lysis", "definition": "Breaking open cells to release their contents, including DNA." },
+          { "term": "DNA precipitation", "definition": "DNA is insoluble in cold ethanol and precipitates out of solution as visible strands." }
+        ],
+        "formulas": []
+      },
+      "simulation": {
+        "engineId": "biology/dna-isolation",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 3111,
+        "guidedSteps": [
+          { "id": "mash-tissue", "instruction": "Mash the plant tissue to release cellular contents." },
+          { "id": "add-detergent", "instruction": "Add detergent solution to lyse cell and nuclear membranes." },
+          { "id": "add-ethanol", "instruction": "Add chilled ethanol to precipitate the DNA." },
+          { "id": "observe-dna", "instruction": "Spool and observe the precipitated DNA strands." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "dna-observation",
+            "title": "DNA Isolation Observation",
+            "minRows": 3,
+            "columns": [
+              { "key": "step", "label": "Step", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "label" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "graph": null,
+        "resultTemplate": "DNA isolated from plant tissue as visible white precipitate."
+      },
+      "viva": [
+        {
+          "id": "bio-v15",
+          "type": "recall",
+          "question": "What is the role of detergent in DNA isolation?",
+          "answer": "Detergent lyses the cell and nuclear membranes, releasing DNA into the solution.",
+          "options": ["Stain DNA", "Lyse membranes", "Precipitate DNA", "Stabilize DNA"],
+          "correctIndex": 1
+        },
+        {
+          "id": "bio-v16",
+          "type": "conceptual",
+          "question": "Why is chilled ethanol used in DNA isolation?",
+          "answer": "DNA is insoluble in cold ethanol, so it precipitates as visible white strands at the ethanol–aqueous interface."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "warm-ethanol",
+          "mistake": "Using warm ethanol instead of chilled",
+          "effect": "DNA does not precipitate efficiently and may degrade.",
+          "fix": "Keep ethanol chilled before adding to the lysate.",
+          "detectableInLab": true
+        },
+        {
+          "id": "rough-pouring",
+          "mistake": "Pouring ethanol quickly and mixing layers",
+          "effect": "DNA does not form a visible precipitate at the interface.",
+          "fix": "Add ethanol slowly down the side of the tube to form a layer.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Plant tissue",
+          "scientificName": "Pisum sativum / Allium cepa",
+          "tissueOrPart": "Pea seeds or onion tissue",
+          "magnificationRange": []
+        },
+        "preparationSteps": [
+          { "step": "Mash plant tissue in lysis buffer", "durationNote": "Break cell walls thoroughly" },
+          { "step": "Add detergent to lyse membranes", "durationNote": "Release DNA into solution" },
+          { "step": "Add chilled ethanol slowly", "durationNote": "DNA precipitates at interface" },
+          { "step": "Spool and observe DNA strands", "durationNote": "Visible white precipitate" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "precipitate",
+            "label": "DNA Precipitate",
+            "keyFeatures": ["White stringy strands", "Visible at ethanol interface"],
+            "typicalProportionRange": []
+          }
+        ],
+        "salientComments": [
+          "Isolated DNA appears as white, thread-like strands.",
+          "The precipitate can be spooled onto a glass rod."
+        ]
+      }
+    },
+    {
+      "id": "bio-exp-pollen-germination-stigma",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part A — Slide Preparation",
+      "order": 3,
+      "isPilot": false,
+      "title": "Study of Pollen Germination on Stigma",
+      "shortTitle": "Pollen on Stigma",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 30,
+      "syllabusRef": "CBSE 044 (2025-26) Part A, Slide Preparation",
+      "aim": "To observe pollen grains germinating on the stigma of a flower under the microscope.",
+      "apparatus": [
+        { "name": "Compound microscope", "spec": "45× and 100× objectives", "quantity": 1 },
+        { "name": "Fresh flower", "spec": "With mature stigma", "quantity": 1 },
+        { "name": "Glass slides & coverslips", "spec": "Clean, grease-free", "quantity": 2 },
+        { "name": "Needles & forceps", "spec": "For stigma handling", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle forceps and needles carefully to avoid injury.",
+        "Handle flower parts gently to avoid damaging the stigma."
+      ],
+      "precautions": [
+        { "text": "Use a flower with a mature, receptive stigma.", "reason": "An immature or over-aged stigma may not support pollen germination." },
+        { "text": "Place the stigma section flat on the slide.", "reason": "Ensures the pollen and germinating tubes are in the focal plane." },
+        { "text": "Avoid crushing the stigma tissue.", "reason": "Crushing obscures the pollen tubes and cellular detail." }
+      ],
+      "theory": {
+        "summary": "When pollen lands on a compatible stigma, it germinates and produces a pollen tube that grows through the style toward the ovule. Observing a stigma section under the microscope reveals pollen grains and the pollen tubes emerging from them.",
+        "keyConcepts": [
+          { "term": "Stigma", "definition": "The receptive tip of a carpel that receives pollen during pollination." },
+          { "term": "Pollen tube on stigma", "definition": "The tube that emerges from a germinated pollen grain on the stigma surface." }
+        ],
+        "formulas": []
+      },
+      "simulation": {
+        "engineId": "biology/pollen-germination-stigma",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 4205,
+        "guidedSteps": [
+          { "id": "prepare-stigma", "instruction": "Place a section of stigma on a clean glass slide." },
+          { "id": "dust-pollen", "instruction": "Dust compatible pollen grains onto the stigma." },
+          { "id": "add-coverslip", "instruction": "Place a coverslip gently over the stigma section." },
+          { "id": "observe", "instruction": "Observe pollen germination and pollen tube growth under the microscope." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "stigma-tally",
+            "title": "Pollen on Stigma Tally",
+            "minRows": 4,
+            "columns": [
+              { "key": "field", "label": "Field of View", "unit": "label" },
+              { "key": "germinated", "label": "Germinated Pollen", "unit": "count", "decimalPlaces": 0, "range": { "min": 0, "max": 200 } },
+              { "key": "not-germinated", "label": "Not Germinated", "unit": "count", "decimalPlaces": 0, "range": { "min": 0, "max": 200 } }
+            ]
+          }
+        ],
+        "calculations": [
+          {
+            "id": "calc-stigma-germination",
+            "label": "Germination Percentage",
+            "formulaRef": null,
+            "resultUnit": "%",
+            "expectedTolerancePercent": 10,
+            "decimalPlaces": 1
+          }
+        ],
+        "graph": {
+          "id": "stigma-bar",
+          "type": "bar",
+          "title": "Germinated vs Non-Germinated Pollen on Stigma",
+          "xLabel": "Category",
+          "xUnit": "category",
+          "yLabel": "Pollen Count",
+          "yUnit": "cells"
+        },
+        "resultTemplate": "Pollen germination on stigma = {germination}%."
+      },
+      "viva": [
+        {
+          "id": "bio-v17",
+          "type": "recall",
+          "question": "Where does pollen germinate on the pistil?",
+          "answer": "Pollen germinates on the stigma, the receptive tip of the pistil.",
+          "options": ["Style", "Stigma", "Ovary", "Ovule"],
+          "correctIndex": 1
+        },
+        {
+          "id": "bio-v18",
+          "type": "conceptual",
+          "question": "What grows out of a germinated pollen grain on the stigma?",
+          "answer": "A pollen tube grows out of the germinated pollen grain and carries the male gametes toward the ovule."
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "immature-stigma",
+          "mistake": "Using an immature or over-aged stigma",
+          "effect": "Pollen fails to germinate on the stigma surface.",
+          "fix": "Select a flower with a mature, receptive stigma.",
+          "detectableInLab": true
+        },
+        {
+          "id": "crushed-tissue",
+          "mistake": "Crushing the stigma while placing the coverslip",
+          "effect": "Tissue damage obscures pollen tubes and cellular detail.",
+          "fix": "Lower the coverslip gently without pressing on the tissue.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Flower stigma",
+          "tissueOrPart": "Stigma surface",
+          "magnificationRange": [45, 100]
+        },
+        "preparationSteps": [
+          { "step": "Place a stigma section on a clean slide", "durationNote": "Use forceps to handle gently" },
+          { "step": "Dust compatible pollen onto the stigma", "durationNote": "From a mature anther" },
+          { "step": "Place coverslip gently", "durationNote": "Avoid crushing the tissue" },
+          { "step": "Observe under microscope at 45×–100×", "durationNote": "Look for pollen tube emergence" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "ungerminated",
+            "label": "Ungerminated Pollen",
+            "keyFeatures": ["Round pollen grain", "No tube emergence"],
+            "typicalProportionRange": [0.30, 0.60]
+          },
+          {
+            "id": "germinated",
+            "label": "Germinated Pollen",
+            "keyFeatures": ["Pollen tube emerging from grain", "Tube growth visible"],
+            "typicalProportionRange": [0.20, 0.50]
+          }
+        ],
+        "salientComments": [
+          "Pollen tubes emerge from germinated pollen grains on the stigma.",
+          "Germination is best observed under high power magnification."
+        ]
+      }
+    },
+    {
+      "id": "bio-exp-controlled-pollination",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part C — Spotting",
+      "order": 1,
+      "isPilot": false,
+      "title": "Controlled Pollination: Emasculation and Bagging",
+      "shortTitle": "Controlled Pollination",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 40,
+      "syllabusRef": "CBSE 044 (2025-26) Part C, Reproduction in Organisms",
+      "aim": "To perform controlled pollination by emasculation and bagging to prevent unwanted pollination.",
+      "apparatus": [
+        { "name": "Forceps & scissors", "spec": "For emasculation", "quantity": 1 },
+        { "name": "Pollination bags", "spec": "Butter paper or cloth bags", "quantity": 2 },
+        { "name": "Tags & labels", "spec": "For recording crosses", "quantity": 1 },
+        { "name": "Brush", "spec": "For pollen transfer", "quantity": 1 }
+      ],
+      "safetyNotes": [
+        "Handle forceps and scissors carefully to avoid injury.",
+        "Handle flower buds gently to avoid damaging reproductive parts."
+      ],
+      "precautions": [
+        { "text": "Remove all anthers during emasculation.", "reason": "Any remaining anther can shed pollen and cause self-pollination." },
+        { "text": "Bag the flower immediately after emasculation.", "reason": "Prevents unwanted pollen from reaching the stigma." },
+        { "text": "Label each bagged flower with date and cross details.", "reason": "Accurate records are essential for tracking the hybrid cross." }
+      ],
+      "theory": {
+        "summary": "Controlled pollination is used in plant breeding to produce specific hybrids. Emasculation removes the anthers from a bisexual flower before they mature, preventing self-pollination. The flower is then bagged to exclude foreign pollen, and later hand-pollinated with desired pollen.",
+        "keyConcepts": [
+          { "term": "Emasculation", "definition": "Removal of anthers from a bisexual flower to prevent self-pollination." },
+          { "term": "Bagging", "definition": "Covering the emasculated flower with a bag to exclude unwanted pollen." }
+        ],
+        "formulas": []
+      },
+      "simulation": {
+        "engineId": "biology/controlled-pollination",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 5312,
+        "guidedSteps": [
+          { "id": "emasculation", "instruction": "Remove anthers from the flower bud before they mature." },
+          { "id": "bagging", "instruction": "Cover the emasculated flower with a pollination bag." },
+          { "id": "hand-pollination", "instruction": "Transfer desired pollen to the stigma at receptivity." },
+          { "id": "re-bagging", "instruction": "Re-bag the flower and label it." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "pollination-record",
+            "title": "Controlled Pollination Record",
+            "minRows": 3,
+            "columns": [
+              { "key": "flower", "label": "Flower / Cross", "unit": "label" },
+              { "key": "date", "label": "Date", "unit": "label" },
+              { "key": "result", "label": "Result", "unit": "label" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "graph": null,
+        "resultTemplate": "Controlled pollination performed: emasculation, bagging, and hand pollination recorded."
+      },
+      "viva": [
+        {
+          "id": "bio-v19",
+          "type": "recall",
+          "question": "What is emasculation?",
+          "answer": "Emasculation is the removal of anthers from a bisexual flower before they mature, to prevent self-pollination.",
+          "options": ["Removal of stigma", "Removal of anthers", "Removal of petals", "Removal of sepals"],
+          "correctIndex": 1
+        },
+        {
+          "id": "bio-v20",
+          "type": "conceptual",
+          "question": "Why is bagging done after emasculation?",
+          "answer": "Bagging excludes unwanted pollen from reaching the stigma, ensuring only the desired pollen is used.",
+          "options": ["To protect from insects", "To exclude unwanted pollen", "To provide shade", "To retain moisture"],
+          "correctIndex": 1
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "incomplete-emasculation",
+          "mistake": "Leaving some anthers during emasculation",
+          "effect": "Remaining anthers shed pollen and cause self-pollination.",
+          "fix": "Remove all anthers carefully and check for remnants.",
+          "detectableInLab": true
+        },
+        {
+          "id": "delayed-bagging",
+          "mistake": "Delaying bagging after emasculation",
+          "effect": "Wind or insects may bring unwanted pollen to the stigma.",
+          "fix": "Bag the flower immediately after emasculation.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Bisexual flower",
+          "tissueOrPart": "Flower reproductive parts",
+          "magnificationRange": []
+        },
+        "preparationSteps": [
+          { "step": "Emasculate the flower bud", "durationNote": "Remove all anthers before maturity" },
+          { "step": "Bag the emasculated flower", "durationNote": "Use butter paper or cloth bag" },
+          { "step": "Hand-pollinate at stigma receptivity", "durationNote": "Transfer desired pollen" },
+          { "step": "Re-bag and label", "durationNote": "Record date and cross details" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "emasculated",
+            "label": "Emasculated Flower",
+            "keyFeatures": ["Anthers removed", "Stigma intact"],
+            "typicalProportionRange": []
+          },
+          {
+            "id": "bagged",
+            "label": "Bagged Flower",
+            "keyFeatures": ["Flower covered with bag", "Label attached"],
+            "typicalProportionRange": []
+          }
+        ],
+        "salientComments": [
+          "Controlled pollination prevents unwanted pollen from fertilizing the flower.",
+          "Emasculation and bagging are the key steps in plant hybridization."
+        ]
+      }
+    },
+    {
+      "id": "bio-exp-symbiotic-associations",
+      "subject": "biology",
+      "category": "experiment",
+      "section": "Part C — Spotting",
+      "order": 2,
+      "isPilot": false,
+      "title": "Study of Symbiotic Associations",
+      "shortTitle": "Symbiotic Associations",
+      "marksWeight": 5,
+      "difficulty": "standard",
+      "estimatedMinutes": 30,
+      "syllabusRef": "CBSE 044 (2025-26) Part C, Spotting",
+      "aim": "To identify and study symbiotic associations such as Rhizobium in root nodules, mycorrhizae, and lichens.",
+      "apparatus": [
+        { "name": "Compound microscope", "spec": "45× and 100× objectives", "quantity": 1 },
+        { "name": "Legume root nodules", "spec": "With Rhizobium", "quantity": 1 },
+        { "name": "Mycorrhizal root sample", "spec": "With fungal hyphae", "quantity": 1 },
+        { "name": "Lichen sample", "spec": "Crustose or foliose lichen", "quantity": 1 },
+        { "name": "Glass slides & coverslips", "spec": "Clean, grease-free", "quantity": 3 }
+      ],
+      "safetyNotes": [
+        "Handle plant samples gently to preserve structure.",
+        "Handle slides and coverslips carefully to avoid breakage."
+      ],
+      "precautions": [
+        { "text": "Examine fresh root nodules for Rhizobium identification.", "reason": "Fresh nodules show the symbiotic bacteria clearly." },
+        { "text": "Identify fungal hyphae in mycorrhizal roots.", "reason": "Hyphae extending from roots indicate mycorrhizal association." },
+        { "text": "Distinguish lichen thallus from single organisms.", "reason": "Lichen is a symbiotic association of fungus and alga." }
+      ],
+      "theory": {
+        "summary": "Symbiosis is a close, long-term association between two different species. Examples include Rhizobium bacteria in legume root nodules (nitrogen fixation), mycorrhizae (fungus–root association aiding nutrient uptake), and lichens (fungus–alga association).",
+        "keyConcepts": [
+          { "term": "Rhizobium", "definition": "Nitrogen-fixing bacteria living in legume root nodules in a symbiotic relationship." },
+          { "term": "Mycorrhiza", "definition": "Symbiotic association between fungi and plant roots that aids nutrient and water uptake." },
+          { "term": "Lichen", "definition": "Symbiotic association between a fungus and an alga or cyanobacterium." }
+        ],
+        "formulas": []
+      },
+      "simulation": {
+        "engineId": "biology/symbiotic-associations",
+        "renderer": "hybrid-threejs",
+        "status": "ready",
+        "defaultSeed": 6423,
+        "guidedSteps": [
+          { "id": "observe-nodules", "instruction": "Examine legume root nodules for Rhizobium association." },
+          { "id": "observe-mycorrhiza", "instruction": "Examine mycorrhizal roots for fungal hyphae." },
+          { "id": "observe-lichen", "instruction": "Examine lichen thallus for fungus–alga association." },
+          { "id": "record-findings", "instruction": "Record observations for each symbiotic association." }
+        ],
+        "faultIds": []
+      },
+      "observations": {
+        "tables": [
+          {
+            "id": "symbiosis-record",
+            "title": "Symbiotic Associations Record",
+            "minRows": 3,
+            "columns": [
+              { "key": "association", "label": "Association", "unit": "label" },
+              { "key": "partners", "label": "Partners Involved", "unit": "label" },
+              { "key": "observation", "label": "Observation", "unit": "label" }
+            ]
+          }
+        ],
+        "calculations": [],
+        "graph": null,
+        "resultTemplate": "Symbiotic associations studied: Rhizobium, mycorrhiza, and lichen."
+      },
+      "viva": [
+        {
+          "id": "bio-v21",
+          "type": "recall",
+          "question": "Which bacteria are found in legume root nodules?",
+          "answer": "Rhizobium bacteria are found in legume root nodules, where they fix atmospheric nitrogen.",
+          "options": ["Rhizobium", "Azotobacter", "Clostridium", "Bacillus"],
+          "correctIndex": 0
+        },
+        {
+          "id": "bio-v22",
+          "type": "conceptual",
+          "question": "What are the two partners in a lichen?",
+          "answer": "A lichen is a symbiotic association between a fungus and an alga (or cyanobacterium).",
+          "options": ["Fungus and alga", "Bacteria and fungus", "Alga and bacteria", "Two fungi"],
+          "correctIndex": 0
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "wrong-sample",
+          "mistake": "Confusing non-nodule swellings with root nodules",
+          "reason": "Only legume root nodules with Rhizobium indicate nitrogen-fixing symbiosis.",
+          "fix": "Confirm nodules are on legume roots and slice to check for pink interior.",
+          "detectableInLab": true
+        },
+        {
+          "id": "lichen-confusion",
+          "mistake": "Mistaking lichen for a single organism",
+          "reason": "Lichen is a composite of fungus and alga, not one organism.",
+          "fix": "Identify lichen as a symbiotic association of two partners.",
+          "detectableInLab": true
+        }
+      ],
+      "biologyExtension": {
+        "specimen": {
+          "commonName": "Symbiotic samples",
+          "tissueOrPart": "Root nodules, mycorrhizal roots, lichen",
+          "magnificationRange": [45, 100]
+        },
+        "preparationSteps": [
+          { "step": "Examine legume root nodules", "durationNote": "Look for Rhizobium association" },
+          { "step": "Examine mycorrhizal roots", "durationNote": "Look for fungal hyphae" },
+          { "step": "Examine lichen thallus", "durationNote": "Look for fungus–alga association" },
+          { "step": "Record observations for each", "durationNote": "Note partners and features" }
+        ],
+        "diagnosticStages": [
+          {
+            "id": "rhizobium-nodule",
+            "label": "Rhizobium Root Nodule",
+            "keyFeatures": ["Swelling on legume root", "Nitrogen-fixing bacteria inside"],
+            "typicalProportionRange": []
+          },
+          {
+            "id": "mycorrhiza",
+            "label": "Mycorrhiza",
+            "keyFeatures": ["Fungal hyphae around/in roots", "Nutrient uptake association"],
+            "typicalProportionRange": []
+          },
+          {
+            "id": "lichen",
+            "label": "Lichen",
+            "keyFeatures": ["Fungus and alga together", "Composite thallus structure"],
+            "typicalProportionRange": []
+          }
+        ],
+        "salientComments": [
+          "Rhizobium fixes atmospheric nitrogen for the legume host.",
+          "Mycorrhizae enhance nutrient and water uptake by plant roots.",
+          "Lichens are pioneer species and indicators of air quality."
+        ]
+      }
     }
   ]
 }

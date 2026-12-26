@@ -49,8 +49,14 @@ const registry = new Map<string, SimulationLoader>([
   ['chemistry/kmno4-mohrs-titration', () => import('./chemistry/kmno4MohrsTitration')],
   ['chemistry/salt-analysis', () => import('./chemistry/saltAnalysis')],
 
-  // Biology (044) - pilot kept until user sends Biology list
+  // Biology (044)
+  ['biology/pollen-germination-slide', () => import('./biology/pollenGerminationSlide')],
   ['biology/onion-mitosis', () => import('./biology/onionMitosis')],
+  ['biology/dna-isolation', () => import('./biology/dnaIsolation')],
+  ['biology/pollen-germination-stigma', () => import('./biology/pollenGerminationStigma')],
+  ['biology/gamete-development', () => import('./biology/gameteDevelopment')],
+  ['biology/controlled-pollination', () => import('./biology/controlledPollination')],
+  ['biology/symbiotic-associations', () => import('./biology/symbioticAssociations')],
 ]);
 
 export function registerSimulation(engineId: string, loader: SimulationLoader): void {
