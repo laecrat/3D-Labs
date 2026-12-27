@@ -585,13 +585,13 @@
           "id": "bio-v9",
           "type": "recall",
           "question": "How many stages are there in spermatogenesis?",
-          "answer": "Spermatogenesis has 4 main stages: spermatocytoblast, spermatocyte (undergoes meiosis I), secondary spermatocyte (undergoes meiosis II), and spermatid (undergoes spermiogenesis)."
+          "answer": "Spermatogonia multiply and grow into primary spermatocytes. Meiosis I gives secondary spermatocytes, meiosis II gives spermatids, and spermiogenesis turns spermatids into spermatozoa."
         },
         {
           "id": "bio-v10",
           "type": "recall",
           "question": "What is the key morphological feature distinguishing a secondary spermatocyte from a spermatid?",
-          "answer": "Secondary spermatocytes are diploid with replicated chromosomes; spermatids are haploid with condensed chromosomes beginning to form heads."
+          "answer": "Both are haploid. A secondary spermatocyte is larger and its chromosomes still have two chromatids; a spermatid is smaller, with single-chromatid chromosomes and a condensing nucleus."
         },
         {
           "id": "bio-v11",
@@ -604,6 +604,30 @@
           "type": "recall",
           "question": "What stain preference would you use to visualize chromosomes in this experiment?",
           "answer": "Hematoxylin stains nuclei blue-purple, ideal for seeing chromosome condensation; Eosin can highlight cytoplasmic features."
+        },
+        {
+          "id": "bio-v23",
+          "type": "recall",
+          "question": "Where in the testis does spermatogenesis occur?",
+          "answer": "In the seminiferous tubules."
+        },
+        {
+          "id": "bio-v24",
+          "type": "recall",
+          "question": "What is the function of Sertoli cells?",
+          "answer": "They support and nourish the developing germ cells."
+        },
+        {
+          "id": "bio-v25",
+          "type": "conceptual",
+          "question": "At which stage is the secondary oocyte released at ovulation?",
+          "answer": "It is released while arrested at metaphase II; meiosis II is completed only if a sperm enters."
+        },
+        {
+          "id": "bio-v26",
+          "type": "recall",
+          "question": "What is a Graafian follicle?",
+          "answer": "The mature ovarian follicle that ruptures to release the secondary oocyte."
         }
       ],
       "biologyExtension": {
@@ -953,6 +977,42 @@
           "type": "conceptual",
           "question": "Why should freshly collected pollen be used?",
           "answer": "Fresh pollen is viable and capable of germination; stored or desiccated pollen may not produce pollen tubes."
+        },
+        {
+          "id": "bio-v27",
+          "type": "recall",
+          "question": "What is pollen made of on the outside?",
+          "answer": "A hard outer exine containing sporopollenin, with a thin inner intine."
+        },
+        {
+          "id": "bio-v28",
+          "type": "recall",
+          "question": "What is a germ pore?",
+          "answer": "A thin area in the exine where sporopollenin is absent and through which the pollen tube emerges."
+        },
+        {
+          "id": "bio-v29",
+          "type": "recall",
+          "question": "Which element added to the medium improves pollen germination?",
+          "answer": "Boron, usually supplied as boric acid."
+        },
+        {
+          "id": "bio-v30",
+          "type": "conceptual",
+          "question": "Why is the slide kept in a moist chamber?",
+          "answer": "To stop the medium drying out, which would change its concentration and damage the pollen."
+        },
+        {
+          "id": "bio-v31",
+          "type": "recall",
+          "question": "How many male gametes does a pollen tube carry in angiosperms?",
+          "answer": "Two male gametes."
+        },
+        {
+          "id": "bio-v32",
+          "type": "conceptual",
+          "question": "How do you calculate germination percentage?",
+          "answer": "Divide the number of germinated pollen grains by the total counted and multiply by 100."
         }
       ],
       "commonMistakes": [
@@ -1170,6 +1230,42 @@
           "type": "conceptual",
           "question": "Why is chilled ethanol used in DNA isolation?",
           "answer": "DNA is insoluble in cold ethanol, so it precipitates as visible white strands at the ethanol–aqueous interface."
+        },
+        {
+          "id": "bio-v33",
+          "type": "recall",
+          "question": "Why is the plant tissue crushed first?",
+          "answer": "To break cell walls mechanically and expose the cells to the extraction solution."
+        },
+        {
+          "id": "bio-v34",
+          "type": "conceptual",
+          "question": "What is the role of common salt in DNA isolation?",
+          "answer": "Sodium ions neutralise the negative charge on DNA, helping the molecules come together and precipitate."
+        },
+        {
+          "id": "bio-v35",
+          "type": "recall",
+          "question": "Which enzyme breaks down plant cell walls?",
+          "answer": "Cellulase."
+        },
+        {
+          "id": "bio-v36",
+          "type": "conceptual",
+          "question": "How can proteins and RNA be removed from the extract?",
+          "answer": "By treating it with protease and ribonuclease respectively."
+        },
+        {
+          "id": "bio-v37",
+          "type": "recall",
+          "question": "What is spooling?",
+          "answer": "Winding the precipitated DNA threads onto a glass rod to collect them."
+        },
+        {
+          "id": "bio-v38",
+          "type": "conceptual",
+          "question": "Why is the mixture stirred gently after adding detergent?",
+          "answer": "Vigorous stirring can shear the long DNA strands."
         }
       ],
       "commonMistakes": [
@@ -1416,6 +1512,42 @@
           "type": "conceptual",
           "question": "What grows out of a germinated pollen grain on the stigma?",
           "answer": "A pollen tube grows out of the germinated pollen grain and carries the male gametes toward the ovule."
+        },
+        {
+          "id": "bio-v39",
+          "type": "recall",
+          "question": "What is pollen-pistil interaction?",
+          "answer": "The events from pollen landing on the stigma until the pollen tube enters the ovule, including recognition of the pollen."
+        },
+        {
+          "id": "bio-v40",
+          "type": "conceptual",
+          "question": "What happens to incompatible pollen on a stigma?",
+          "answer": "The pistil rejects it by preventing germination or stopping pollen tube growth."
+        },
+        {
+          "id": "bio-v41",
+          "type": "recall",
+          "question": "Through which part does the pollen tube grow to reach the ovary?",
+          "answer": "The style."
+        },
+        {
+          "id": "bio-v42",
+          "type": "recall",
+          "question": "Which stain is commonly used to see pollen tubes on a stigma?",
+          "answer": "Cotton blue (in lactophenol) or safranin."
+        },
+        {
+          "id": "bio-v43",
+          "type": "conceptual",
+          "question": "Why is the stained stigma gently pressed under the cover slip?",
+          "answer": "To spread the tissue into a thin layer so pollen tubes can be seen."
+        },
+        {
+          "id": "bio-v44",
+          "type": "recall",
+          "question": "Through which opening does the pollen tube usually enter the ovule?",
+          "answer": "The micropyle."
         }
       ],
       "commonMistakes": [
@@ -1640,6 +1772,42 @@
             "To retain moisture"
           ],
           "correctIndex": 1
+        },
+        {
+          "id": "bio-v45",
+          "type": "recall",
+          "question": "What is artificial hybridisation?",
+          "answer": "Crossing selected parent plants so that only the desired pollen fertilises the female parent."
+        },
+        {
+          "id": "bio-v46",
+          "type": "conceptual",
+          "question": "When should emasculation be done?",
+          "answer": "In the bud stage, before the anthers dehisce."
+        },
+        {
+          "id": "bio-v47",
+          "type": "conceptual",
+          "question": "Is emasculation needed in a unisexual female flower?",
+          "answer": "No. The female flower bud is simply bagged before it opens."
+        },
+        {
+          "id": "bio-v48",
+          "type": "recall",
+          "question": "What material is the bag usually made of?",
+          "answer": "Butter paper."
+        },
+        {
+          "id": "bio-v49",
+          "type": "conceptual",
+          "question": "When is the desired pollen dusted on the stigma?",
+          "answer": "When the stigma becomes receptive."
+        },
+        {
+          "id": "bio-v50",
+          "type": "conceptual",
+          "question": "Why is the flower bagged again and labelled after pollination?",
+          "answer": "To keep out foreign pollen and to record the cross and its date."
         }
       ],
       "commonMistakes": [
@@ -1862,6 +2030,42 @@
             "Two fungi"
           ],
           "correctIndex": 0
+        },
+        {
+          "id": "bio-v51",
+          "type": "recall",
+          "question": "What is mutualism?",
+          "answer": "An interaction in which both species benefit."
+        },
+        {
+          "id": "bio-v52",
+          "type": "conceptual",
+          "question": "What does each partner do in a lichen?",
+          "answer": "The alga or cyanobacterium makes food by photosynthesis; the fungus gives protection and absorbs water and minerals."
+        },
+        {
+          "id": "bio-v53",
+          "type": "recall",
+          "question": "What is a mycorrhiza?",
+          "answer": "A mutualistic association between a fungus and the roots of a higher plant."
+        },
+        {
+          "id": "bio-v54",
+          "type": "conceptual",
+          "question": "How does a mycorrhizal fungus help the plant?",
+          "answer": "It improves absorption of nutrients, especially phosphorus."
+        },
+        {
+          "id": "bio-v55",
+          "type": "recall",
+          "question": "What gives active root nodules their pink colour?",
+          "answer": "Leghaemoglobin."
+        },
+        {
+          "id": "bio-v56",
+          "type": "conceptual",
+          "question": "Why is leghaemoglobin important for nitrogen fixation?",
+          "answer": "It binds oxygen and protects the oxygen-sensitive enzyme nitrogenase."
         }
       ],
       "commonMistakes": [
